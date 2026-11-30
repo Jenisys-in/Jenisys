@@ -20,7 +20,7 @@ Branch: `claude/charming-goldberg-dyj5cz`. Not merged, not deployed.
 
 | Area | Change |
 |---|---|
-| Entity (brand disambiguation) | Organization data now has founder (Tuhin Das, linked to the About page Person), founding year 2023, `knowsAbout` topics, the four services with prices (`makesOffer`), logo as an image object, and the Upwork profile in `sameAs`. New `WebSite` data ties jenisys.in to the organization. |
+| Entity (brand disambiguation) | Organization data now has founder (Tuhin Das, linked to the About page Person), founding year 2023, `knowsAbout` topics, the four services with prices (`makesOffer`, support priced per month) and the logo as an image object. The personal Upwork profile stays on the Person, not the Organization; add the Upwork agency profile URL to `sameAs` when available. New `WebSite` data ties jenisys.in to the organization. |
 | `llms.txt` (AI answer engines) | Added the cost guides and a "Company facts" block: founding year, founder, offices, how we work, and an explicit note that Jenisys is not Genesys, Ginesys, Josys or Jenesys. |
 | `robots.txt` | AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and others) explicitly allowed; non-standard `Host` line removed. |
 | Sitemap | Real "last changed" dates instead of the build time on every page; new guide pages added (now 25 URLs). |
@@ -36,7 +36,7 @@ Branch: `claude/charming-goldberg-dyj5cz`. Not merged, not deployed.
 
 In order of impact:
 
-1. **Google Search Console** (if not already): verify the domain property, submit `https://www.jenisys.in/sitemap.xml`, remove the old `sitemap-0.xml` entry, then use **URL Inspection → Request indexing** on: home, the four service pages, pricing, the three guides, the case studies and About. Then connect Search Console to OpenSEO (link below) so progress can be measured.
+1. **Google Search Console** (if not already): verify the domain property, submit `https://www.jenisys.in/sitemap.xml`, remove the old `sitemap-0.xml` entry, then use **URL Inspection → Request indexing** on: home, the four service pages, pricing, the three guides, the case studies and About. Then connect Search Console to OpenSEO at https://app.openseo.so/p/c62fe8ce-0524-4f91-bd11-83dd704c8b6c/search-performance so progress can be measured.
 2. **Bing Webmaster Tools:** add the site (import from Search Console takes 2 minutes) and submit the sitemap. Bing powers ChatGPT search and Copilot answers.
 3. **Google Business Profile** for the Atlanta office (and Kolkata if you receive clients there). Same name, address and phone as the site.
 4. **Profiles that link back** (same name, description and URL everywhere; copy is in `11-listing-copy.md`): Clutch, GoodFirms, DesignRush, LinkedIn company page, Crunchbase, Upwork agency profile (add the website link), GitHub organization.

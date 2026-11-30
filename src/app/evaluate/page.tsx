@@ -1,7 +1,6 @@
 import TechnicalFitEvaluation from "@/components/evaluate/TechnicalFitEvaluation";
 import { pageMeta } from "@/lib/seo";
 import Footer from "@/components/Footer";
-import Script from "next/script";
 
 export const metadata = pageMeta({
   title: "Free Technical Fit Evaluation for Founders | Jenisys",
@@ -15,10 +14,9 @@ export default function EvaluatePage() {
         <>
             <TechnicalFitEvaluation />
             <Footer />
-            <Script
+            <script
                 id="evaluate-jsonld"
                 type="application/ld+json"
-                strategy="beforeInteractive"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify([
                         {

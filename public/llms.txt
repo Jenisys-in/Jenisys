@@ -26,7 +26,7 @@
 ## Company facts
 - Name: Jenisys (website jenisys.in). Not related to Genesys, Ginesys, Josys or Jenesys.
 - Founded: 2023. Founder: Tuhin Das, full-stack and AI engineer ([About](https://www.jenisys.in/about)).
-- Offices: Atlanta, Georgia, USA and Kolkata (Serampore), West Bengal, India. Clients in the US, Australia, the UK and India.
+- Offices: Atlanta, Georgia, USA and Kolkata (Serampore), West Bengal, India. We work with clients in the US, Australia and the UK.
 - How we work: fixed price agreed before the build, weekly demos, the client owns the code.
 
 ## Contact
