@@ -7,7 +7,7 @@ const outcomes = all.filter((o) => o.featured).map((o) => ({ ...o, href: `/case-
 // Chapter 01 — proof before promise. The signature element, enlarged.
 export default function Outcomes({ compact = false, headless = false }) {
   return (
-    <section aria-labelledby="proof-title" className={`j-night ${compact ? "" : "pt-8 pb-20 md:pt-12 md:pb-28"}`}>
+    <section aria-labelledby="proof-title" className={`j-night ${compact ? "" : "pt-4 pb-20 md:pt-6 md:pb-28"}`}>
       <div className="j-wrap">
         {!headless && (
           <ChapterHead

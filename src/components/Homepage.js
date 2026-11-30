@@ -8,7 +8,6 @@ import HowItWorks from "./home/HowItWorks";
 import Promises from "./home/Promises";
 import Faq from "./home/Faq";
 import CallBanner from "./home/CallBanner";
-import { LineDivider } from "./ui-brand/Line";
 
 // The home page is one argument (planning/03-design-direction.md, E6):
 // offer → proof → two ways in → the work → client reviews → process and price → questions → the call.
@@ -16,7 +15,6 @@ export default function Home() {
   return (
     <div className="j-night">
       <Hero />
-      <div className="j-night pb-6 md:pb-10"><div className="j-wrap"><LineDivider labels /></div></div>
       <Outcomes />
       <Offers />
       <FeaturedStory />

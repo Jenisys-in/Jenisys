@@ -222,12 +222,12 @@ export default function Blog8() {
     <div className="min-h-screen bg-[#f6f4ee]">
       {/* Scroll Progress */}
       <div
-        className="fixed top-0 left-0 h-1 bg-[#1652D9] z-50 transition-all duration-150"
+        className="fixed top-0 left-0 h-1 bg-volt-day z-50 transition-all duration-150"
         style={{ width: `${scrollProgress}%` }}
       />
 
       {/* ── HERO ── */}
-      <section className="relative bg-[#050A1C] text-white overflow-hidden">
+      <section className="relative bg-void text-white overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06]"
           style={{
@@ -237,13 +237,13 @@ export default function Blog8() {
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 bg-[#1652D9]/20 text-[#14E2F9] text-sm font-semibold px-4 py-2 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 bg-volt-day/20 text-signal text-sm font-semibold px-4 py-2 rounded-full mb-6">
               <Bot className="w-4 h-4" />
               AI Automation · Business Operations · ROI
             </div>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
               AI Automation for Small Business:{" "}
-              <span className="text-[#4C8DFF]">What It Actually Costs,</span>
+              <span className="text-volt">What It Actually Costs,</span>
               <span className="block mt-2">What It Actually Returns</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed max-w-3xl">
@@ -296,7 +296,7 @@ export default function Blog8() {
                     onClick={() => jumpTo(item.id)}
                     className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                       activeSection === item.id
-                        ? "bg-[#1652D9]/8 text-[#1652D9] border-l-2 border-[#1652D9]"
+                        ? "bg-volt-day/8 text-volt-day border-l-2 border-volt-day"
                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                     }`}
                   >
@@ -305,8 +305,8 @@ export default function Blog8() {
                 ))}
               </nav>
 
-              <div className="mt-8 p-4 bg-[#1652D9]/6 rounded-xl border border-[#1652D9]/15">
-                <p className="text-sm font-semibold text-[#1652D9] mb-2">Not sure where to start?</p>
+              <div className="mt-8 p-4 bg-volt-day/6 rounded-xl border border-volt-day/15">
+                <p className="text-sm font-semibold text-volt-day mb-2">Not sure where to start?</p>
                 <p className="text-xs text-slate-600 mb-3">We map your highest-ROI automation opportunities in a free 30-min session.</p>
                 <button onClick={openCalendar} className="w-full j-btn j-btn-primary text-sm py-2.5">
                   Book Free Audit
@@ -321,7 +321,7 @@ export default function Blog8() {
             {/* TL;DR */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-16">
               <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-                <span className="bg-[#1652D9] text-white text-xs font-bold px-3 py-1 rounded-full">TL;DR</span>
+                <span className="bg-volt-day text-white text-xs font-bold px-3 py-1 rounded-full">TL;DR</span>
                 The four things this article proves
               </h2>
               <div className="grid md:grid-cols-2 gap-4">
@@ -332,7 +332,7 @@ export default function Blog8() {
                   "Businesses that automate lead follow-up alone recover $18,000–$40,000/year in revenue that was previously going cold.",
                 ].map((point, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-[#1652D9] mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="w-5 h-5 text-volt-day mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-slate-600 leading-relaxed">{point}</p>
                   </div>
                 ))}
@@ -358,7 +358,7 @@ export default function Blog8() {
                   { icon: Clock, value: "23 hrs/wk", label: "Lost to manual tasks", color: "text-red-500" },
                   { icon: Mail, value: "40%", label: "Leads that go cold due to no follow-up", color: "text-orange-500" },
                   { icon: DollarSign, value: "$53K/yr", label: "Cost of manual overhead (typical)", color: "text-yellow-600" },
-                  { icon: RefreshCw, value: "6.2 apps", label: "Average tools used that don't talk to each other", color: "text-[#1652D9]" },
+                  { icon: RefreshCw, value: "6.2 apps", label: "Average tools used that don't talk to each other", color: "text-volt-day" },
                 ].map((s) => (
                   <div key={s.label} className="bg-white border border-slate-200 rounded-xl p-5 text-center ds-card">
                     <s.icon className={`w-7 h-7 ${s.color} mx-auto mb-2`} />
@@ -407,8 +407,8 @@ export default function Blog8() {
                   },
                 ].map((l) => (
                   <div key={l.title} className="bg-white border border-slate-200 rounded-xl p-6 ds-card">
-                    <div className="w-10 h-10 bg-[#1652D9]/8 rounded-lg flex items-center justify-center mb-4">
-                      <l.icon className="w-5 h-5 text-[#1652D9]" />
+                    <div className="w-10 h-10 bg-volt-day/8 rounded-lg flex items-center justify-center mb-4">
+                      <l.icon className="w-5 h-5 text-volt-day" />
                     </div>
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${l.tagColor} mb-3 inline-block`}>{l.tag}</span>
                     <h3 className="font-bold text-slate-900 mb-2">{l.title}</h3>
@@ -416,8 +416,8 @@ export default function Blog8() {
                   </div>
                 ))}
               </div>
-              <div className="bg-[#050A1C] text-white rounded-2xl p-8">
-                <h3 className="font-bold text-[#14E2F9] mb-4">The Practical Rule</h3>
+              <div className="bg-void text-white rounded-2xl p-8">
+                <h3 className="font-bold text-signal mb-4">The Practical Rule</h3>
                 <p className="text-sm text-slate-300 leading-relaxed mb-4">
                   If a task involves the same steps every time and someone could write those steps down as a checklist — it can be automated. If the outcome changes based on context (e.g. a customer replied with a complaint vs. a question) — that is where AI layers in.
                 </p>
@@ -447,7 +447,7 @@ export default function Blog8() {
                         <p className="text-xs text-slate-600">{bt.example}</p>
                       </div>
                       <div className="ml-auto text-right">
-                        <div className="text-2xl font-bold text-[#1652D9]">{bt.roi}</div>
+                        <div className="text-2xl font-bold text-volt-day">{bt.roi}</div>
                         <div className="text-xs text-slate-600">{bt.roiNote}</div>
                       </div>
                     </div>
@@ -464,12 +464,12 @@ export default function Blog8() {
                         </ul>
                       </div>
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-[#1652D9] mb-3">Automations + Outcomes</p>
+                        <p className="text-xs font-bold uppercase tracking-widest text-volt-day mb-3">Automations + Outcomes</p>
                         <ul className="space-y-3">
                           {bt.automations.map((a, i) => (
                             <li key={i} className="text-sm">
                               <div className="flex items-start gap-2">
-                                <CheckCircle className="w-4 h-4 text-[#1652D9] mt-0.5 flex-shrink-0" />
+                                <CheckCircle className="w-4 h-4 text-volt-day mt-0.5 flex-shrink-0" />
                                 <span className="text-slate-700">{a.label}</span>
                               </div>
                               <div className="ml-6 text-xs font-semibold text-green-600 mt-0.5">→ {a.saving}</div>
@@ -512,7 +512,7 @@ export default function Blog8() {
                         <td className="px-5 py-4 text-slate-600">{row.hrs}</td>
                         <td className="px-5 py-4 text-slate-600">{row.labour}</td>
                         <td className="px-5 py-4 text-slate-600">{row.revenue}</td>
-                        <td className="px-5 py-4 font-bold text-[#1652D9]">{row.roi}</td>
+                        <td className="px-5 py-4 font-bold text-volt-day">{row.roi}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -532,7 +532,7 @@ export default function Blog8() {
               <div className="space-y-4">
                 {PRIORITY_AUTOMATIONS.map((item) => (
                   <div key={item.rank} className="flex gap-5 p-6 bg-white border border-slate-200 rounded-xl ds-card">
-                    <div className="text-3xl font-black text-[#1652D9]/20 leading-none flex-shrink-0 w-10">{item.rank}</div>
+                    <div className="text-3xl font-black text-volt-day/20 leading-none flex-shrink-0 w-10">{item.rank}</div>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2 flex-wrap">
                         <h3 className="font-bold text-slate-900">{item.area}</h3>
@@ -571,7 +571,7 @@ export default function Blog8() {
                   {
                     phase: "Months 2–3",
                     title: "Core Operations",
-                    color: "bg-[#1652D9]",
+                    color: "bg-volt-day",
                     items: [
                       "Onboarding workflow operating",
                       "Reporting automated — zero manual pulls",
@@ -627,7 +627,7 @@ export default function Blog8() {
                     <tr>
                       <th className="text-left px-5 py-4 font-bold text-slate-700">Factor</th>
                       <th className="text-center px-5 py-4 font-bold text-blue-600">Off-the-Shelf Tools</th>
-                      <th className="text-center px-5 py-4 font-bold text-[#1652D9]">Custom System</th>
+                      <th className="text-center px-5 py-4 font-bold text-volt-day">Custom System</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -659,7 +659,7 @@ export default function Blog8() {
 
             {/* CTA */}
             <section id="cta" className="mb-16 scroll-mt-24">
-              <div className="bg-[#050a1c] border border-[#22305f] rounded-2xl p-10 text-white text-center">
+              <div className="bg-void border border-line rounded-2xl p-10 text-white text-center">
                 <h2 className="text-3xl font-bold mb-4">Book a Free Automation Audit</h2>
                 <p className="text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">
                   In 30 minutes, we identify the top 5 automation opportunities in your business, calculate the projected ROI for each, and give you a prioritised action plan — whether you work with us or not.
@@ -737,7 +737,7 @@ export default function Blog8() {
               <span>·</span>
               <span>By <span className="font-semibold text-slate-600">Jenisys</span></span>
               <span>·</span>
-              <Link href="/blog" className="text-[#1652D9] hover:underline">← All Articles</Link>
+              <Link href="/blog" className="text-volt-day hover:underline">← All Articles</Link>
             </div>
           </article>
         </div>

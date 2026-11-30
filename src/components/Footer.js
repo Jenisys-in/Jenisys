@@ -68,10 +68,10 @@ const Footer = () => {
                 <br />
                 India
               </p>
-              <a href="tel:+918240384648" className="inline-block py-2 font-mono text-ink transition-colors duration-150 hover:text-signal">
+              <a href="tel:+918240384648" className="inline-block py-3 font-mono text-ink transition-colors duration-150 hover:text-signal">
                 +91 8240384648
               </a>
-              <a href="mailto:contact@jenisys.in" className="inline-block py-2 font-mono text-ink transition-colors duration-150 hover:text-signal">
+              <a href="mailto:contact@jenisys.in" className="inline-block py-3 font-mono text-ink transition-colors duration-150 hover:text-signal">
                 contact@jenisys.in
               </a>
             </address>
@@ -96,7 +96,7 @@ const Footer = () => {
         <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Jenisys. All rights reserved.</p>
           <span className="flex gap-6">
-            <CookieSettingsButton className="inline-block py-2 transition-colors duration-150 hover:text-ink" />
+            <CookieSettingsButton className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-ink" />
             <Link href="/privacy-policy" className="inline-block py-2 transition-colors duration-150 hover:text-ink">
               Privacy Policy
             </Link>

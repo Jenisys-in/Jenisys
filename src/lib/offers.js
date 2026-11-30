@@ -179,7 +179,7 @@ export const faqs = [
   { q: "How long does it take?", a: "A single automation is usually live in about 2 weeks. A web MVP takes about 6 weeks, and a web plus mobile MVP about 10 weeks. You get the exact timeline in writing after discovery." },
   { q: "Who owns the code?", a: "You do. The code, the hosting accounts and the data are yours from day one." },
   { q: "What if I need changes after launch?", a: "Every build includes a free fix period after launch. After that, a Support plan from $499 a month covers updates, fixes and small changes." },
-  { q: "Do you work with clients outside India?", a: "Yes. We work with clients in Australia, the US and the UK, with offices in Atlanta and Kolkata." },
+  { q: "Which countries and time zones do you work in?", a: "We work with clients in Australia, the US and the UK, from offices in Atlanta and Kolkata, so work keeps moving around the clock." },
   { q: "Can you work with the tools we already use?", a: "Usually, yes. We connect to common CRM, accounting, email, calendar and payment tools, and confirm every integration during discovery." },
 ];
 

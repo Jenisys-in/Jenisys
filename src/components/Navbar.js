@@ -32,7 +32,7 @@ function DesktopItem({ item, pathname, open, setOpen }) {
   const isOpen = open === item.name;
 
   const base =
-    "relative flex items-center gap-1.5 px-3.5 py-2 text-[15px] rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal";
+    "relative flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-[15px] rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal";
   const tone = active ? "text-ink" : "text-ink-muted hover:text-ink";
   const indicator = active && (
     <span className="absolute left-3.5 right-3.5 -bottom-[13px] h-px bg-gradient-to-r from-navy via-volt to-signal" />
@@ -173,7 +173,7 @@ function Navbar() {
           </div>
 
           <div className="hidden lg:block">
-            <CalendarButton className="j-btn j-btn-primary !min-h-[42px] !py-2.5 !px-5" source="nav">
+            <CalendarButton className="j-btn j-btn-primary !min-h-[44px] !py-2.5 !px-5" source="nav">
               Book a free call <span className="j-arrow">→</span>
             </CalendarButton>
           </div>

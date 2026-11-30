@@ -16,8 +16,8 @@ export function AdjudicationVisual({ className = "" }) {
               className={`j-card3d flex items-center gap-2.5 px-3 py-2.5 ${i === 7 ? "j-glow-signal" : ""}`}
               style={{ transform: `translateZ(${10 + i * 7}px)` }}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[12px] ${i === 7 ? "bg-signal text-on-flare" : "bg-volt/20 text-volt"}`}>{i + 1}</span>
-              <span className="truncate text-[12.5px] text-ink">{s}</span>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[12px] ${i === 7 ? "bg-signal text-on-flare" : "bg-volt/25 text-ink"}`}>{i + 1}</span>
+              <span className="text-[12.5px] leading-tight text-ink">{s}</span>
             </li>
           ))}
         </ol>
@@ -53,7 +53,7 @@ export function BillingVisual({ className = "" }) {
           ))}
           <div className="j-card3d mt-2 flex items-center justify-between px-4 py-2.5" style={{ transform: "translateZ(80px)" }}>
             <span className="font-mono text-[12px] text-ink-muted">Nightly reconciliation</span>
-            <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_#3ee59c]" />
+            <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_var(--color-gain)]" />
           </div>
         </div>
       </div>

@@ -59,7 +59,7 @@ export default function HowItWorks({ withPrices = false, ground = "paper", n = "
               ))}
             </ul>
             <p className="mt-6 text-[15px] text-ink-muted">
-              Something bigger or unusual? We’ll price it to fit. <Link href="/pricing" className="j-link">See full pricing</Link>
+              Something bigger or unusual? We’ll price it to fit. <Link href="/pricing" className="j-link inline-block py-3">See full pricing</Link>
             </p>
           </div>
         ) : (
