@@ -10,7 +10,7 @@ import { offerBySlug, pricing, pricingFaqs } from "@/lib/offers";
 import { pageMeta, SITE } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Pricing: Fixed-Price AI Automation and MVP Development | Jenisys",
+  title: "Fixed-Price AI Automation and MVP Pricing | Jenisys",
   description:
     "Fixed pricing: Discovery Sprint $499, AI automation from $1,500, MVP development from $7,500, support from $499 a month. Custom quotes for bigger projects.",
   path: "/pricing",
@@ -95,6 +95,19 @@ export default function PricingPage() {
           </div>
         </section>
       </div>
+      <section className="j-paper border-t border-line" aria-labelledby="guides-title">
+        <div className="j-wrap py-12 md:py-14">
+          <h2 id="guides-title" className="j-h3 text-ink">Cost guides</h2>
+          <p className="mt-2 text-ink-muted">What changes the price, what is included and what happens after launch.</p>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            <li><Link href="/guides/mvp-development-cost" className="j-link">How much does an MVP cost?</Link></li>
+            <li aria-hidden="true" className="text-ink-muted">·</li>
+            <li><Link href="/guides/ai-automation-cost" className="j-link">How much does AI automation cost?</Link></li>
+            <li aria-hidden="true" className="text-ink-muted">·</li>
+            <li><Link href="/guides/website-maintenance-cost" className="j-link">How much does website maintenance cost?</Link></li>
+          </ul>
+        </div>
+      </section>
       <Promises n="05" />
       <Faq items={pricingFaqs} title="Pricing questions" id="pricing-faq" n="06" />
       <CallBanner n="07" />

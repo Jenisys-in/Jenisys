@@ -15,6 +15,7 @@ export const TAB_FILTERS = [
 export const entries = [
   {
     slug: "nsw-sopa-adjudication-platform",
+    seoTitle: "NSW Adjudication Registry Platform: Case Study",
     title: "Adjudication Registry Platform for NSW Building & Construction",
     type: "case-study",
     date: "2024-09-12",
@@ -49,6 +50,7 @@ export const entries = [
   },
   {
     slug: "us-saas-subscription-billing-platform",
+    seoTitle: "SaaS Billing Platform: Case Study",
     title: "Subscription & Billing Platform for US SaaS Company",
     type: "case-study",
     date: "2024-05-20",
@@ -84,6 +86,7 @@ export const entries = [
   // ── From the owner's Upwork portfolio. Text follows the project write-ups on the profile. ──
   {
     slug: "enterprise-document-ai-rag-pipeline",
+    seoTitle: "Document AI and RAG Pipeline: Case Study",
     title: "Enterprise Document AI & RAG Pipeline for Context-Aware Search",
     type: "case-study",
     source: "upwork",
@@ -106,6 +109,7 @@ export const entries = [
   },
   {
     slug: "nodejs-middleware-api-integration-bridge",
+    seoTitle: "Node.js API Integration Middleware: Case Study",
     title: "Node.js Middleware Bridge for Third-Party API Integration",
     type: "case-study",
     source: "upwork",
@@ -133,6 +137,7 @@ export const entries = [
   },
   {
     slug: "dockerized-app-deployment-supabase-auth0",
+    seoTitle: "Dockerized App on Supabase and Auth0: Case Study",
     title: "Production Deployment of a Dockerized App with Supabase and Auth0",
     type: "case-study",
     source: "upwork",

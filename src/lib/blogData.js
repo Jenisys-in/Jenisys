@@ -6,6 +6,7 @@ export const blogs = [
     id: 7,
     slug: "nsw-sopa-payment-system",
     title: "NSW SOPA: Why Most Contractors Lose Money They Are Owed — And How to Stop It",
+    seoTitle: "NSW SOPA: Why Contractors Lose Money They Are Owed",
     description:
       "Learn how the NSW Security of Payment Act (SOPA) works, the 5 most common mistakes contractors make that void their claims, and how Jenisys builds automated compliance systems to protect your cash flow.",
     excerpt:
@@ -32,6 +33,7 @@ export const blogs = [
     id: 8,
     slug: "ai-automation-small-business-roi",
     title: "AI Automation for Small Business: What It Actually Costs, What It Actually Returns",
+    seoTitle: "AI Automation for Small Business: Costs and Returns",
     description:
       "A practical breakdown of AI automation ROI for small businesses — with real numbers by business type (local, agency, SaaS, e-commerce), a priority automation list, ROI timeline, and tools vs custom comparison.",
     excerpt:

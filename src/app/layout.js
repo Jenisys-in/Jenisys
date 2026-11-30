@@ -110,7 +110,18 @@ export default function RootLayout({ children }) {
               "@id": "https://www.jenisys.in#organization",
               name: "Jenisys",
               url: "https://www.jenisys.in",
-              logo: "https://www.jenisys.in/brand/icon-512.png",
+              alternateName: "Jenisys software agency",
+              logo: { "@type": "ImageObject", url: "https://www.jenisys.in/brand/icon-512.png", width: 512, height: 512 },
+              image: "https://www.jenisys.in/brand/icon-512.png",
+              foundingDate: "2023",
+              founder: { "@type": "Person", "@id": "https://www.jenisys.in/about#tuhin-das", name: "Tuhin Das", url: "https://www.jenisys.in/about" },
+              knowsAbout: ["AI automation", "Business process automation", "AI assistants", "Document and invoice processing", "MVP development", "SaaS development", "Next.js", "React Native", "Flutter", "Supabase", "Website maintenance"],
+              makesOffer: [
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Automation", url: "https://www.jenisys.in/services/ai-automation" }, price: 1500, priceCurrency: "USD" },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "MVP Development", url: "https://www.jenisys.in/services/mvp-development" }, price: 7500, priceCurrency: "USD" },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Discovery Sprint", url: "https://www.jenisys.in/services/discovery-sprint" }, price: 499, priceCurrency: "USD" },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Support & Maintenance", url: "https://www.jenisys.in/services/support" }, price: 499, priceCurrency: "USD" },
+              ],
               slogan: "Technology, turned into advantage.",
               email: "contact@jenisys.in",
               telephone: "+91 8240384648",
@@ -119,6 +130,7 @@ export default function RootLayout({ children }) {
               sameAs: [
                 "https://www.linkedin.com/company/jenisys",
                 "https://www.instagram.com/jenisys.in/",
+                "https://www.upwork.com/freelancers/~012845875e467d10e3",
               ],
               address: {
                 "@type": "PostalAddress",
@@ -140,6 +152,23 @@ export default function RootLayout({ children }) {
                 areaServed: ["US", "AU", "GB", "CA", "IN"],
                 availableLanguage: "English",
               },
+            }),
+          }}
+        />
+
+        {/* WebSite: ties the domain to the organisation, so "Jenisys" is not read as a misspelling of a similar name. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": "https://www.jenisys.in#website",
+              name: "Jenisys",
+              alternateName: ["jenisys.in", "Jenisys software agency"],
+              url: "https://www.jenisys.in",
+              inLanguage: "en",
+              publisher: { "@id": "https://www.jenisys.in#organization" },
             }),
           }}
         />
