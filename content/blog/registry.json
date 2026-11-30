@@ -1,0 +1,41 @@
+{
+  "_about": "Memory for the blog automation (planning/blog-autopilot.md). reservedKeywords: one URL per target search. posts: what each post targets and how it performs. runs: one line per automated run.",
+  "reservedKeywords": {
+    "mvp development cost": "/guides/mvp-development-cost",
+    "how much does it cost to build an app": "/guides/mvp-development-cost",
+    "mvp cost": "/guides/mvp-development-cost",
+    "ai automation cost": "/guides/ai-automation-cost",
+    "ai agent development cost": "/guides/ai-automation-cost",
+    "website maintenance cost": "/guides/website-maintenance-cost",
+    "website maintenance packages": "/guides/website-maintenance-cost",
+    "ai automation agency": "/services/ai-automation",
+    "ai automation for small business": "/blog/ai-automation-small-business-roi",
+    "mvp development company": "/services/mvp-development",
+    "website maintenance services": "/services/support",
+    "nsw sopa": "/blog/nsw-sopa-payment-system",
+    "n8n vs zapier": "/blog/n8n-vs-zapier-vs-make",
+    "n8n vs make vs zapier": "/blog/n8n-vs-zapier-vs-make"
+  },
+  "posts": [
+    {
+      "slug": "n8n-vs-zapier-vs-make",
+      "targetKeyword": "n8n vs zapier",
+      "secondary": [
+        "n8n vs make vs zapier"
+      ],
+      "cluster": "automation-tools",
+      "published": "2026-11-30",
+      "why": "720 US searches/month, KD 10; 110/month KD 17 for the three-way version; we build with all three",
+      "snapshots": []
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-11-30",
+      "action": "new",
+      "slug": "n8n-vs-zapier-vs-make",
+      "credits": "~170 (3 research seeds)",
+      "notes": "First post, written by hand following the playbook to prove the pipeline."
+    }
+  ]
+}

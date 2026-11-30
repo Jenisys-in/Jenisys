@@ -2,13 +2,11 @@ import Footer from "./Footer";
 import PageHero from "./ui-brand/PageHero";
 import CallBanner from "./home/CallBanner";
 import BlogList from "./blog/BlogList";
-import { blogs } from "@/lib/blogData";
+import { allPosts } from "@/lib/posts";
 
 // Server-rendered: every post is in the HTML for search engines; filtering is a small client island.
 export default function Blog() {
-  const posts = [...blogs]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .map(({ component, ...meta }) => meta);
+  const posts = allPosts;
 
   return (
     <div className="j-night">

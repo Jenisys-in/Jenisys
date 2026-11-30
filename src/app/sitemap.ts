@@ -3,6 +3,7 @@ import { offers } from "@/lib/offers";
 import { blogs } from "@/lib/blogData";
 import { entries } from "@/lib/case-study-data";
 import { guides } from "@/lib/guides";
+import { mdPosts } from "@/lib/posts";
 
 const SITE = "https://www.jenisys.in";
 
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guides.map((g) => ({ ...page(`/guides/${g.slug}`, 0.8), lastModified: new Date(g.published) })),
     page("/blog", 0.8, "weekly"),
     ...blogs.map((b) => ({ ...page(`/blog/${b.slug}`, 0.7), lastModified: new Date(b.dateModified || b.date) })),
+    ...mdPosts.map((p) => ({ ...page(`/blog/${p.slug}`, 0.7), lastModified: new Date(p.updated || p.date) })),
     page("/about", 0.6),
     page("/contact", 0.8),
     page("/career", 0.4),
