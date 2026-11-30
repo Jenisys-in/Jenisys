@@ -15,8 +15,9 @@ const NS = "jenisys";
 const ELEMENT_ID = "jenisys-cal-inline";
 
 // Cal.com's standard embed loader (from their embed generator): queues calls until embed.js has loaded.
-function loadCal() {
-  if (window.Cal) return window.Cal;
+const EMBED_JS = "https://app.cal.com/embed/embed.js";
+function installCal() {
+  if (window.Cal) return;
   (function (C, A, L) {
     const p = function (a, ar) { a.q.push(ar); };
     const d = C.document;
@@ -42,9 +43,24 @@ function loadCal() {
       }
       p(cal, ar);
     };
-  })(window, "https://app.cal.com/embed/embed.js", "init");
+  })(window, EMBED_JS, "init");
   window.Cal("init", NS, { origin: "https://app.cal.com" });
-  return window.Cal;
+}
+
+// Resolves once embed.js has loaded. Placing the calendar only after that means a dialog closed
+// in the meantime never leaves a queued "inline" call pointing at an element that no longer exists.
+let ready = null;
+function calReady() {
+  if (ready) return ready;
+  ready = new Promise((resolve, reject) => {
+    installCal();
+    const script = [...document.scripts].find((s) => s.src === EMBED_JS);
+    if (!script) return reject(new Error("embed script missing"));
+    if (script.dataset.loaded === "1") return resolve(window.Cal);
+    script.addEventListener("load", () => { script.dataset.loaded = "1"; resolve(window.Cal); }, { once: true });
+    script.addEventListener("error", () => { ready = null; reject(new Error("embed script failed")); }, { once: true });
+  });
+  return ready;
 }
 
 export default function CalendarModal({ isOpen, onClose }) {
@@ -65,9 +81,15 @@ export default function CalendarModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
     setFallback(false);
-    const Cal = loadCal();
-    const api = Cal.ns?.[NS];
-    if (!api) return;
+    let cancelled = false;
+    let api = null;
+    let booked = false;
+    const onBooked = () => {
+      if (booked) return;
+      booked = true;
+      track("call_booked");
+      signal("booking_completed");
+    };
 
     // Hidden fields that come back in the webhook (payload.metadata), so the booking joins the visitor's history.
     // Present only when the visitor accepted cookies.
@@ -80,26 +102,29 @@ export default function CalendarModal({ isOpen, onClose }) {
     if (a?.ref) config["metadata[ref]"] = a.ref;
     if (a?.utm?.utm_campaign) config["metadata[campaign]"] = String(a.utm.utm_campaign).slice(0, 100);
 
-    api("inline", { elementOrSelector: `#${ELEMENT_ID}`, calLink: CAL_LINK, config });
-    api("ui", { hideEventTypeDetails: false, layout: "month_view" });
-
-    let booked = false;
-    const onBooked = () => {
-      if (booked) return;
-      booked = true;
-      track("call_booked");
-      signal("booking_completed");
-    };
-    api("on", { action: "bookingSuccessfulV2", callback: onBooked });
-    api("on", { action: "bookingSuccessful", callback: onBooked });
+    calReady()
+      .then((Cal) => {
+        const el = document.getElementById(ELEMENT_ID);
+        if (cancelled || !el) return;
+        api = Cal.ns?.[NS];
+        if (!api) { setFallback(true); return; }
+        api("inline", { elementOrSelector: el, calLink: CAL_LINK, config });
+        api("ui", { hideEventTypeDetails: false, layout: "month_view" });
+        api("on", { action: "bookingSuccessfulV2", callback: onBooked });
+        api("on", { action: "bookingSuccessful", callback: onBooked });
+      })
+      .catch(() => { if (!cancelled) setFallback(true); });
 
     // If the calendar has not appeared after 8 seconds (blocked script, slow network), offer the direct link.
     const t = setTimeout(() => {
-      if (!document.querySelector(`#${ELEMENT_ID} iframe`)) setFallback(true);
+      if (!cancelled && !document.querySelector(`#${ELEMENT_ID} iframe`)) setFallback(true);
     }, 8000);
     return () => {
+      cancelled = true;
       clearTimeout(t);
-      try { api("off", { action: "bookingSuccessfulV2", callback: onBooked }); api("off", { action: "bookingSuccessful", callback: onBooked }); } catch {}
+      if (api) {
+        try { api("off", { action: "bookingSuccessfulV2", callback: onBooked }); api("off", { action: "bookingSuccessful", callback: onBooked }); } catch {}
+      }
     };
   }, [isOpen]);
 

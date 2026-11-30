@@ -9,6 +9,7 @@ const quickLinks = [
   { name: "Work", href: "/case-study" },
   { name: "Services", href: "/services" },
   { name: "Pricing", href: "/pricing" },
+  { name: "Cost guides", href: "/guides" },
   { name: "About", href: "/about" },
   { name: "Blog", href: "/blog" },
   { name: "Technical Fit Evaluation", href: "/evaluate" },

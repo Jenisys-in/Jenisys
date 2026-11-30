@@ -10,7 +10,7 @@ import { offerBySlug, money } from "@/lib/offers";
 import { pageMeta, SITE } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Services: AI Automation, MVP Development and Support | Jenisys",
+  title: "Services: AI Automation, MVPs and Support | Jenisys",
   description:
     "Fixed-price AI automation for service businesses, MVP development for founders, a one-week Discovery Sprint and monthly support plans.",
   path: "/services",

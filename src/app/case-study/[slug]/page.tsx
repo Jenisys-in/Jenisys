@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
     }
 
     return {
-        title: `${entry.title} | Jenisys`,
+        title: `${entry.seoTitle || entry.title} | Jenisys`,
         description: clampDescription(entry.summary),
         keywords: [
             entry.type,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
             "engineering",
         ],
         openGraph: {
-            title: `${entry.title} | Jenisys`,
+            title: `${entry.seoTitle || entry.title} | Jenisys`,
             description: clampDescription(entry.summary),
             url: `https://www.jenisys.in/case-study/${slug}`,
             siteName: "Jenisys",
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
         },
         twitter: {
             card: "summary_large_image",
-            title: `${entry.title} | Jenisys`,
+            title: `${entry.seoTitle || entry.title} | Jenisys`,
             description: clampDescription(entry.summary),
             images: [ogUrl(`/case-study/${slug}`)],
         },

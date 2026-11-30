@@ -1,10 +1,9 @@
 import TechnicalFitEvaluation from "@/components/evaluate/TechnicalFitEvaluation";
 import { pageMeta } from "@/lib/seo";
 import Footer from "@/components/Footer";
-import Script from "next/script";
 
 export const metadata = pageMeta({
-  title: "Free Technical Fit Evaluation: Find Your Bottlenecks | Jenisys",
+  title: "Free Technical Fit Evaluation for Founders | Jenisys",
   description:
     "Free 3-minute diagnostic for founders and operators. Find your technical bottlenecks and get benchmarks, estimated ROI and an action plan. No signup.",
   path: "/evaluate",
@@ -15,10 +14,9 @@ export default function EvaluatePage() {
         <>
             <TechnicalFitEvaluation />
             <Footer />
-            <Script
+            <script
                 id="evaluate-jsonld"
                 type="application/ld+json"
-                strategy="beforeInteractive"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify([
                         {

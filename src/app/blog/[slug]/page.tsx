@@ -19,12 +19,12 @@ export async function generateMetadata({ params }) {
 
   const imageUrl = ogUrl(`/blog/${slug}`);
   return {
-    title: blog.title,
+    title: blog.seoTitle || blog.title,
     description: clampDescription(blog.description),
     keywords: blog.keywords,
     authors: [{ name: blog.author?.name || "Jenisys" }],
     openGraph: {
-      title: blog.title,
+      title: blog.seoTitle || blog.title,
       description: clampDescription(blog.description),
       url: `https://www.jenisys.in/blog/${slug}`,
       siteName: "Jenisys",
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: blog.title,
+      title: blog.seoTitle || blog.title,
       description: clampDescription(blog.description),
       images: [imageUrl],
     },

@@ -14,6 +14,13 @@ import DiscoveryVisual from "../visuals/DiscoveryVisual";
 import SupportVisual from "../visuals/SupportVisual";
 import { offerBySlug, pricing, offerFaqs, offerHeadlines, money } from "@/lib/offers";
 
+// The cost guide that answers "how much does this cost?" for each service.
+const guideFor = {
+  "mvp-development": { slug: "mvp-development-cost", linkLabel: "MVP cost guide" },
+  "ai-automation": { slug: "ai-automation-cost", linkLabel: "AI automation cost guide" },
+  support: { slug: "website-maintenance-cost", linkLabel: "website maintenance cost guide" },
+};
+
 const visuals = {
   "ai-automation": AutomationFlow,
   "mvp-development": MvpDevices,
@@ -129,6 +136,7 @@ export default function ServicePage({ slug }) {
           </div>
           <p className="mt-8 text-[15px] text-ink-muted">
             Need something bigger or different? <Link href="/contact" className="j-link">Ask for a custom quote</Link>. See <Link href="/pricing" className="j-link">all pricing</Link>.
+            {guideFor[slug] && <> Read the <Link href={`/guides/${guideFor[slug].slug}`} className="j-link">{guideFor[slug].linkLabel}</Link>.</>}
           </p>
         </div>
       </section>
