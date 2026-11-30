@@ -7,8 +7,9 @@ Branch: `claude/charming-goldberg-dyj5cz`. Not merged, not deployed.
 | Check | Result |
 |---|---|
 | Technical crawl (OpenSEO, 28 pages) | Clean: no broken links, no missing titles, descriptions or H1s, no redirect chains. Only "title too long" on 10 pages (fixed below). |
-| `site:jenisys.in` in Google (US) | **One result: the home page.** The other pages do not appear to be indexed yet. |
-| Brand search "jenisys" (US and India) | jenisys.in is **not in the top 20**. Google treats the name as a misspelling of Genesys, Ginesys, Josys or Jenesys. A different company ranks with `jenisys.eu`. |
+| Index status (Search Console URL Inspection, 30 Nov) | **Indexed:** home, the four service pages, pricing, About. **"Discovered – currently not indexed":** `/services`, the NSW case study, the AI automation blog post. (A `site:` search showed only the home page; Search Console is the reliable source.) |
+| Search Console, last 3 months | Brand query "jenisys": position 2.7, 93 impressions, 10 clicks. Impressions mostly from India (123), then the UK and Australia (12 each); almost none from the US. Old URLs (`/services/IT-consulting`, `/industries`, `/services/cloud-solutions`…) still collect impressions and all 308-redirect correctly. |
+| Brand search "jenisys" (live US desktop check) | jenisys.in is **not in the top 20** in the US. Google treats the name as a misspelling of Genesys, Ginesys, Josys or Jenesys. A different company ranks with `jenisys.eu`. |
 | Search "jenisys.in" | Other companies only. |
 | Target terms ("ai automation agency", "mvp development company", "website maintenance services", "fixed price mvp development") | Not ranking. Page 1 is directories, "top 10" lists and Reddit, plus agency sites with years of links. |
 | Search Console | Not connected to OpenSEO, so real index status and queries are unknown. |
