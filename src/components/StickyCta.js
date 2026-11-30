@@ -19,7 +19,9 @@ export default function StickyCta() {
   useEffect(() => {
     const onScroll = () => {
       const nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 700;
-      setShow(decided && window.scrollY > 640 && !nearBottom);
+      // On the home page the hero has its own button and proof line: wait until it has scrolled past.
+      const hero = document.getElementById("hero-title")?.closest("section");
+      setShow(decided && window.scrollY > (hero ? hero.offsetHeight : 640) && !nearBottom);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
