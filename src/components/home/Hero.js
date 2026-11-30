@@ -57,8 +57,7 @@ export default function Hero() {
 
             <div className="mt-5 grid items-end gap-6 md:mt-6 md:grid-cols-12 md:gap-8">
               <p className="j-prism-statement md:col-span-7">
-                <span className="font-light text-ink/80">{card.statementLight}</span>{" "}
-                <span className="font-bold text-ink">{card.statementBold}</span>
+                {card.statementLight} {card.statementBold}
               </p>
               <div className="md:col-span-5">
                 <CalendarButton className="j-btn j-btn-primary w-full !min-h-[58px] !rounded-2xl !text-[16px] !font-semibold sm:!text-[17px]" source="hero">
@@ -86,8 +85,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-2 md:mt-10">
-          <a href="#reviews" className="inline-flex items-center gap-2 py-1 font-mono text-sm text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
+          <a href="#reviews" className="inline-flex items-center gap-2 py-2 text-[15px] text-ink transition-colors hover:text-signal focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">
             <span className="h-1.5 w-1.5 rounded-full bg-gain" aria-hidden="true" />
             Top Rated on Upwork · {upwork.fiveStarCount} of {upwork.reviewCount} reviews five stars
           </a>

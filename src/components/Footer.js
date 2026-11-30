@@ -68,10 +68,10 @@ const Footer = () => {
                 <br />
                 India
               </p>
-              <a href="tel:+918240384648" className="inline-block py-2 font-mono text-ink transition-colors duration-150 hover:text-signal">
+              <a href="tel:+918240384648" className="inline-block py-3 font-mono text-ink transition-colors duration-150 hover:text-signal">
                 +91 8240384648
               </a>
-              <a href="mailto:contact@jenisys.in" className="inline-block py-2 font-mono text-ink transition-colors duration-150 hover:text-signal">
+              <a href="mailto:contact@jenisys.in" className="inline-block py-3 font-mono text-ink transition-colors duration-150 hover:text-signal">
                 contact@jenisys.in
               </a>
             </address>

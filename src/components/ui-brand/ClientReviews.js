@@ -28,7 +28,7 @@ export default function ClientReviews({ n = "04", ground = "volt", id = "reviews
               <blockquote className="mt-5 font-display text-[20px] font-medium leading-[1.35] tracking-[-0.01em] text-ink md:text-[22px]">
                 “{r.quote}”
               </blockquote>
-              <p className="mt-auto pt-7 font-mono text-[13px] uppercase leading-snug tracking-[0.04em] text-ink-muted">
+              <p className="mt-auto pt-7 font-mono text-[13px] leading-snug text-ink-muted">
                 <span className="text-ink">Upwork client</span> · {r.project} · {r.date}
               </p>
             </li>

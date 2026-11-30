@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AdjudicationVisual } from "../visuals/CaseVisuals";
-import OutcomeShift from "../ui-brand/OutcomeShift";
 import { ChapterHead } from "../ui-brand/Chapter";
 import { caseStudies } from "./data";
 import { outcomes } from "@/lib/outcomes";
@@ -10,8 +9,6 @@ import { entries } from "@/lib/case-study-data";
 export default function FeaturedStory() {
   const main = caseStudies[0];
   const other = caseStudies[1];
-  const shift = outcomes.find((o) => o.slug === main.slug);
-  const otherShift = outcomes.find((o) => o.slug === other.slug);
   return (
     <section className="j-night j-edge j-section" aria-labelledby="story-title">
       <div className="j-wrap">
@@ -31,8 +28,7 @@ export default function FeaturedStory() {
           <div className="flex flex-col p-7 md:p-12">
             <span className="j-eyebrow">{main.industry}</span>
             <h3 className="j-h3 mt-3 text-ink">{main.title}</h3>
-            <div className="mt-8"><OutcomeShift o={shift} fill={false} /></div>
-            <p className="mt-8 max-w-[52ch] text-[16px] leading-relaxed text-ink-muted">{main.description}</p>
+            <p className="mt-6 max-w-[52ch] text-[16px] leading-relaxed text-ink-muted">{main.description}</p>
             <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-5 min-[420px]:grid-cols-2">
               {main.metrics.map(([k, v]) => (
                 <div key={k} className="min-w-0">
@@ -58,12 +54,9 @@ export default function FeaturedStory() {
             <span className="j-eyebrow">{other.industry}</span>
             <h3 className="j-h3 mt-2 text-ink">{other.title}</h3>
           </div>
-          <div className="flex shrink-0 items-baseline gap-3 whitespace-nowrap tabular-nums">
-            <s className="font-mono text-lg text-ink-muted">{otherShift.before}</s>
-            <span className="font-mono text-signal" aria-hidden="true">→</span>
-            <span className="font-display text-4xl font-bold tracking-[-0.03em] text-ink">{otherShift.after}{otherShift.unit}</span>
-            <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-gain">monthly close</span>
-          </div>
+          <span className="inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-signal">
+            Read the case study <span className="font-mono transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </span>
         </Link>
 
         <div className="mt-20">
