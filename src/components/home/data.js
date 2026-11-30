@@ -32,7 +32,7 @@ export const caseStudies = [
     industry: "Government / Construction",
     metrics: [
       ["Improvement", "67% faster"],
-      ["Scale", "Multiple ANAs"],
+      ["Scale", "Several nominating authorities"],
       ["Timeline", "7 months"],
     ],
   },

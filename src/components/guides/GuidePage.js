@@ -99,9 +99,9 @@ export default function GuidePage({ guide }) {
           {others.length > 0 && (
             <nav aria-label="More cost guides" className="mt-10">
               <p className="j-eyebrow mb-3">More cost guides</p>
-              <ul className="space-y-2">
+              <ul>
                 {others.map((g) => (
-                  <li key={g.slug}><Link href={`/guides/${g.slug}`} className="j-link">{g.title}</Link></li>
+                  <li key={g.slug}><Link href={`/guides/${g.slug}`} className="j-link inline-block py-2.5">{g.title}</Link></li>
                 ))}
               </ul>
             </nav>

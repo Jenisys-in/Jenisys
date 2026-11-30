@@ -39,7 +39,6 @@ export default function ServicePage({ slug }) {
   return (
     <div className="j-night">
       <header className="relative isolate overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 j-grid-bg opacity-50" />
         <div className="j-wrap grid items-center gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-2 lg:pb-24">
           <div>
             <nav aria-label="Breadcrumb" className="mb-8 font-mono text-[13px] text-ink-muted">

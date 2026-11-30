@@ -21,30 +21,26 @@ export default function Hero() {
     <section className="j-night relative isolate overflow-hidden" aria-labelledby="hero-title">
       {/* Static ribbon: shown until the live one is ready, and kept on low-power devices or without WebGL */}
       <RibbonStill className="j-hero-still absolute inset-0 -z-20 h-full w-full opacity-60 md:opacity-90" />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 j-grid-bg opacity-60" />
       <div aria-hidden="true" className="j-hero-ribbon absolute inset-0 -z-10">
         <RibbonMount />
       </div>
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-void" />
 
-      <div className="j-wrap pt-12 pb-10 md:pt-20 md:pb-14 lg:pt-20 lg:pb-14">
-        <p className="j-eyebrow mb-6 flex items-center gap-3">
-          <span className="inline-block h-px w-8 bg-gradient-to-r from-navy via-volt to-signal" aria-hidden="true" />
-          AI automation · MVP development
-        </p>
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
-          <h1 id="hero-title" className="lg:col-span-8">
-            <span className="j-hero-kicker">{hero.titleTop}</span>{" "}
-            <span className="relative block">
-              <span className="j-hero-shine">{hero.titleEffect}</span>
-              {/* Moving glint: drawn from data-text by CSS, so the words exist once in the page */}
-              <span className="j-glint" aria-hidden="true">
-                <span className="j-glint-text j-hero-shine-type" data-text={hero.titleEffect} />
-              </span>
+      <div className="j-wrap pt-12 pb-10 md:pt-16 md:pb-14">
+        <h1 id="hero-title" className="max-w-[56rem]">
+          <span className="j-hero-kicker">{hero.titleTop}</span>{" "}
+          <span className="relative block">
+            <span className="j-hero-shine">{hero.titleEffect}</span>
+            {/* Moving glint: drawn from data-text by CSS, so the words exist once in the page */}
+            <span className="j-glint" aria-hidden="true">
+              <span className="j-glint-text j-hero-shine-type" data-text={hero.titleEffect} />
             </span>
-          </h1>
-          <p className="j-lead max-w-[34rem] lg:col-span-4 lg:pb-2">{hero.lead}</p>
-        </div>
+          </span>
+        </h1>
+        <p className="mt-6 max-w-[40rem] text-[18px] leading-[1.55] text-ink md:text-[20px]">{hero.lead}</p>
+        <p className="mt-3 text-[15px] text-ink-muted">
+          Led by <Link href="/about" className="j-link">Tuhin Das</Link>, founder and engineer.
+        </p>
 
         {/* Glass call card over a beam of light */}
         <div className="relative mt-10 md:mt-12">

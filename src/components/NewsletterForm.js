@@ -51,7 +51,7 @@ export default function NewsletterForm() {
   };
 
   const field =
-    "w-full rounded-md border border-line bg-deep px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-signal focus-visible:ring-2 focus-visible:ring-signal transition-colors duration-150";
+    "w-full rounded-md border border-line bg-deep px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted focus:outline-none focus:border-signal focus-visible:ring-2 focus-visible:ring-signal transition-colors duration-150";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2.5">
@@ -65,7 +65,7 @@ export default function NewsletterForm() {
           type="submit"
           disabled={isSubmitting}
           aria-label="Subscribe to newsletter"
-          className="shrink-0 rounded-md border border-ink-muted px-3.5 text-ink transition-colors duration-150 hover:border-signal hover:text-signal disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+          className="min-h-[44px] min-w-[44px] shrink-0 rounded-md border border-ink-muted px-3.5 text-ink transition-colors duration-150 hover:border-signal hover:text-signal disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
         >
           <span className="font-mono" aria-hidden="true">→</span>
         </button>

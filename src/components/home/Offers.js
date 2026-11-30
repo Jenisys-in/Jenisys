@@ -1,9 +1,21 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import AutomationFlow from "../visuals/AutomationFlow";
-import MvpDevices from "../visuals/MvpDevices";
+import ProcessFlow from "./ProcessFlow";
 import { offerBySlug, money } from "@/lib/offers";
 import { ChapterHead } from "../ui-brand/Chapter";
+
+const automationSteps = [
+  { label: "An enquiry arrives", note: "Website form, email or message" },
+  { label: "It lands in your CRM", note: "No re-typing" },
+  { label: "An instant reply goes out", note: "Day and night" },
+  { label: "A follow-up sequence runs", note: "Until they answer or book" },
+];
+const mvpSteps = [
+  { label: "Discovery Sprint", note: "5 working days: scope, prototype, fixed quote ($499, credited)" },
+  { label: "Build with weekly demos", note: "About 6 weeks for a web MVP" },
+  { label: "Launch", note: "Live for real users" },
+  { label: "60 days of fixes", note: "Included after launch" },
+];
 
 // Visuals are dark artefacts: they keep Night inside the Paper chapter.
 function OfferRow({ offer, visual, flip }) {
@@ -42,10 +54,10 @@ export default function Offers() {
   return (
     <section className="j-paper j-section overflow-x-clip" aria-labelledby="offers-title">
       <div className="j-wrap">
-        <ChapterHead n="02" name="Two ways in" id="offers-title" title="Two ways we help businesses grow" className="j-rise" />
+        <ChapterHead n="02" name="Two ways in" id="offers-title" title="Pick the one that fits you" className="j-rise" />
         <div className="mt-16 flex flex-col gap-24 md:gap-32">
-          <OfferRow offer={offerBySlug["ai-automation"]} visual={<AutomationFlow />} />
-          <OfferRow offer={offerBySlug["mvp-development"]} visual={<MvpDevices />} flip />
+          <OfferRow offer={offerBySlug["ai-automation"]} visual={<ProcessFlow heading="Example: every enquiry followed up" steps={automationSteps} note="From the lead capture and follow-up automation. Your workflow is scoped in discovery." />} />
+          <OfferRow offer={offerBySlug["mvp-development"]} visual={<ProcessFlow heading="From idea to live product" steps={mvpSteps} note="Timings from the MVP Launch package. Fixed price agreed before the build." />} flip />
         </div>
       </div>
     </section>

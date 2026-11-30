@@ -6,11 +6,11 @@ export default function PageHero({ eyebrow = "", title, lead = "", crumbs = null
     <header className="j-night relative border-b border-line">
       <div className="j-wrap pt-14 pb-14 md:pt-20 md:pb-20">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mb-8 font-mono text-[13px] text-ink-muted">
+          <nav aria-label="Breadcrumb" className="mb-5 font-mono text-[13px] text-ink-muted">
             {crumbs.map((c, i) => (
               <span key={c.label}>
                 {i > 0 && <span className="mx-2" aria-hidden="true">/</span>}
-                {c.href ? <Link href={c.href} className="hover:text-ink">{c.label}</Link> : <span className="text-ink">{c.label}</span>}
+                {c.href ? <Link href={c.href} className="inline-block py-3 hover:text-ink">{c.label}</Link> : <span className="text-ink">{c.label}</span>}
               </span>
             ))}
           </nav>

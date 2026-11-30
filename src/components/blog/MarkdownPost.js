@@ -85,8 +85,8 @@ export default function MarkdownPost({ post }) {
           {toc.length > 2 && (
             <nav aria-label="In this article" className="mt-10 rounded-2xl border border-line p-5">
               <p className="j-eyebrow mb-3">In this article</p>
-              <ol className="list-decimal space-y-1.5 pl-5 text-[15px]">
-                {toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="j-link">{h.inline.map((t) => t.v).join("")}</a></li>)}
+              <ol className="list-decimal pl-5 text-[15px]">
+                {toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="j-link inline-block py-2.5">{h.inline.map((t) => t.v).join("")}</a></li>)}
               </ol>
             </nav>
           )}

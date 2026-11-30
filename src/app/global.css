@@ -1,6 +1,5 @@
 
 @import "tailwindcss";
-@plugin "tailwindcss-animate";
 
 /* ============================================
    Tokens
@@ -331,15 +330,6 @@ body {
 .j-reveal.is-in { transform: none; }
 @keyframes j-cookie-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* Grid of light — subtle hero backdrop */
-.j-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(34, 48, 95, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 48, 95, 0.45) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
-}
-
 /* Infinite marquee (tech stack) */
 @keyframes j-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .j-marquee { animation: j-marquee 40s linear infinite; }
@@ -395,9 +385,9 @@ body {
   background: linear-gradient(160deg, rgba(17, 29, 69, 0.95), rgba(10, 19, 48, 0.95));
   border: 1px solid rgba(76, 141, 255, 0.28);
   border-radius: 16px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.j-glow-signal { box-shadow: 0 0 0 1px rgba(20, 226, 249, 0.55), 0 0 36px rgba(20, 226, 249, 0.25), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+.j-glow-signal { box-shadow: 0 0 0 1px rgba(20, 226, 249, 0.55), 0 10px 22px -10px rgba(20, 226, 249, 0.35), 0 12px 24px -12px rgba(0, 0, 0, 0.65); }
 .j-stagger { transform: rotateX(6deg); }
 @media (min-width: 768px) {
   .j-stagger { transform: rotateX(6deg) translateX(calc(var(--i, 0) * 12px)); }
@@ -764,3 +754,6 @@ html[data-ribbon="live"] .j-hero-still { opacity: 0; }
   pointer-events: none;
 }
 @media (min-width: 1024px) { .j-hero-kicker { font-size: clamp(30px, 3.3vw, 44px); } }
+
+/* Paragraphs and list items avoid a lone word on the last line. */
+p, li, dd { text-wrap: pretty; }
