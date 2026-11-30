@@ -2,6 +2,8 @@
 import { offerBySlug, offerHeadlines } from "./offers";
 import { entries } from "./case-study-data";
 import { blogs } from "./blogData";
+import generated from "@/content/posts.generated.json";
+import { guides } from "./guides";
 
 const STATIC = {
   "": { kicker: "AI automation · MVP development", title: "We turn manual work into software that runs itself." },
@@ -27,9 +29,15 @@ export function ogContent(path = "") {
   }
   const bl = path.match(/^\/blog\/([\w-]+)$/);
   if (bl) {
-    const b = blogs.find((x) => x.slug === bl[1]);
+    const b = blogs.find((x) => x.slug === bl[1]) || generated.find((x) => x.slug === bl[1]);
     if (b) return { kicker: "Article · " + b.category, title: b.title };
   }
+  const gd = path.match(/^\/guides\/([\w-]+)$/);
+  if (gd) {
+    const g = guides.find((x) => x.slug === gd[1]);
+    if (g) return { kicker: "Cost guide", title: g.title };
+  }
+  if (path === "/guides") return { kicker: "Guides", title: "What software costs, answered plainly" };
   return STATIC[""];
 }
 

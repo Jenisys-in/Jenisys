@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/blog/build-posts.mjs",
     "build": "next build",
+    "prebuild": "node scripts/blog/build-posts.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "blog:check": "node scripts/blog/build-posts.mjs --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

@@ -1,6 +1,5 @@
 import Blog from '@/components/Blog';
 import { pageMeta } from "@/lib/seo";
-import Script from "next/script";
 
 export const metadata = pageMeta({
   title: "Blog: AI Automation, MVPs and Software Insights | Jenisys",
