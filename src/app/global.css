@@ -757,3 +757,9 @@ html[data-ribbon="live"] .j-hero-still { opacity: 0; }
 
 /* Paragraphs and list items avoid a lone word on the last line. */
 p, li, dd { text-wrap: pretty; }
+
+/* Pause control (WCAG 2.2.2): html[data-motion="paused"] stops the hero's looping light. */
+html[data-motion="paused"] .j-glint,
+html[data-motion="paused"] .j-glint-text,
+html[data-motion="paused"] .j-beam { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .j-motion-toggle { display: none; } }

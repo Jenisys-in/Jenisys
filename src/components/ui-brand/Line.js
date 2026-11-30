@@ -4,9 +4,9 @@
 const GRADIENT = (id, w = 1) => (
   // userSpaceOnUse: a horizontal line has a zero-height bounding box, which would paint nothing with the default units
   <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={w} y2="0">
-    <stop offset="0" stopColor="#1b2aa0" />
-    <stop offset=".5" stopColor="#4c8dff" />
-    <stop offset="1" stopColor="#14e2f9" />
+    <stop offset="0" stopColor="var(--color-navy)" />
+    <stop offset=".5" stopColor="var(--color-volt)" />
+    <stop offset="1" stopColor="var(--color-signal)" />
   </linearGradient>
 );
 
@@ -39,7 +39,7 @@ export function LineStraight({ className = "", arrow = true }) {
     <svg viewBox="0 0 600 24" preserveAspectRatio="none" className={`j-wipe h-6 w-full ${className}`} aria-hidden="true" focusable="false">
       <defs>{GRADIENT("jl-str", 600)}</defs>
       <path d={arrow ? "M0 12 L 590 12" : "M0 12 L 600 12"} fill="none" stroke="url(#jl-str)" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      {arrow && <path d="M584 5 L 598 12 L 584 19" fill="none" stroke="#14e2f9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+      {arrow && <path d="M584 5 L 598 12 L 584 19" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
     </svg>
   );
 }
@@ -50,7 +50,7 @@ export function LineArrow({ className = "" }) {
     <svg viewBox="0 0 64 20" className={`h-5 w-16 shrink-0 ${className}`} aria-hidden="true" focusable="false">
       <defs>{GRADIENT("jl-arr", 64)}</defs>
       <path d="M2 10 L 58 10" pathLength="1" className="j-draw" fill="none" stroke="url(#jl-arr)" strokeWidth="2" strokeLinecap="round" />
-      <path d="M50 3 L 60 10 L 50 17" fill="none" stroke="#14e2f9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M50 3 L 60 10 L 50 17" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -67,9 +67,9 @@ export function RibbonStill({ className = "", lite = false }) {
     <svg viewBox="0 0 960 600" preserveAspectRatio="xMaxYMid slice" className={className} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="rs-g" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#1b2aa0" />
-          <stop offset=".55" stopColor="#4c8dff" />
-          <stop offset="1" stopColor="#14e2f9" />
+          <stop offset="0" stopColor="var(--color-navy)" />
+          <stop offset=".55" stopColor="var(--color-volt)" />
+          <stop offset="1" stopColor="var(--color-signal)" />
         </linearGradient>
         {!lite && <filter id="rs-b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2" /></filter>}
       </defs>

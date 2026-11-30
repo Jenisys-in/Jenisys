@@ -46,12 +46,12 @@ export default function MvpDevices({ className = "" }) {
                 <div className="h-14 rounded-lg border border-signal/40 bg-signal/10" />
               </div>
               <svg viewBox="0 0 200 50" className="h-14 w-full">
-                <path d="M0 40 C 30 38, 40 20, 70 24 S 120 10, 150 16 S 185 6, 200 4" fill="none" stroke="#14e2f9" strokeWidth="2" />
+                <path d="M0 40 C 30 38, 40 20, 70 24 S 120 10, 150 16 S 185 6, 200 4" fill="none" stroke="var(--color-signal)" strokeWidth="2" />
                 <path d="M0 40 C 30 38, 40 20, 70 24 S 120 10, 150 16 S 185 6, 200 4 L200 50 L0 50Z" fill="url(#mvp-a)" />
                 <defs>
                   <linearGradient id="mvp-a" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#14e2f9" stopOpacity=".25" />
-                    <stop offset="1" stopColor="#14e2f9" stopOpacity="0" />
+                    <stop offset="0" stopColor="var(--color-signal)" stopOpacity=".25" />
+                    <stop offset="1" stopColor="var(--color-signal)" stopOpacity="0" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -70,7 +70,7 @@ export default function MvpDevices({ className = "" }) {
         </div>
         {/* Launch chip */}
         <div className="j-card3d absolute bottom-[4%] left-[8%] flex items-center gap-2 px-3 py-2" style={{ transform: "translateZ(60px)" }}>
-          <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_#3ee59c]" />
+          <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_var(--color-gain)]" />
           <span className="font-mono text-[12px] text-ink">Deployed to production</span>
         </div>
       </div>

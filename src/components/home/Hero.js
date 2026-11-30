@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock3, CircleDollarSign, Route, Asterisk } from "lucide-react";
 import RibbonMount from "./RibbonMount";
 import CalendarButton from "./CalendarButton";
+import MotionToggle from "./MotionToggle";
 import { RibbonStill } from "../ui-brand/Line";
 import { hero } from "./data";
 import { upwork } from "@/lib/upwork";
@@ -85,22 +86,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 md:mt-10">
-          <Link
-            href="/case-study/nsw-sopa-adjudication-platform"
-            className="group inline-flex flex-wrap items-baseline gap-x-4 gap-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
-          >
-            <span className="font-mono text-sm text-ink-muted">Claims processing, NSW government registry</span>
-            <span className="flex items-baseline gap-3 tabular-nums">
-              <s className="font-mono text-lg text-ink-muted">18 days</s>
-              <span className="font-mono text-signal" aria-hidden="true">→</span>
-              <span className="font-display text-3xl font-bold tracking-[-0.03em] text-ink">6 days</span>
-            </span>
-          </Link>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-2 md:mt-10">
           <a href="#reviews" className="inline-flex items-center gap-2 py-1 font-mono text-sm text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">
             <span className="h-1.5 w-1.5 rounded-full bg-gain" aria-hidden="true" />
             Top Rated on Upwork · {upwork.fiveStarCount} of {upwork.reviewCount} reviews five stars
           </a>
+          <MotionToggle />
         </div>
       </div>
     </section>

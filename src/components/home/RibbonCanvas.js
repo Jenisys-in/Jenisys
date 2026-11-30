@@ -120,7 +120,7 @@ export default function RibbonCanvas({ className = "" }) {
       raf = requestAnimationFrame(loop);
     };
     const play = () => {
-      if (reduce || running || !visible || document.hidden) return;
+      if (reduce || running || !visible || document.hidden || document.documentElement.dataset.motion === "paused") return;
       running = true;
       raf = requestAnimationFrame(loop);
     };
@@ -152,6 +152,8 @@ export default function RibbonCanvas({ className = "" }) {
       mouse.ty = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
+    const onMotion = () => (document.documentElement.dataset.motion === "paused" ? pause() : play());
+    window.addEventListener("j-motion", onMotion);
 
     return () => {
       delete document.documentElement.dataset.ribbon;
@@ -160,6 +162,7 @@ export default function RibbonCanvas({ className = "" }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("j-motion", onMotion);
       const lose = gl.getExtension("WEBGL_lose_context");
       if (lose) lose.loseContext();
     };

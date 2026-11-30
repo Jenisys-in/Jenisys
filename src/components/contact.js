@@ -347,13 +347,13 @@ function Contact() {
                             onChange={handleChange}
                             aria-invalid={errors.personalData ? true : undefined}
                             aria-describedby={errors.personalData ? "f-personalData-err" : undefined}
-                            className="mt-0.5 h-5 w-5 shrink-0 accent-[#1652d9]"
+                            className="mt-0.5 h-5 w-5 shrink-0 accent-volt-day"
                           />
                           <span>I agree that Jenisys may use my details to reply to this brief. <span className="text-signal" aria-hidden="true">*</span></span>
                         </label>
                         {errors.personalData && <p id="f-personalData-err" className="text-sm text-alert">{errors.personalData}</p>}
                         <label className="flex min-h-[44px] items-start gap-3 text-[15px] text-ink-muted">
-                          <input id="f-marketing" type="checkbox" name="marketing" checked={formData.marketing} onChange={handleChange} className="mt-0.5 h-5 w-5 shrink-0 accent-[#1652d9]" />
+                          <input id="f-marketing" type="checkbox" name="marketing" checked={formData.marketing} onChange={handleChange} className="mt-0.5 h-5 w-5 shrink-0 accent-volt-day" />
                           <span>Send me occasional updates by email.</span>
                         </label>
                         <p className="mt-1 text-sm text-ink-muted">See our <Link href="/privacy-policy" className="j-link">Privacy Policy</Link>.</p>

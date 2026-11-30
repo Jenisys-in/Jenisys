@@ -20,14 +20,14 @@ export default function AutomationFlow({ className = "" }) {
           <path d="M70 52 C 250 52, 270 120, 260 132 S 120 200, 120 212 S 300 290, 450 300" stroke="url(#af-g)" strokeWidth="2" strokeDasharray="4 6" />
           <defs>
             <linearGradient id="af-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#1b2aa0" />
-              <stop offset=".5" stopColor="#4c8dff" />
-              <stop offset="1" stopColor="#14e2f9" />
+              <stop offset="0" stopColor="var(--color-navy)" />
+              <stop offset=".5" stopColor="var(--color-volt)" />
+              <stop offset="1" stopColor="var(--color-signal)" />
             </linearGradient>
           </defs>
         </svg>
         <span
-          className="j-packet absolute left-0 top-0 h-3 w-3 rounded-full bg-signal shadow-[0_0_16px_#14e2f9]"
+          className="j-packet absolute left-0 top-0 h-3 w-3 rounded-full bg-signal shadow-[0_0_16px_var(--color-signal)]"
           style={{ offsetPath: "path('M70 52 C 250 52, 270 120, 260 132 S 120 200, 120 212 S 300 290, 450 300')" }}
         />
         {steps.map((s, i) => {

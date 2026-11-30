@@ -31,7 +31,6 @@ export const caseStudies = [
       "Replaced a manual, paper-driven claims process with structured digital workflows under the NSW SOPA framework — cutting processing time from 18 days to 6.",
     industry: "Government / Construction",
     metrics: [
-      ["Improvement", "67% faster"],
       ["Scale", "Several nominating authorities"],
       ["Timeline", "7 months"],
     ],

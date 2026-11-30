@@ -17,7 +17,7 @@ export default function SupportVisual({ className = "" }) {
           <div className="flex items-center justify-between">
             <span className="text-[14px] font-medium text-ink">System status</span>
             <span className="flex items-center gap-2 font-mono text-[12px] text-gain">
-              <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_#3ee59c] j-pulse" /> All systems normal
+              <span className="h-2 w-2 rounded-full bg-gain shadow-[0_0_10px_var(--color-gain)] j-pulse" /> All systems normal
             </span>
           </div>
           <div className="mt-4 flex gap-1" aria-hidden="true">
