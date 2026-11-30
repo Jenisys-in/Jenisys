@@ -6,18 +6,20 @@ Goal: 2–3 posts a month that answer real buyer questions, rank, get quoted by 
 
 ## Permission (granted by the owner on 30 November 2026)
 
-The owner asked for posts to go live without manual review. That permission covers **only**:
+The owner asked for posts to go live without manual review (`mode: "live"` in `content/blog/registry.json`). That permission covers **only**:
 - new or edited files in `content/blog/` (posts and `registry.json`),
 - the generated file `src/content/posts.generated.json`,
 - merging the pull request that contains only those files, and submitting the new URLs to IndexNow.
 
-Do **not** merge if the change touches anything else (site code, dependencies, config, other pages), if any check fails, or if you are unsure a claim is true. Leave the pull request open, send a push notification, and stop. To return to manual review, the owner says "blog: draft mode" (open PRs, never merge) or "stop the blog automation" (disable the scheduled task).
+Do **not** merge if the change touches anything else (site code, dependencies, config, other pages), if any check fails, or if you are unsure a claim is true. Leave the pull request open, send a push notification, and stop. To return to manual review, the owner says "blog: draft mode" (set `mode` to `draft`: open PRs, never merge) or "stop the blog automation" (disable the scheduled task `trig_…` with update_trigger enabled=false).
 
 ## The run, step by step
 
 ### 0. Start
-1. `cd /home/user/Jenisys` (clone `https://github.com/Jenisys-in/Jenisys` there if missing). `git fetch origin main`, check out `claude/charming-goldberg-dyj5cz`, `git merge --no-edit origin/main`. Never force-push. GitHub only through `gh api` REST.
-2. `npm ci` if `node_modules` is missing. Read `content/blog/registry.json` and OpenSEO `get_project_context` (business facts, writing preferences, research log). Do not re-buy research listed in the log.
+1. `cd /home/user/Jenisys` (clone `https://github.com/Jenisys-in/Jenisys` there if missing). `git fetch origin main claude/charming-goldberg-dyj5cz`, check out `claude/charming-goldberg-dyj5cz`, `git merge --no-edit origin/main`. Never force-push. GitHub only through `gh api` REST.
+2. **Stop conditions, checked first:** if the OpenSEO tools are not available, or `gh` does not work, send a push notification ("Blog run stopped: <tool> unavailable") and stop. Never write a post without research data. If **any tool call is denied** during the run, do not look for another way around it: leave any PR open, notify, stop.
+3. Read `mode` in `content/blog/registry.json`: `live` = merge after all checks pass; `draft` = open the PR and never merge.
+4. `npm ci` if `node_modules` is missing. Read `content/blog/registry.json` and OpenSEO `get_project_context` (business facts, writing preferences, research log). Do not re-buy research listed in the log.
 
 ### 1. Measure (no credits)
 - `get_search_console_performance` for the last 28 days: dimensions `["query","page"]`, and pages under `/blog/` and `/guides/`.

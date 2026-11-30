@@ -1,4 +1,6 @@
 {
+  "mode": "live",
+  "_mode": "live = merge after all checks pass; draft = open the PR but never merge. The owner changes this by saying 'blog: draft mode' or 'blog: live mode'.",
   "_about": "Memory for the blog automation (planning/blog-autopilot.md). reservedKeywords: one URL per target search. posts: what each post targets and how it performs. runs: one line per automated run.",
   "reservedKeywords": {
     "mvp development cost": "/guides/mvp-development-cost",
