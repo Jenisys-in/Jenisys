@@ -1,5 +1,4 @@
 "use client";
-import { track as vercelTrack } from "@vercel/analytics";
 import { signal } from "./visitor";
 
 // Conversion events that also count as buying signals for the CRM (sent only with cookie consent).
@@ -12,17 +11,12 @@ const SIGNALS = {
   evaluation_finished: "evaluation_finished",
 };
 
-// Conversion events. Vercel Analytics is cookie-free, so these run without consent.
+// Conversion events that count as CRM buying signals (the visitor tracker applies cookie consent).
 // Event names: call_opened, brief_started, brief_sent, newsletter_joined, pricing_viewed, evaluation_finished.
-export function track(name, props) {
+export function track(name) {
   try {
     if (SIGNALS[name]) signal(SIGNALS[name]);
   } catch {
     /* never affect the page */
-  }
-  try {
-    vercelTrack(name, props);
-  } catch {
-    /* analytics blocked or unavailable: never affect the page */
   }
 }
