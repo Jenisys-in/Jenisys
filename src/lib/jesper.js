@@ -1,7 +1,7 @@
 import "server-only";
 
 // Server-only client for the Jesper CRM API. The key never reaches the browser.
-// Set JESPER_API_URL (e.g. https://…neon.tech) and JESPER_API_KEY (scopes: leads:write, web:write) in Vercel.
+// Set JESPER_API_URL (e.g. https://…neon.tech) and JESPER_API_KEY (scopes: leads:write, web:write) in Cloudflare.
 // Without them every call is skipped and the website keeps working on Supabase alone.
 
 const TIMEOUT_MS = 8000;

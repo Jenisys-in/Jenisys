@@ -1,6 +1,6 @@
 # Moving jenisys.in from Vercel to Cloudflare Workers
 
-Status: code ready on branch `claude/cloudflare-trial`; DNS zone added to Cloudflare; site still served by Vercel.
+Status: DONE on 2 December 2026. jenisys.in and www.jenisys.in are served by the Cloudflare Worker `jenisys`; every push to `main` builds and deploys through Cloudflare Workers Builds (`npx opennextjs-cloudflare build`, `npx wrangler deploy`). Vercel is no longer used.
 
 ## What changed in the code
 - `open-next.config.ts`, `wrangler.jsonc`, `worker.js`: OpenNext build for Cloudflare Workers. `worker.js` adds the daily scheduled job (replaces the Vercel cron in `vercel.json`; same route, `CRON_SECRET` bearer header).
