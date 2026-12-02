@@ -5,6 +5,15 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "jenisys" }],
+  // Public values only. Secrets (SUPABASE_SERVICE_ROLE_KEY, JESPER_API_KEY, JESPER_API_URL,
+  // CAL_WEBHOOK_SECRET, CRON_SECRET, EMAIL, EMAIL_PASS, CLOUDINARY_*) live in the Cloudflare dashboard and survive deploys.
+  "vars": {
+    "SUPABASE_URL": "https://oxpzchpuncbpomiopcwh.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://oxpzchpuncbpomiopcwh.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_RT5vbccGZEs35i4XgQz00Q_8IrAiD07"
+  },
   // Replaces the Vercel cron in vercel.json: runs the daily heartbeat and lead retry job.
   "triggers": { "crons": ["17 4 * * *"] },
   "observability": { "enabled": true }
