@@ -14,6 +14,15 @@
     "NEXT_PUBLIC_SUPABASE_URL": "https://oxpzchpuncbpomiopcwh.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_RT5vbccGZEs35i4XgQz00Q_8IrAiD07"
   },
+  // Preview builds (every branch except main) get only the public values and no secrets, so previews never touch live data.
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://oxpzchpuncbpomiopcwh.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_URL": "https://oxpzchpuncbpomiopcwh.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_RT5vbccGZEs35i4XgQz00Q_8IrAiD07"
+    },
+    "images": { "binding": "IMAGES" }
+  },
   // Replaces the Vercel cron in vercel.json: runs the daily heartbeat and lead retry job.
   "triggers": { "crons": ["17 4 * * *"] },
   "observability": { "enabled": true }
