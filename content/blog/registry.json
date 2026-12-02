@@ -16,7 +16,9 @@
     "website maintenance services": "/services/support",
     "nsw sopa": "/blog/nsw-sopa-payment-system",
     "n8n vs zapier": "/blog/n8n-vs-zapier-vs-make",
-    "n8n vs make vs zapier": "/blog/n8n-vs-zapier-vs-make"
+    "n8n vs make vs zapier": "/blog/n8n-vs-zapier-vs-make",
+    "accounts receivable automation": "/blog/accounts-receivable-automation-small-business",
+    "how to automate invoice processing": "/blog/accounts-receivable-automation-small-business"
   },
   "posts": [
     {
@@ -29,6 +31,17 @@
       "published": "2026-11-30",
       "why": "720 US searches/month, KD 10; 110/month KD 17 for the three-way version; we build with all three",
       "snapshots": []
+    },
+    {
+      "slug": "accounts-receivable-automation-small-business",
+      "targetKeyword": "accounts receivable automation",
+      "secondary": [
+        "how to automate invoice processing"
+      ],
+      "cluster": "costs",
+      "published": "2026-12-02",
+      "why": "260 US searches/month, KD 20, commercial intent (CPC about $124); 90/month KD 24 for the how-to version; backed by our SaaS billing case study (dunning workflow, monthly close 2 days to 4 hours). Head terms like 'invoice processing automation' are held by large vendors, so this is the winnable angle.",
+      "snapshots": []
     }
   ],
   "runs": [
@@ -38,6 +51,13 @@
       "slug": "n8n-vs-zapier-vs-make",
       "credits": "~170 (3 research seeds)",
       "notes": "First post, written by hand following the playbook to prove the pipeline."
+    },
+    {
+      "date": "2026-12-02",
+      "action": "new",
+      "slug": "accounts-receivable-automation-small-business",
+      "credits": "about 15 (2 SERPs, 7 keyword metrics)",
+      "notes": "No post data in Search Console yet (first post is 2 days old); chose a new post. Outside facts: Xero and QuickBooks invoice reminder help pages, n8n Xero node docs."
     }
   ]
 }
