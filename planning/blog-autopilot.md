@@ -78,7 +78,7 @@ Body rules:
 ### 7. Publish
 1. Commit (`Blog: <title>`) and push the branch.
 2. Open a PR with `gh api repos/Jenisys-in/Jenisys/pulls` (base `main`). PR body: the target keyword and why it was chosen (volume, difficulty, Search Console evidence), the internal links, and a **claims table**: every factual claim → its source URL or repository file.
-3. Wait for the Vercel preview check to succeed (`gh api repos/Jenisys-in/Jenisys/commits/<sha>/check-runs` or the PR's Vercel comment).
+3. Wait for the `Workers Builds: jenisys` check (Cloudflare) to report `success` on the PR's head commit: read it with `gh api repos/Jenisys-in/Jenisys/commits/<sha>/check-runs` and check the `conclusion` field of that check run itself, not a general "check suite completed" event. Hosting moved from Vercel to Cloudflare on 2 December 2026; merging to `main` deploys automatically.
 4. Squash-merge: `gh api repos/Jenisys-in/Jenisys/pulls/<n>/merge -X PUT -f merge_method=squash`.
 5. Poll `https://www.jenisys.in/blog/<slug>` until it returns 200 (up to 10 minutes).
 6. OpenSEO `submit_indexnow_urls` with the post URL and `https://www.jenisys.in/blog`.
