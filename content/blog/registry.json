@@ -18,7 +18,9 @@
     "n8n vs zapier": "/blog/n8n-vs-zapier-vs-make",
     "n8n vs make vs zapier": "/blog/n8n-vs-zapier-vs-make",
     "accounts receivable automation": "/blog/accounts-receivable-automation-small-business",
-    "how to automate invoice processing": "/blog/accounts-receivable-automation-small-business"
+    "how to automate invoice processing": "/blog/accounts-receivable-automation-small-business",
+    "zapier alternatives": "/blog/zapier-alternatives-for-small-business",
+    "zapier competitors": "/blog/zapier-alternatives-for-small-business"
   },
   "posts": [
     {
@@ -42,6 +44,17 @@
       "published": "2026-12-02",
       "why": "260 US searches/month, KD 20, commercial intent (CPC about $124); 90/month KD 24 for the how-to version; backed by our SaaS billing case study (dunning workflow, monthly close 2 days to 4 hours). Head terms like 'invoice processing automation' are held by large vendors, so this is the winnable angle.",
       "snapshots": []
+    },
+    {
+      "slug": "zapier-alternatives-for-small-business",
+      "targetKeyword": "zapier alternatives",
+      "secondary": [
+        "zapier competitors"
+      ],
+      "cluster": "automation-tools",
+      "published": "2026-12-12",
+      "why": "590 US searches/month, KD 2, commercial intent (CPC about $25); 320/month KD 2 for 'zapier competitors'. Page 1 is mostly vendor listicles, so an honest when-to-switch angle with sourced licence and billing facts is the way in.",
+      "snapshots": []
     }
   ],
   "runs": [
@@ -58,6 +71,13 @@
       "slug": "accounts-receivable-automation-small-business",
       "credits": "about 15 (2 SERPs, 7 keyword metrics)",
       "notes": "No post data in Search Console yet (first post is 2 days old); chose a new post. Outside facts: Xero and QuickBooks invoice reminder help pages, n8n Xero node docs."
+    },
+    {
+      "date": "2026-12-12",
+      "action": "new",
+      "slug": "zapier-alternatives-for-small-business",
+      "credits": "about 10 (1 SERP, 10 keyword metrics)",
+      "notes": "Search Console shows no impressions for the two blog posts yet (2 and 12 days old), so no refresh candidate; wrote a new post. Outside facts: Zapier, Make, n8n pricing and licence pages, Microsoft Learn Power Automate licensing FAQ."
     }
   ]
 }
