@@ -73,7 +73,7 @@ export async function POST(req) {
   if (!visitorId || !session || !events.length) return new NextResponse(null, { status: 400 });
 
   const meta = cleanMeta(body.m);
-  meta.country = str(req.headers.get("x-vercel-ip-country"), 2);
+  meta.country = str(req.headers.get("cf-ipcountry") || req.headers.get("x-vercel-ip-country"), 2);
 
   const { data: visitor, error } = await getSupabase().rpc("record_web_events", {
     p_visitor: visitorId, p_session: session, p_meta: meta, p_events: events,

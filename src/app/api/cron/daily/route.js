@@ -4,12 +4,12 @@ import { syncPending } from "@/lib/leads-sync";
 import { jesperHealth } from "@/lib/jesper";
 import { notify } from "@/lib/notify";
 
-// Daily maintenance, run by Vercel Cron (vercel.json):
+// Daily maintenance, run by a Cloudflare Cron Trigger (wrangler.jsonc, worker.js):
 //  1. Writes a heartbeat row, so the free Supabase project never counts as inactive and pauses.
 //  2. Calls Jesper's /health, which runs a query and wakes the CRM database.
 //  3. Retries any lead or booking that has not reached Jesper yet.
 //  4. Deletes raw page events older than 90 days and anonymous visitors unseen for 180 days.
-// With CRON_SECRET set, only Vercel Cron can run it. Without it, it runs at most once every 6 hours.
+// With CRON_SECRET set, only the scheduled trigger can run it. Without it, it runs at most once every 6 hours.
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

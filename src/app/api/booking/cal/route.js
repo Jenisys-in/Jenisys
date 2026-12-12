@@ -4,7 +4,7 @@ import { getSupabase } from "@/lib/supabase-server";
 import { syncBooking } from "@/lib/leads-sync";
 
 // Cal.com webhook: Settings → Developer → Webhooks → Subscriber URL https://www.jenisys.in/api/booking/cal,
-// with a secret. The same secret goes in Vercel as CAL_WEBHOOK_SECRET.
+// with a secret. The same secret goes in Cloudflare as CAL_WEBHOOK_SECRET.
 // Every request is checked against Cal.com's signature (HMAC-SHA256 of the raw body, header
 // x-cal-signature-256) before anything is read. Cal.com retries deliveries; each booking is stored once.
 

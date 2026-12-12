@@ -11,7 +11,7 @@ export function middleware(req) {
   // fast browsing and crawlers, because Next.js prefetches every on-screen link.
   // Separate buckets, so page-event beacons can never use up a visitor's allowance for sending a form.
   if (req.nextUrl.pathname.startsWith("/api/")) {
-    const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+    const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
     const bucket = req.nextUrl.pathname === "/api/t" ? "t" : req.nextUrl.pathname.startsWith("/api/cron/") ? "cron" : "api";
     const limit = bucket === "t" ? 90 : bucket === "cron" ? 5 : 20;
     const key = `${bucket}:${ip}`;
