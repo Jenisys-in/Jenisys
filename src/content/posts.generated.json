@@ -1,5 +1,655 @@
 [
  {
+  "slug": "zapier-alternatives-for-small-business",
+  "title": "Zapier alternatives for a small business: when to switch and what to switch to",
+  "seoTitle": "Zapier Alternatives for Small Business: When to Switch",
+  "description": "When a Zapier bill or limit is a reason to move, and how Make, n8n, Power Automate or a small custom build compares on cost model, hosting and fit.",
+  "date": "2026-12-12",
+  "category": "Automation tools",
+  "cluster": "automation-tools",
+  "targetKeyword": "zapier alternatives",
+  "secondary": "zapier competitors",
+  "updated": "2026-12-12",
+  "tree": [
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Switch from Zapier when your workflows are long, run often or touch data you want to control, because Zapier counts every successful action as a task. Make suits visual, branching workflows. n8n suits long or high-volume ones and can be self-hosted. Power Automate fits Microsoft 365 teams. Custom code is better when the logic is heavy. If your Zaps are short and cheap, stay put."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "when-is-it-worth-leaving-zapier",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When is it worth leaving Zapier?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Most small businesses do not need to leave. Zapier is quick to set up and has a large app directory, which is why many teams start there."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Three situations are worth a closer look:"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "The bill grows faster than the value."
+      },
+      {
+       "t": "text",
+       "v": " Zapier counts a task for each successful action a Zap performs ("
+      },
+      {
+       "t": "link",
+       "v": "Zapier help: how task usage is measured",
+       "href": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier"
+      },
+      {
+       "t": "text",
+       "v": "). A workflow with many steps that runs hundreds of times a day adds up quickly."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "The workflow has become a program."
+      },
+      {
+       "t": "text",
+       "v": " Many branches, lookups, loops and error handling are painful in a step list."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Data control matters."
+      },
+      {
+       "t": "text",
+       "v": " If the workflow handles client records, you may want it on infrastructure you control."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "If none of these apply, you are paying for convenience, and that can be a good trade."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "how-do-the-main-alternatives-differ",
+    "inline": [
+     {
+      "t": "text",
+      "v": "How do the main alternatives differ?"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "head": [
+     [
+      {
+       "t": "text",
+       "v": "Option"
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "How it charges"
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "Best fit"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      [
+       {
+        "t": "text",
+        "v": "Make"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Credits. One operation uses one credit by default; some AI apps vary ("
+       },
+       {
+        "t": "link",
+        "v": "Make help",
+        "href": "https://help.make.com/credits-and-operations"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Visual, branching workflows"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "n8n"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "One execution per workflow run on n8n Cloud ("
+       },
+       {
+        "t": "link",
+        "v": "n8n pricing",
+        "href": "https://n8n.io/pricing/"
+       },
+       {
+        "t": "text",
+        "v": "); self-hosting is also possible"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Long or frequent workflows, data control"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Power Automate"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Licence-based; Microsoft 365 plans cover standard connectors ("
+       },
+       {
+        "t": "link",
+        "v": "Microsoft licensing FAQ",
+        "href": "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Teams already on Microsoft 365"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Small custom service"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Build once, then hosting and maintenance"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Heavy logic, strict reliability"
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "We leave out tool prices because plans change often. Check each pricing page before you decide. Our longer comparison of "
+     },
+     {
+      "t": "link",
+      "v": "n8n, Zapier and Make",
+      "href": "/blog/n8n-vs-zapier-vs-make"
+     },
+     {
+      "t": "text",
+      "v": " explains each billing unit with examples."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "when-is-make-the-better-choice",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When is Make the better choice?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Make suits workflows that branch, such as \"if the invoice is over a set amount, send it for approval, otherwise file it\". The visual builder shows every path on one screen, which makes a complex flow easier to read and change than a long list of steps."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Watch AI steps. Make's help pages say some AI apps use a variable number of credits per run ("
+     },
+     {
+      "t": "link",
+      "v": "Make help: credits and operations",
+      "href": "https://help.make.com/credits-and-operations"
+     },
+     {
+      "t": "text",
+      "v": "), so test with real volumes before you estimate a monthly cost."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "when-is-n8n-the-better-choice",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When is n8n the better choice?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "n8n fits long workflows, frequent runs and sensitive data. On n8n Cloud, a run counts as one execution however many steps it has ("
+     },
+     {
+      "t": "link",
+      "v": "n8n pricing",
+      "href": "https://n8n.io/pricing/"
+     },
+     {
+      "t": "text",
+      "v": "), so adding steps does not add to the bill the way it does elsewhere."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "n8n can also be self-hosted. Its Community edition is free and runs under the Sustainable Use License, which n8n calls fair-code rather than open source. In plain terms, it is free for you and your own team to build and run workflows. Different rules apply if outside parties build workflows on your instance or you host it as a service for others ("
+     },
+     {
+      "t": "link",
+      "v": "n8n docs: community license",
+      "href": "https://docs.n8n.io/n8n-community-license"
+     },
+     {
+      "t": "text",
+      "v": "). Read the licence before you plan anything beyond internal use."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Self-hosting is not free in effort. Someone has to keep the server updated, backed up and secure."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "when-does-power-automate-make-sense",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When does Power Automate make sense?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Power Automate suits businesses that already live in Microsoft 365. Microsoft's licensing FAQ says users on a Microsoft 365 plan can use standard connectors only, while premium connectors need an additional licence, with some exceptions such as Dataverse for Teams environments ("
+     },
+     {
+      "t": "link",
+      "v": "Microsoft Learn: Power Automate licensing FAQ",
+      "href": "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs"
+     },
+     {
+      "t": "text",
+      "v": ")."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Check which connectors your workflow needs before you commit. A flow that uses one premium connector changes who needs which licence."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "when-is-custom-code-better-than-any-of-these",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When is custom code better than any of these?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When the logic is the hard part. Proration, usage-based billing, approvals with many rules and anything that must never lose a record are easier to test and trust in code than in a visual builder."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "One of our clients, a US SaaS company, had billing spread across Stripe, an internal database and a spreadsheet. We built a billing layer with a dunning workflow, and monthly close went from two days to about four hours. Details are in the "
+     },
+     {
+      "t": "link",
+      "v": "SaaS billing case study",
+      "href": "/case-study/us-saas-subscription-billing-platform"
+     },
+     {
+      "t": "text",
+      "v": ". That project was large because the billing rules were complex. A simpler need rarely justifies it."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "how-do-you-choose-and-move-without-breaking-things",
+    "inline": [
+     {
+      "t": "text",
+      "v": "How do you choose and move without breaking things?"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "List your workflows"
+      },
+      {
+       "t": "text",
+       "v": " and mark the five that run most often or matter most."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Estimate the unit each tool counts"
+      },
+      {
+       "t": "text",
+       "v": " (tasks, credits, executions) for those five, using your real volumes."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Rebuild one workflow first"
+      },
+      {
+       "t": "text",
+       "v": ", run it beside the old one for a week and compare results."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Move the rest gradually"
+      },
+      {
+       "t": "text",
+       "v": ", and keep a rollback note for each."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "If you would rather have someone scope this, an "
+     },
+     {
+      "t": "link",
+      "v": "AI automation build",
+      "href": "/services/ai-automation"
+     },
+     {
+      "t": "text",
+      "v": " starts at $1,500 fixed for one workflow, live in about 2 weeks. Our "
+     },
+     {
+      "t": "link",
+      "v": "AI automation cost guide",
+      "href": "/guides/ai-automation-cost"
+     },
+     {
+      "t": "text",
+      "v": " shows what moves the price."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "frequently-asked-questions",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Frequently asked questions"
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "is-there-a-free-zapier-alternative",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Is there a free Zapier alternative?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Some tools offer free plans, and n8n's Community edition is free to self-host for your own team under its licence. Free still costs time to set up and maintain, so count that too."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "what-is-the-best-zapier-alternative-for-a-small-business",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What is the best Zapier alternative for a small business?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "It depends on the workflow. Make suits visual branching, n8n suits long or frequent runs, and Power Automate suits Microsoft 365 teams. For a few short Zaps, Zapier may already be the right tool."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "will-i-lose-my-zaps-if-i-switch",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Will I lose my Zaps if I switch?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "In general, Zaps do not import into other tools, so plan to rebuild each workflow. Rebuild the most important one first and run both side by side before you switch the rest."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "do-i-need-a-developer-to-switch",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Do I need a developer to switch?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Not always. Make and Power Automate are built for non-developers, and n8n is friendlier with some technical skill. Heavy logic or sensitive data usually justifies a developer."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-you-help-us-decide",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can you help us decide?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes. "
+     },
+     {
+      "t": "link",
+      "v": "Book a free 30-minute call",
+      "href": "/contact"
+     },
+     {
+      "t": "text",
+      "v": " and bring your three most expensive or most fragile workflows. We will tell you honestly whether to switch, which tool fits, and whether it is worth paying for."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is there a free Zapier alternative?",
+    "a": "Some tools offer free plans, and n8n's Community edition is free to self-host for your own team under its licence. Free still costs time to set up and maintain, so count that too."
+   },
+   {
+    "q": "What is the best Zapier alternative for a small business?",
+    "a": "It depends on the workflow. Make suits visual branching, n8n suits long or frequent runs, and Power Automate suits Microsoft 365 teams. For a few short Zaps, Zapier may already be the right tool."
+   },
+   {
+    "q": "Will I lose my Zaps if I switch?",
+    "a": "In general, Zaps do not import into other tools, so plan to rebuild each workflow. Rebuild the most important one first and run both side by side before you switch the rest."
+   },
+   {
+    "q": "Do I need a developer to switch?",
+    "a": "Not always. Make and Power Automate are built for non-developers, and n8n is friendlier with some technical skill. Heavy logic or sensitive data usually justifies a developer."
+   },
+   {
+    "q": "Can you help us decide?",
+    "a": "Yes. Book a free 30-minute call and bring your three most expensive or most fragile workflows. We will tell you honestly whether to switch, which tool fits, and whether it is worth paying for."
+   }
+  ],
+  "words": 1008,
+  "readingTime": "5 min read"
+ },
+ {
   "slug": "accounts-receivable-automation-small-business",
   "title": "Accounts receivable automation for a small business: what to automate first",
   "seoTitle": "Accounts Receivable Automation for Small Business",
