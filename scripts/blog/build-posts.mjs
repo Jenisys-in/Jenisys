@@ -21,7 +21,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const slugsIn = (file) => [...read(file).matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]);
 
 // ── Routes a post may link to ────────────────────────────────────────────────
-const STATIC_ROUTES = ["/", "/services", "/pricing", "/case-study", "/blog", "/guides", "/about", "/contact", "/career", "/evaluate", "/privacy-policy"];
+const STATIC_ROUTES = ["/", "/services", "/pricing", "/case-study", "/blog", "/guides", "/about", "/contact", "/career", "/evaluate", "/privacy-policy", "/hvac", "/agency-partners"];
 function knownRoutes(postSlugs) {
   return new Set([
     ...STATIC_ROUTES,

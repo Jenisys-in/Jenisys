@@ -14,7 +14,7 @@ A missed call text back is a text your phone system sends right after you miss a
 
 When a call goes unanswered, the system texts the caller within seconds. A typical message says you missed their call and asks what they need. If they reply, the conversation can continue by text or move to a booking link.
 
-Trades and home-service businesses use it most, because the person who answers the phone is often on a roof, under a house or driving. A caller with a broken air conditioner rarely waits.
+Trades and home-service businesses use it most, because the person who answers the phone is often on a roof, under a house or driving. A caller with a broken air conditioner rarely waits. We build this for HVAC companies: see our [missed-call text-back for HVAC](/hvac).
 
 ## Which US rules apply?
 
@@ -69,7 +69,7 @@ Use this list with your provider or your lawyer:
 
 Yes. A short, plain message sent only to someone who just called you, with a clear way to opt out, is a sensible way to avoid losing a job to the next company on Google.
 
-In our HVAC setup, you forward missed calls from your current number, the caller gets a short text within seconds, and follow-up stops when they reply. If you want the same idea applied to other workflows, such as lead follow-up or invoice reminders, see our [AI automation service](/services/ai-automation) and the [AI automation cost guide](/guides/ai-automation-cost).
+In our HVAC setup, you forward missed calls from your current number, the caller gets a short text within seconds, and follow-up stops when they reply. Details and what is included are on the [HVAC page](/hvac). If you want the same idea applied to other workflows, such as lead follow-up or invoice reminders, see our [AI automation service](/services/ai-automation) and the [AI automation cost guide](/guides/ai-automation-cost).
 
 ## Frequently asked questions
 
