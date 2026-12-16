@@ -22,15 +22,15 @@ const pilotLine = `First month free for our first ${hvacConfig.pilot.spots} pilo
 export const hvac = {
   slug: "hvac",
   name: "Missed-call text-back for HVAC companies",
-  audience: "Built for small HVAC companies, starting in Texas.",
-  h1: "Never lose an HVAC job to a missed call.",
+  audience: "Built for small HVAC companies, starting in Texas",
+  h1: "Never lose an HVAC job to a missed call",
   lead: "When you can’t pick up, the caller gets a text in seconds. They get followed up. They get booked.",
   problem: {
-    title: "A missed call is a job that goes to the next company on Google.",
+    title: "A missed call is a job that goes to the next company on Google",
     items: [
-      { t: "You’re on a roof. Or under a house.", d: "The phone rings and you can’t answer. A caller with a dead AC doesn’t wait. They call the next company." },
-      { t: "Calls come in after hours.", d: "Nights, weekends, the middle of a heat wave. Nobody is in the office to pick up." },
-      { t: "Web leads sit and go cold.", d: "A form comes in while you’re on a job. By the time you reply, they’ve booked someone else." },
+      { t: "You’re on a roof. Or under a house", d: "The phone rings and you can’t answer. A caller with a dead AC doesn’t wait. They call the next company." },
+      { t: "Calls come in after hours", d: "Nights, weekends, the middle of a heat wave. Nobody is in the office to pick up." },
+      { t: "Web leads sit and go cold", d: "A form comes in while you’re on a job. By the time you reply, they’ve booked someone else." },
     ],
   },
   strip: ["Missed call", "Text in seconds", "Booked job"],
@@ -52,7 +52,7 @@ export const hvac = {
   priceBlock: {
     from: hvacConfig.price,
     per: "month",
-    line: "No long contract. Cancel anytime.",
+    line: "No long contract. Cancel anytime",
   },
   pilot: hvacConfig.pilot.enabled
     ? { title: "Pilot offer", line: pilotLine, note: "We are taking on a small number of pilot clients first. Book a demo to see if there’s a spot." }
@@ -70,7 +70,7 @@ export const hvac = {
     },
     { q: "Can I cancel?", a: "Yes, anytime. There is no long contract." },
   ],
-  finalTitle: "Stop sending jobs to the next company.",
+  finalTitle: "Stop sending jobs to the next company",
   finalBody: "See how it works in 15 minutes. You’ll know if it fits your shop.",
 };
 
@@ -82,15 +82,15 @@ export const agencyConfig = {
 export const agency = {
   slug: "agency-partners",
   name: "White-label dev and AI automation for agencies",
-  audience: "For marketing, branding and web agencies.",
-  h1: "Your overflow dev and AI automation team, under your brand.",
+  audience: "For marketing, branding and web agencies",
+  h1: "Your overflow dev and AI automation team, under your brand",
   lead: "Say yes to more client work. We build it behind you. You keep the client and the credit.",
   problem: {
-    title: "Good projects walk away when your dev team is full.",
+    title: "Good projects walk away when your dev team is full",
     items: [
-      { t: "You turn work down.", d: "Or you promise a date you can’t hit. Either way, the client notices." },
-      { t: "Hiring is slow and costly.", d: "You pay for a developer before the work shows up. And you wait to find the right one." },
-      { t: "Clients now ask for AI.", d: "Automation and chatbots are on their wish lists. You may not have anyone who builds them yet." },
+      { t: "You turn work down", d: "Or you promise a date you can’t hit. Either way, the client notices." },
+      { t: "Hiring is slow and costly", d: "You pay for a developer before the work shows up. And you wait to find the right one." },
+      { t: "Clients now ask for AI", d: "Automation and chatbots are on their wish lists. You may not have anyone who builds them yet." },
     ],
   },
   stack: {
@@ -99,24 +99,24 @@ export const agency = {
     back: { t: "Jenisys", d: "We build, test and hand over. Out of sight." },
   },
   build: {
-    title: "White-label web development and AI automation, built to your brief.",
+    title: "White-label web development and AI automation, built to your brief",
     items: [
-      { t: "Websites", d: "WordPress, Webflow and Next.js." },
-      { t: "Web apps", d: "Portals, dashboards and internal tools for your clients." },
-      { t: "Integrations", d: "Connect the tools your clients already use." },
-      { t: "AI automation and chatbots", d: "Lead follow-up, document handling and assistants for your clients." },
-      { t: "Maintenance", d: "Updates, fixes and monitoring after launch." },
+      { t: "Websites", d: "WordPress, Webflow and Next.js" },
+      { t: "Web apps", d: "Portals, dashboards and internal tools for your clients" },
+      { t: "Integrations", d: "Connect the tools your clients already use" },
+      { t: "AI automation and chatbots", d: "Lead follow-up, document handling and assistants for your clients" },
+      { t: "Maintenance", d: "Updates, fixes and monitoring after launch" },
     ],
   },
   how: {
     title: "How we work with agencies",
     items: [
-      "Your brand only. We stay in the background.",
-      "We never contact your clients unless you ask.",
-      "NDA on request.",
-      "US-hours overlap for calls.",
-      "Async updates the rest of the time.",
-      "Fixed quotes, or a monthly retainer.",
+      "Your brand only, we stay in the background",
+      "We never contact your clients unless you ask",
+      "NDA on request",
+      "US-hours overlap for calls",
+      "Async updates the rest of the time",
+      "Fixed quotes, or a monthly retainer",
     ],
   },
   options: {
@@ -127,7 +127,7 @@ export const agency = {
     ],
   },
   test: {
-    title: "Start small.",
+    title: "Start small",
     body: "Give us one small paid task first. We’ll quote it up front. You judge the quality, the communication and the timing before you commit to more.",
   },
   faqs: [
@@ -138,7 +138,7 @@ export const agency = {
     { q: "How do you price?", a: `Per project, we give a fixed price after we see the brief. On a retainer, it’s from ${money(agencyConfig.retainerFrom)} a month for a block of dev hours.` },
     { q: "Can we start with one project?", a: "Yes. That’s how most partnerships should start. Begin with one small paid task or one project, then decide." },
   ],
-  finalTitle: "Take on the work you’re turning down.",
+  finalTitle: "Take on the work you’re turning down",
   finalBody: "Book a 15-minute call. Tell us what you’re building for clients, and we’ll tell you honestly if we can help.",
 };
 

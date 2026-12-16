@@ -22,7 +22,7 @@ export function Staircase({ items }) {
     <ol className="flex flex-col gap-10 md:gap-14">
       {items.map((it, i) => (
         <li key={it.t} className={`max-w-[44rem] ${shift[i] || ""}`}>
-          <h3 className="font-display text-[clamp(32px,6.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink text-balance">{it.t}</h3>
+          <h3 className="font-display text-[clamp(32px,6.4vw,64px)] font-medium leading-[1.02] tracking-[-0.03em] text-ink text-balance">{it.t}</h3>
           <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-ink-muted">{it.d}</p>
         </li>
       ))}
@@ -36,13 +36,21 @@ export function Ticket({ title, line, note, children, tone = "flare" }) {
   const sub = tone === "flare" ? "text-on-flare/80" : "text-ink-muted";
   return (
     <div className={`relative rounded-2xl border-2 border-dashed p-6 ${ring}`}>
-      <p className="font-mono text-[12px] uppercase tracking-[0.1em]">{title}</p>
-      <p className="mt-2 font-display text-[clamp(22px,3.2vw,30px)] font-semibold leading-tight tracking-[-0.02em] text-balance">{line}</p>
+      <p className="text-[14px] font-medium">{title}</p>
+      <p className="mt-2 font-display text-[clamp(22px,3.2vw,30px)] font-medium leading-tight tracking-[-0.02em] text-balance">{line}</p>
       {note && <p className={`mt-3 text-[15px] leading-relaxed ${sub}`}>{note}</p>}
       {children}
     </div>
   );
 }
+
+// "Demo" marker: plain text in a small bordered box, sentence case.
+export function Tag({ children }) {
+  return <span className="inline-flex items-center rounded-md border border-line px-2.5 py-1 text-[13px] font-medium text-ink-muted">{children}</span>;
+}
+
+// Flat blue field for the .j-volt blocks (the ground's own gradient wash is dropped).
+export const flatBlue = { background: "var(--color-void)" };
 
 export function Checks({ items, tone = "night" }) {
   const mark = tone === "flare" ? "text-on-flare" : "text-signal";
