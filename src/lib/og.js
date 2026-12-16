@@ -8,6 +8,8 @@ import { guides } from "./guides";
 const STATIC = {
   "": { kicker: "AI automation · MVP development", title: "We turn manual work into software that runs itself." },
   "/services": { kicker: "Services", title: "Four ways to work with us" },
+  "/hvac": { kicker: "For HVAC companies", title: "Never lose an HVAC job to a missed call." },
+  "/agency-partners": { kicker: "For agencies", title: "Your overflow dev and AI automation team, under your brand." },
   "/pricing": { kicker: "Pricing", title: "Clear prices. Fixed quotes. No surprises." },
   "/case-study": { kicker: "Work", title: "Work we’ve shipped." },
   "/blog": { kicker: "Blog", title: "Notes on automation and building products" },
