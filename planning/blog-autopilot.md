@@ -41,6 +41,149 @@ Topic clusters (stay inside them):
 Candidates come from, in order: striking-distance Search Console queries → `get_suggested_keywords` (free) → `research_keywords` on 1–2 seeds from the clusters (≈54 credits each) → `get_serp_results` for the top 2 candidates (depth 10, ≈5 credits each).
 Score each candidate: monthly volume (US), difficulty (prefer < 30), buying intent (commercial > informational), fit with a service page, and whether we have real experience to add. Reject a keyword already in `registry.reservedKeywords` or targeted by an existing post (the build also rejects it).
 Log what you bought: `update_project_context` → `appendResearchLog` (date, seeds, chosen topic).
+## 3A. Search intent, competitor analysis and content differentiation
+
+Before selecting the final keyword, analyze the top 10 organic search results retrieved through OpenSEO.
+
+For each candidate, determine:
+
+- Dominant search intent: informational, commercial investigation, transactional, or navigational.
+- Intended audience and likely buyer.
+- Common questions answered by competing pages.
+- Important questions competitors fail to answer.
+- Content depth and practical usefulness.
+- Whether the results are dominated by official documentation, established publishers, vendors, or agencies.
+- Whether Jenisys has credible expertise or approved business evidence to contribute something original.
+
+Do not assume a keyword is easy to rank for merely because its reported difficulty is low.
+
+Identify a genuine content gap before approving the topic.
+
+### Geographic relevance
+
+Evaluate keyword opportunities against the intended customer market.
+
+Distinguish US, India, and global English-language search demand where research data is available.
+
+Do not automatically prioritize US search volume over Indian or global opportunities.
+
+Consider Jenisys' service positioning, ability to serve the target market, and the commercial relevance of the search.
+
+### Final topic approval
+
+A topic must satisfy all of these conditions:
+
+1. Clear search intent.
+2. Relevant Jenisys service or buyer problem.
+3. Credible search opportunity.
+4. Meaningful differentiation from existing content.
+5. Verified facts and sufficient research material.
+6. A natural opportunity to link to a relevant service page.
+7. A realistic reason why the article could help generate qualified leads.
+
+If these conditions cannot be satisfied, record the rejected topic and select another candidate or skip the run.
+
+## 3B. AI answer-engine readiness
+
+Write articles that are easy for both people and search engines to understand and accurately extract.
+
+Apply these principles:
+
+- Answer the primary question directly near the beginning.
+- Use descriptive headings that communicate the actual subject.
+- Define technical terms clearly.
+- Identify products, vendors, technologies, and relevant entities by their proper names.
+- Explain comparisons using explicit criteria.
+- Attribute external facts to their original sources.
+- Use concise, self-contained explanations that remain meaningful when quoted independently.
+- Include useful examples and implementation considerations.
+- Keep structured data consistent with visible page content.
+
+Do not write unnaturally for AI search engines.
+
+Do not invent citations, quotations, statistics, or third-party endorsements.
+
+Do not claim that an article has earned AI citations without verifiable evidence.
+
+## 3C. Refresh decision quality
+
+Before refreshing an existing article, distinguish between:
+
+- Ranking deterioration.
+- CTR deterioration.
+- Search-demand changes.
+- Technical indexing issues.
+- Outdated or incomplete content.
+
+Do not automatically refresh an article based on a single noisy snapshot.
+
+Require sufficient impressions and clicks to support a meaningful performance conclusion. When data is insufficient, retain the existing article and collect more evidence.
+
+Preserve the original URL, primary search intent, and useful existing content.
+
+Do not change the target keyword simply to chase a higher-volume opportunity.
+
+## 7A. Visual design and article experience
+
+Before writing and after generating an article, inspect the existing Jenisys blog experience and article template.
+
+Preserve the existing design system, including:
+
+- Typography and heading hierarchy.
+- Purple/blue visual identity.
+- Content width and whitespace.
+- Responsive layouts.
+- Navigation and footer.
+- Cards, tables, callouts and other existing article components.
+
+The article must feel like a natural part of the Jenisys website.
+
+Use existing components and styling. Do not modify global styles, shared components, templates, dependencies, or unrelated site code during an autonomous publishing run.
+
+Use diagrams, illustrations and comparison tables only when they improve understanding. Never fabricate screenshots, product interfaces, statistics, or visual evidence.
+
+### Visual verification
+
+Inspect the rendered article on:
+
+- Desktop.
+- Mobile.
+- Tablet, where practical.
+
+Verify:
+
+- No horizontal overflow.
+- No broken images.
+- No clipped content.
+- Readable typography.
+- Proper table responsiveness.
+- Consistent spacing.
+- Functional navigation.
+- Accessible contrast.
+- No unexpected layout shifts.
+
+If a design defect requires modifying files outside the authorized publishing scope, stop and request owner approval.
+
+A successful build alone does not establish visual quality.
+
+## 8A. Final content quality assessment
+
+Before opening the PR, independently evaluate the finished article:
+
+1. Does it answer the target search query better than a generic summary?
+2. Is the information factually accurate?
+3. Does it contain genuinely useful original explanations?
+4. Is every company-specific claim supported?
+5. Are external facts linked to primary sources?
+6. Does it match search intent?
+7. Does it naturally connect to Jenisys services?
+8. Is the writing clear and free from repetitive AI-generated filler?
+9. Does the page look polished on desktop and mobile?
+10. Would the intended buyer find it worth reading and sharing?
+
+If the answer to any material quality requirement is no, improve the article or stop the run.
+
+Never lower quality standards to meet the scheduled publishing cadence.
 
 ### 4. Gather facts
 - **Our facts** only from the repository: `src/lib/offers.js` (prices, timelines, inclusions), `src/lib/case-study-data.js` and `src/lib/outcomes.js` (project results), `src/lib/upwork.js` (reviews, quoted verbatim, client names never added). Never invent clients, numbers, quotes or experiences.
