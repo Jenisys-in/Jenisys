@@ -10,7 +10,7 @@ const SITE = "https://www.jenisys.in";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date the static pages last changed in a way that matters to search engines. Update it when content changes:
   // a build alone is not a content change, so the sitemap does not claim every page is new on every deploy.
-  const now = new Date("2026-11-30");
+  const now = new Date("2026-12-16");
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
     url: `${SITE}${path}`,
     lastModified: now,

@@ -9,6 +9,7 @@ export default {
     const url = new URL(request.url);
     if (url.hostname === "jenisys.in") {
       url.hostname = "www.jenisys.in";
+      url.protocol = "https:"; // one hop, even for http://jenisys.in
       return Response.redirect(url.toString(), 308);
     }
     return handler.fetch(request, env, ctx);
