@@ -1,5 +1,544 @@
 [
  {
+  "slug": "is-missed-call-text-back-legal",
+  "title": "Is missed call text back legal for a small business?",
+  "seoTitle": "Is Missed Call Text Back Legal? A Small Business Guide",
+  "description": "What US rules apply when your business texts a caller you missed: consent, opt-outs, carrier registration and a plain checklist. Not legal advice.",
+  "date": "2026-12-16",
+  "category": "AI automation by industry",
+  "cluster": "industry",
+  "targetKeyword": "is missed call text back legal",
+  "secondary": "missed call text back compliance",
+  "updated": "2026-12-16",
+  "tree": [
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "A missed call text back is a text your phone system sends right after you miss a call. A single, non-promotional reply to someone who just called you is widely seen as low risk in the US, but no rule gives it a blanket pass. Keep the message about the call, let people opt out, honor opt-outs fast and register your sending number. This is general information, not legal advice."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-is-a-missed-call-text-back",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What is a missed call text back?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "When a call goes unanswered, the system texts the caller within seconds. A typical message says you missed their call and asks what they need. If they reply, the conversation can continue by text or move to a booking link."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Trades and home-service businesses use it most, because the person who answers the phone is often on a roof, under a house or driving. A caller with a broken air conditioner rarely waits."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "which-us-rules-apply",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Which US rules apply?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Two things matter most, and they are separate."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "strong",
+      "v": "The law."
+     },
+     {
+      "t": "text",
+      "v": " The Telephone Consumer Protection Act (TCPA) governs automated calls and texts in the US. It does not define \"prior express consent\", so the Federal Communications Commission (FCC) has filled in details through rulings. Business size does not change your exposure. A one-person shop follows the same rules as a large company."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "strong",
+      "v": "The carriers."
+     },
+     {
+      "t": "text",
+      "v": " Mobile carriers have their own rules for business texting, covered below."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "State laws can add requirements on top. If you text customers in several states, check the rules in each one."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "is-a-reply-to-someone-who-just-called-you-allowed",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Is a reply to someone who just called you allowed?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Many compliance writers treat a single reply to a caller who just dialed you as low risk, because the person chose to contact you. That view is common but it is not a legal exemption, and we do not claim one. The risk grows when the text turns promotional or continues after the person says stop."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Practical guardrails:"
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      {
+       "t": "text",
+       "v": "Keep the first message about the call: \"Sorry we missed you, what do you need help with?\""
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "Do not add offers, discounts or marketing in the reply."
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "Stop messaging as soon as the person asks you to."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "If your case is unusual, such as texting a list of past customers, ask a lawyer who handles TCPA matters before you send."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "how-must-you-handle-opt-outs",
+    "inline": [
+     {
+      "t": "text",
+      "v": "How must you handle opt-outs?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Treat any \"stop\" as final. In 2024 the FCC adopted rules saying people can revoke consent to robocalls and robotexts in any reasonable manner, and that callers must honor the request within a reasonable time not to exceed ten business days ("
+     },
+     {
+      "t": "link",
+      "v": "Federal Register: Strengthening the Ability of Consumers To Stop Robocalls",
+      "href": "https://www.federalregister.gov/documents/2024/03/05/2024-04587/strengthening-the-ability-of-consumers-to-stop-robocalls"
+     },
+     {
+      "t": "text",
+      "v": "). The same rules allow a one-time confirmation text after an opt-out, as long as it carries no marketing."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "The practical takeaway for a small business:"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "text",
+       "v": "Put opt-out wording in your texts."
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "Make sure a \"stop\" reply actually removes the number from every follow-up, including emails or calls that run on the same list."
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "Send nothing further except one plain confirmation."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-is-10dlc-registration-and-do-you-need-it",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What is 10DLC registration and do you need it?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "US carriers filter business texts sent from ordinary 10-digit numbers unless the sender is registered. The system is called A2P 10DLC (application-to-person, 10-digit long code). Twilio's help center explains that traffic from such numbers to US phones falls under these rules, and that unregistered traffic can be blocked ("
+     },
+     {
+      "t": "link",
+      "v": "Twilio help: A2P 10DLC",
+      "href": "https://help.twilio.com/articles/1260800720410-What-is-A2P-10DLC-"
+     },
+     {
+      "t": "text",
+      "v": ")."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Registration means describing your business and what you will text. It can take days, so start before you need it. Any provider you use should handle this or tell you what is required. Ask them directly, and ask who is responsible when a message is blocked."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-should-you-check-before-you-turn-it-on",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What should you check before you turn it on?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Use this list with your provider or your lawyer:"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "Message wording."
+      },
+      {
+       "t": "text",
+       "v": " Is the first text only about the missed call, with opt-out language?"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Opt-outs."
+      },
+      {
+       "t": "text",
+       "v": " Does a \"stop\" end all follow-ups, and does it stop within the time the rule allows?"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Registration."
+      },
+      {
+       "t": "text",
+       "v": " Is the sending number registered for business texting?"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Quiet hours."
+      },
+      {
+       "t": "text",
+       "v": " Do texts avoid late nights where your state or your own policy says to?"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Records."
+      },
+      {
+       "t": "text",
+       "v": " Can you show when a number asked to stop?"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Ownership."
+      },
+      {
+       "t": "text",
+       "v": " Who answers when a customer complains: you or the provider?"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "can-a-missed-call-text-back-be-done-well",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can a missed call text back be done well?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes. A short, plain message sent only to someone who just called you, with a clear way to opt out, is a sensible way to avoid losing a job to the next company on Google."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "In our HVAC setup, you forward missed calls from your current number, the caller gets a short text within seconds, and follow-up stops when they reply. If you want the same idea applied to other workflows, such as lead follow-up or invoice reminders, see our "
+     },
+     {
+      "t": "link",
+      "v": "AI automation service",
+      "href": "/services/ai-automation"
+     },
+     {
+      "t": "text",
+      "v": " and the "
+     },
+     {
+      "t": "link",
+      "v": "AI automation cost guide",
+      "href": "/guides/ai-automation-cost"
+     },
+     {
+      "t": "text",
+      "v": "."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "frequently-asked-questions",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Frequently asked questions"
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "is-missed-call-text-back-legal-in-the-us",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Is missed call text back legal in the US?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "A single, non-promotional reply to someone who just called is widely seen as low risk, but no rule grants a blanket exemption. Keep the text about the call, let people opt out and honor opt-outs. Ask a lawyer about unusual cases."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "do-i-need-consent-before-i-text-a-caller",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Do I need consent before I text a caller?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "The caller chose to contact you, which is why a short reply is generally viewed as lower risk. Consent questions get harder if you add marketing or text people who did not call you. When in doubt, get written advice."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-customers-stop-the-texts",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can customers stop the texts?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes, and you must honor it. The FCC's 2024 rules say consent can be revoked in any reasonable manner and must be honored within a reasonable time, not more than ten business days ("
+     },
+     {
+      "t": "link",
+      "v": "Federal Register",
+      "href": "https://www.federalregister.gov/documents/2024/03/05/2024-04587/strengthening-the-ability-of-consumers-to-stop-robocalls"
+     },
+     {
+      "t": "text",
+      "v": ")."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "do-i-need-to-register-my-number",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Do I need to register my number?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "For business texting from a 10-digit number, usually yes. Carriers filter unregistered traffic under the A2P 10DLC system. Your provider should tell you what to register and how long it takes."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-you-set-this-up-for-us",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can you set this up for us?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes. "
+     },
+     {
+      "t": "link",
+      "v": "Book a free 30-minute call",
+      "href": "/contact"
+     },
+     {
+      "t": "text",
+      "v": " and we will walk through your phone setup and what a compliant text-back would look like for your business."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is missed call text back legal in the US?",
+    "a": "A single, non-promotional reply to someone who just called is widely seen as low risk, but no rule grants a blanket exemption. Keep the text about the call, let people opt out and honor opt-outs. Ask a lawyer about unusual cases."
+   },
+   {
+    "q": "Do I need consent before I text a caller?",
+    "a": "The caller chose to contact you, which is why a short reply is generally viewed as lower risk. Consent questions get harder if you add marketing or text people who did not call you. When in doubt, get written advice."
+   },
+   {
+    "q": "Can customers stop the texts?",
+    "a": "Yes, and you must honor it. The FCC's 2024 rules say consent can be revoked in any reasonable manner and must be honored within a reasonable time, not more than ten business days (Federal Register)."
+   },
+   {
+    "q": "Do I need to register my number?",
+    "a": "For business texting from a 10-digit number, usually yes. Carriers filter unregistered traffic under the A2P 10DLC system. Your provider should tell you what to register and how long it takes."
+   },
+   {
+    "q": "Can you set this up for us?",
+    "a": "Yes. Book a free 30-minute call and we will walk through your phone setup and what a compliant text-back would look like for your business."
+   }
+  ],
+  "words": 1004,
+  "readingTime": "5 min read"
+ },
+ {
   "slug": "zapier-alternatives-for-small-business",
   "title": "Zapier alternatives for a small business: when to switch and what to switch to",
   "seoTitle": "Zapier Alternatives for Small Business: When to Switch",

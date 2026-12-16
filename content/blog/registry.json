@@ -20,7 +20,9 @@
     "accounts receivable automation": "/blog/accounts-receivable-automation-small-business",
     "how to automate invoice processing": "/blog/accounts-receivable-automation-small-business",
     "zapier alternatives": "/blog/zapier-alternatives-for-small-business",
-    "zapier competitors": "/blog/zapier-alternatives-for-small-business"
+    "zapier competitors": "/blog/zapier-alternatives-for-small-business",
+    "is missed call text back legal": "/blog/is-missed-call-text-back-legal",
+    "missed call text back compliance": "/blog/is-missed-call-text-back-legal"
   },
   "posts": [
     {
@@ -55,6 +57,17 @@
       "published": "2026-12-12",
       "why": "590 US searches/month, KD 2, commercial intent (CPC about $25); 320/month KD 2 for 'zapier competitors'. Page 1 is mostly vendor listicles, so an honest when-to-switch angle with sourced licence and billing facts is the way in.",
       "snapshots": []
+    },
+    {
+      "slug": "is-missed-call-text-back-legal",
+      "targetKeyword": "is missed call text back legal",
+      "secondary": [
+        "missed call text back compliance"
+      ],
+      "cluster": "industry",
+      "published": "2026-12-16",
+      "why": "Unique topic (owner asked for something not already on the site). No search volume available: OpenSEO credits ran out on 16 Dec, so volume is unmeasured. SERP checked with web search: results are mostly vendor marketing and law-blog commentary, with no plain small-business guide built on FCC and carrier sources. Supports the new /hvac page.",
+      "snapshots": []
     }
   ],
   "runs": [
@@ -78,6 +91,13 @@
       "slug": "zapier-alternatives-for-small-business",
       "credits": "about 10 (1 SERP, 10 keyword metrics)",
       "notes": "Search Console shows no impressions for the two blog posts yet (10 and 12 days old), so no refresh candidate; wrote a new post. Outside facts: Zapier, Make, n8n pricing and licence pages, Microsoft Learn Power Automate licensing FAQ."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "new",
+      "slug": "is-missed-call-text-back-legal",
+      "credits": "3 (1 SERP: make vs zapier). OpenSEO then ran out of credits; the rest used free web search.",
+      "notes": "Run started by hand. No Search Console data for the newer posts, so no refresh. Rejected 'make vs zapier' and 'n8n vs make' (overlap existing posts; owner asked for something unique). Search volume for the chosen topic is unmeasured. Outside facts: FCC 2024 revocation rule (Federal Register), Twilio A2P 10DLC help page."
     }
   ]
 }
