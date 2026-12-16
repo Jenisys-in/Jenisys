@@ -12,7 +12,7 @@ export default function Faq({ items = defaultFaqs, title = "Questions people ask
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
       <div className="j-wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="j-chapter mb-5"><b>{n}</b> Questions</p>
+          {n && <p className="j-chapter mb-5"><b>{n}</b> Questions</p>}
           <h2 id={`${id}-title`} className="j-h2">{title}</h2>
         </div>
         <div className="border-t border-line lg:col-span-8">

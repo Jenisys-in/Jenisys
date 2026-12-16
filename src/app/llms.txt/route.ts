@@ -19,6 +19,9 @@ export function GET() {
     L.push(`- [${o.name}](${SITE}/services/${o.slug}): ${o.short} From ${money(o.from)}${o.per ? ` a ${o.per}` : ""}.`);
   }
   L.push(`- [Pricing](${SITE}/pricing)`, "");
+  L.push("## Solutions");
+  L.push(`- [Missed-call text-back for HVAC companies](${SITE}/hvac): callers get a text in seconds, get followed up and get booked.`);
+  L.push(`- [White-label dev and AI automation for agencies](${SITE}/agency-partners): overflow dev and AI automation under the agency's brand.`, "");
   L.push("## Cost guides (answer first)");
   for (const g of guides as any[]) L.push(`- [${g.title}](${SITE}/guides/${g.slug}): ${g.answer}`);
   L.push("");

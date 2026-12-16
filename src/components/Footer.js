@@ -17,6 +17,11 @@ const quickLinks = [
   { name: "Contact", href: "/contact" },
 ];
 
+const solutions = [
+  { name: "HVAC missed-call text-back", href: "/hvac" },
+  { name: "White-label for agencies", href: "/agency-partners" },
+];
+
 const socials = [
   { name: "Instagram", href: "https://www.instagram.com/jenisys.in/" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/jenisys" },
@@ -42,6 +47,19 @@ const Footer = () => {
               Book a free call <span className="j-arrow" aria-hidden="true">→</span>
             </CalendarButton>
           </div>
+
+          <nav aria-label="Solutions" className="lg:col-span-2">
+            <h2 className={heading}>Solutions</h2>
+            <ul className="flex flex-col gap-0.5">
+              {solutions.map((l) => (
+                <li key={l.name}>
+                  <Link href={l.href} className="inline-block py-2.5 text-ink-muted transition-colors duration-150 hover:text-ink">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className={heading}>Explore</h2>

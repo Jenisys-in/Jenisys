@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/services", 0.9),
     ...offers.map((o) => page(`/services/${o.slug}`, 0.9)),
     page("/pricing", 0.9),
+    { ...page("/hvac", 0.8), lastModified: new Date("2026-12-16") },
+    { ...page("/agency-partners", 0.8), lastModified: new Date("2026-12-16") },
     page("/case-study", 0.8),
     ...entries.map((e) => ({ ...page(`/case-study/${e.slug}`, 0.7), lastModified: new Date(e.date) })),
     page("/guides", 0.8),
