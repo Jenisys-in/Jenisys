@@ -44,7 +44,16 @@
     "inline": [
      {
       "t": "text",
-      "v": "Trades and home-service businesses use it most, because the person who answers the phone is often on a roof, under a house or driving. A caller with a broken air conditioner rarely waits."
+      "v": "Trades and home-service businesses use it most, because the person who answers the phone is often on a roof, under a house or driving. A caller with a broken air conditioner rarely waits. We build this for HVAC companies: see our "
+     },
+     {
+      "t": "link",
+      "v": "missed-call text-back for HVAC",
+      "href": "/hvac"
+     },
+     {
+      "t": "text",
+      "v": "."
      }
     ]
    },
@@ -367,7 +376,16 @@
     "inline": [
      {
       "t": "text",
-      "v": "In our HVAC setup, you forward missed calls from your current number, the caller gets a short text within seconds, and follow-up stops when they reply. If you want the same idea applied to other workflows, such as lead follow-up or invoice reminders, see our "
+      "v": "In our HVAC setup, you forward missed calls from your current number, the caller gets a short text within seconds, and follow-up stops when they reply. Details and what is included are on the "
+     },
+     {
+      "t": "link",
+      "v": "HVAC page",
+      "href": "/hvac"
+     },
+     {
+      "t": "text",
+      "v": ". If you want the same idea applied to other workflows, such as lead follow-up or invoice reminders, see our "
      },
      {
       "t": "link",
@@ -535,7 +553,7 @@
     "a": "Yes. Book a free 30-minute call and we will walk through your phone setup and what a compliant text-back would look like for your business."
    }
   ],
-  "words": 1004,
+  "words": 1026,
   "readingTime": "5 min read"
  },
  {
