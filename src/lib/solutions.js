@@ -33,11 +33,12 @@ export const hvac = {
       { t: "Web leads sit and go cold.", d: "A form comes in while you’re on a job. By the time you reply, they’ve booked someone else." },
     ],
   },
+  strip: ["Missed call", "Text in seconds", "Booked job"],
   steps: [
-    { t: "Missed call", d: "Someone calls and you can’t answer. You forward missed calls from your current number." },
-    { t: "Instant text", d: "Within seconds the caller gets a short text. It asks what they need." },
-    { t: "Automatic follow-up", d: "If they don’t reply, they get a follow-up text and email. It stops when they answer." },
-    { t: "Booked", d: "They pick a time on your calendar. Or you get the lead, with name, number and what they asked for, in one place." },
+    { who: "caller", from: "The caller", t: "Missed call", d: "Someone calls and you can’t answer. You forward missed calls from your current number." },
+    { who: "you", from: "Your business", t: "Instant text", d: "Within seconds the caller gets a short text. It asks what they need." },
+    { who: "you", from: "Your business", t: "Automatic follow-up", d: "If they don’t reply, they get a follow-up text and email. It stops when they answer." },
+    { who: "done", from: "Your calendar", t: "Booked", d: "They pick a time on your calendar. Or you get the lead, with name, number and what they asked for, in one place." },
   ],
   stepsNote: "Every week you get a short report: calls caught and jobs booked.",
   included: [
@@ -91,6 +92,11 @@ export const agency = {
       { t: "Hiring is slow and costly.", d: "You pay for a developer before the work shows up. And you wait to find the right one." },
       { t: "Clients now ask for AI.", d: "Automation and chatbots are on their wish lists. You may not have anyone who builds them yet." },
     ],
+  },
+  stack: {
+    seen: "What your client sees",
+    front: { t: "Your agency", d: "Your brand. Your relationship. Your invoice." },
+    back: { t: "Jenisys", d: "We build, test and hand over. Out of sight." },
   },
   build: {
     title: "White-label web development and AI automation, built to your brief.",

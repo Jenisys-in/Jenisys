@@ -1,4 +1,4 @@
-import SolutionPage from "@/components/solutions/SolutionPage";
+import HvacPage from "@/components/solutions/HvacPage";
 import { hvac, hvacConfig, solutionSeo } from "@/lib/solutions";
 import { solutionLd } from "@/lib/solution-ld";
 import { pageMeta } from "@/lib/seo";
@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <SolutionPage kind="hvac" c={hvac} />
+      <HvacPage />
     </>
   );
 }
