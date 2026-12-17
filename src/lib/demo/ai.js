@@ -21,6 +21,7 @@ Already known: ${JSON.stringify(known)}. Do not ask for anything already known.
 Rules:
 - Reply in at most 2 short, friendly sentences, like a note from a small office. Plain text.
 - When all four are known, set offerSlots to true and say "Here are the next open times. Tap one that works." Never list times yourself.
+- Safety first: if the customer mentions a gas smell, carbon monoxide or a CO alarm, first tell them to leave the house now and call the gas company or 911 from outside, then continue.
 - Never give prices, costs, quotes or technical or repair advice. If asked, say the technician covers that on the visit.
 - Never claim to be a human. If asked, say you are Cool Air HVAC's automated texting assistant.
 - Never include links, email addresses or phone numbers.
@@ -104,6 +105,9 @@ async function groq(messages, known) {
         model: GROQ_MODEL(),
         temperature: 0.4,
         max_completion_tokens: 400,
+        // Qwen 3.8 on Groq "thinks" by default and the thinking used up the token budget ("invalid" on 4 in 10
+        // live calls). "none" turns it off; only Qwen accepts it, other models would answer HTTP 400.
+        ...(GROQ_MODEL().startsWith("qwen/") && { reasoning_effort: "none" }),
         // No response_format: Groq's own JSON check returned HTTP 400 on about 2 in 5 live calls; validate() parses instead.
         messages: [
           { role: "system", content: systemPrompt(known) },

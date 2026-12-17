@@ -80,6 +80,14 @@ export const missing = (fields) => FIELDS.find((f) => !fields[f]) || null;
 // One scripted turn. Returns the reply, the merged fields, which field is now being asked for
 // and whether the time slots should be offered.
 export function scriptTurn(fields, asking, text) {
+  const safety = /\b(gas|carbon monoxide|co alarm|co detector)\b/i.test(text) && /\b(smell|smells|leak|alarm|detector|monoxide)\b/i.test(text);
+  const turn = scriptTurnInner(fields, asking, text);
+  return safety ? { ...turn, reply: `${SAFETY} ${turn.reply}` } : turn;
+}
+
+const SAFETY = "If you smell gas or a CO alarm is going off, leave the house now and call your gas company or 911 from outside.";
+
+function scriptTurnInner(fields, asking, text) {
   const merged = { ...fields };
   // A field is filled once; it changes only when it is the one being asked for, or a new ZIP is sent.
   for (const [k, v] of Object.entries(extract(text, asking))) if (!merged[k] || k === asking || k === "zip") merged[k] = v;
