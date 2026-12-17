@@ -28,6 +28,7 @@ export const CHIPS = {
 };
 
 const ISSUES = [
+  [/\bno heat\b|\bfurnace\b|\bheater\b/i, "No heat"], // before the AC pattern, so "no heat, it's cold" is not read as AC
   [/\b(not|isn'?t|won'?t|stopped|no)\b.{0,20}\b(cool|cooling|cold)\b|\bac\b.{0,20}\b(broke|out|down|warm|hot)\b|\bblowing (warm|hot)\b/i, "AC not cooling"],
   [/\bno heat\b|\b(not|isn'?t|won'?t|stopped)\b.{0,20}\b(heat|heating|warm)\b|\bfurnace\b|\bheater\b/i, "No heat"],
   [/\bleak|leaking|water\b|\bdrip/i, "Leak"],
@@ -49,12 +50,13 @@ export function extract(text, asking) {
       break;
     }
   }
-  const zip = t.match(/(?:^|\D)(\d{5})(?!\d)/);
+  const zip = [...t.matchAll(/(?:^|\D)(\d{5})(?!\d)/g)].at(-1); // last one: a house number often comes first
   if (zip) out.zip = zip[1];
-  if (/\b(urgent|asap|emergency|today|tonight|right now|freezing|boiling)\b/i.test(t) || (asking === "urgency" && /^\s*(yes|yeah|yep|y)\b/i.test(t))) {
-    out.urgency = "Urgent";
-  } else if (/\b(can wait|not urgent|no rush|whenever|next week|fine for now)\b/i.test(t) || (asking === "urgency" && /^\s*(no|nope|nah|n)\b/i.test(t))) {
+  // "Not today" and "nothing urgent" are checked before the urgent words they contain.
+  if (/\b(can wait|not (urgent|today|right now)|nothing urgent|no rush|whenever|next week|fine for now)\b/i.test(t) || (asking === "urgency" && /^\s*(no|nope|nah|n)\b/i.test(t))) {
     out.urgency = "Standard";
+  } else if (/\b(urgent|asap|emergency|today|tonight|right now|freezing|boiling)\b/i.test(t) || (asking === "urgency" && /^\s*(yes|yeah|yep|y)\b/i.test(t))) {
+    out.urgency = "Urgent";
   }
   if (asking === "name") {
     const name = t
@@ -62,7 +64,7 @@ export function extract(text, asking) {
       .replace(/^(my name is|my name's|name is|i am|i'm|im|this is|it's|its|it is)\s+/i, "")
       .replace(/[.!?,]+$/, "")
       .trim();
-    if (/^[a-zA-Z][a-zA-Z' -]{0,38}$/.test(name) && name.split(/\s+/).length <= 3 && !/\b(no|yes|ok|okay)\b/i.test(name)) {
+    if (/^[a-zA-Z][a-zA-Z' -]{0,38}$/.test(name) && name.split(/\s+/).length <= 3 && !/\b(no|yes|ok|okay|hi|hey|hello|thanks)\b/i.test(name)) {
       out.name = name.replace(/\b[a-z]/g, (c) => c.toUpperCase());
     }
   }
@@ -75,7 +77,8 @@ export const missing = (fields) => FIELDS.find((f) => !fields[f]) || null;
 // and whether the time slots should be offered.
 export function scriptTurn(fields, asking, text) {
   const merged = { ...fields };
-  for (const [k, v] of Object.entries(extract(text, asking))) if (!merged[k]) merged[k] = v;
+  // The issue stays as first captured; other fields take a correction (a new ZIP, "actually it can wait").
+  for (const [k, v] of Object.entries(extract(text, asking))) if (k !== "issue" || !merged.issue || asking === "issue") merged[k] = v;
   const next = missing(merged);
   if (!next) {
     const first = merged.name.split(/\s+/)[0];
