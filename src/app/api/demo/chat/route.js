@@ -73,6 +73,15 @@ export async function POST(req) {
   const known = { name: pick(k.name, 40), issue: pick(k.issue, 60), zip: pick(k.zip, 5), urgency: pick(k.urgency, 10) };
 
   if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY) return script("no-keys");
+
+  // Same known fields + same customer message = same answer, so a saved answer is reused (no API call,
+  // no rate-limit hit). Cloudflare's edge cache, free; absent locally, where this is skipped.
+  const cache = globalThis.caches?.default;
+  const last = messages[messages.length - 1].text.toLowerCase().replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+  const cacheKey = new Request(`https://www.jenisys.in/__demo-cache/${await sha256(JSON.stringify(["v1", known, last]))}`);
+  const hit = cache && (await cache.match(cacheKey).catch(() => null));
+  if (hit) return NextResponse.json(await hit.json(), { headers: { "cache-control": "no-store", "server-timing": 'cache;desc="hit"' } });
+
   const t0 = Date.now();
   const gate = await allowed(req);
   if (gate !== "ok") return script(gate);
@@ -84,5 +93,7 @@ export async function POST(req) {
     console.warn("demo chat: providers failed", JSON.stringify({ limitMs, attempts }));
     return NextResponse.json({ source: "script", reason: "providers-failed" }, { headers: { "cache-control": "no-store", "server-timing": timing } });
   }
-  return NextResponse.json({ source: "ai", ...out }, { headers: { "cache-control": "no-store", "server-timing": timing } });
+  const result = { source: "ai", ...out };
+  if (cache) await cache.put(cacheKey, Response.json(result, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {});
+  return NextResponse.json(result, { headers: { "cache-control": "no-store", "server-timing": timing } });
 }

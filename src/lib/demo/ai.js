@@ -1,6 +1,6 @@
 import "server-only";
 
-// AI replies for the /hvac/demo chat: Gemini first, Groq second. Each provider gets a hard timeout and
+// AI replies for the /hvac/demo chat: Groq first (fast, steady), Gemini second. Each provider gets a hard timeout and
 // its answer is validated; anything wrong returns null and the browser runs the scripted turn instead.
 
 const GEMINI_MODEL = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -123,7 +123,7 @@ const fail = (why) => {
 // attempts holds timing and the failure reason per provider (never message text), for logs and Server-Timing.
 export async function aiTurn(messages, known) {
   const attempts = [];
-  for (const [provider, call] of [["gemini", gemini], ["groq", groq]]) {
+  for (const [provider, call] of [["groq", groq], ["gemini", gemini]]) {
     const t = Date.now();
     try {
       const out = await call(messages, known);
