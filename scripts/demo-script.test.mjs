@@ -27,4 +27,11 @@ assert.equal(extract("nothing urgent today").urgency, "Standard");
 assert.equal(extract("hi", "name").name, undefined);
 r = scriptTurn({ issue: "Leak", zip: "30301" }, "name", "sorry zip is 30302"); assert.equal(r.fields.zip, "30302");
 r = scriptTurn({ issue: "Leak" }, "urgency", "the leak is a repair, urgent"); assert.equal(r.fields.issue, "Leak");
+// second review
+assert.equal(extract("the furnace is fine but the AC is not cooling").issue, "AC not cooling");
+assert.equal(extract("no heat and it's cold in here").issue, "No heat");
+assert.equal(extract("it isn't urgent").urgency, "Standard");
+assert.equal(extract("not an emergency").urgency, "Standard");
+r = scriptTurn({ issue: "Leak", urgency: "Standard", zip: "30301" }, "name", "Maria, I can be home today"); assert.equal(r.fields.urgency, "Standard");
+r = scriptTurn({ issue: "Leak", urgency: "Standard" }, "urgency", "actually it's urgent"); assert.equal(r.fields.urgency, "Urgent");
 console.log("script tests pass");

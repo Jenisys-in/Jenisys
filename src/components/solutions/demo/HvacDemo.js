@@ -170,8 +170,9 @@ export default function HvacDemo() {
       let reply, fields, offer, source;
       if (ai) {
         fields = { ...before };
-        // The issue stays as first captured; other fields take a correction from this message.
-        for (const k of Object.keys(EMPTY)) fields[k] = (k === "issue" && before.issue) || ai.fields?.[k] || local.fields[k] || null;
+        // Same rule as the script: a filled field changes only when it is being asked for, or is the ZIP.
+        const keep = (k) => before[k] && k !== cur.asking && k !== "zip";
+        for (const k of Object.keys(EMPTY)) fields[k] = (keep(k) && before[k]) || ai.fields?.[k] || local.fields[k] || null;
         offer = ai.offerSlots || !missing(fields);
         reply = offer && !ai.offerSlots ? `Thanks, ${fields.name.split(/\s+/)[0]}. Here are the next open times. Tap one that works.` : ai.reply;
         source = `ai:${ai.provider}`;

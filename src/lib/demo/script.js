@@ -28,8 +28,8 @@ export const CHIPS = {
 };
 
 const ISSUES = [
-  [/\bno heat\b|\bfurnace\b|\bheater\b/i, "No heat"], // before the AC pattern, so "no heat, it's cold" is not read as AC
-  [/\b(not|isn'?t|won'?t|stopped|no)\b.{0,20}\b(cool|cooling|cold)\b|\bac\b.{0,20}\b(broke|out|down|warm|hot)\b|\bblowing (warm|hot)\b/i, "AC not cooling"],
+  // "heat" between the negation and "cold" means a heating problem ("no heat, it's cold").
+  [/\b(not|isn'?t|won'?t|stopped|no)\b(?:(?!heat).){0,20}\b(cool|cooling|cold)\b|\bac\b.{0,20}\b(broke|out|down|warm|hot)\b|\bblowing (warm|hot)\b/i, "AC not cooling"],
   [/\bno heat\b|\b(not|isn'?t|won'?t|stopped)\b.{0,20}\b(heat|heating|warm)\b|\bfurnace\b|\bheater\b/i, "No heat"],
   [/\bleak|leaking|water\b|\bdrip/i, "Leak"],
   [/\bnois|loud|rattl|bang|squeal|buzz/i, "Strange noise"],
@@ -53,7 +53,7 @@ export function extract(text, asking) {
   const zip = [...t.matchAll(/(?:^|\D)(\d{5})(?!\d)/g)].at(-1); // last one: a house number often comes first
   if (zip) out.zip = zip[1];
   // "Not today" and "nothing urgent" are checked before the urgent words they contain.
-  if (/\b(can wait|not (urgent|today|right now)|nothing urgent|no rush|whenever|next week|fine for now)\b/i.test(t) || (asking === "urgency" && /^\s*(no|nope|nah|n)\b/i.test(t))) {
+  if (/\b(can wait|(not|isn'?t|no|nothing)( an?| very| really| that)? (urgent|emergency|today|right now)|no rush|whenever|next week|fine for now)\b/i.test(t) || (asking === "urgency" && /^\s*(no|nope|nah|n)\b/i.test(t))) {
     out.urgency = "Standard";
   } else if (/\b(urgent|asap|emergency|today|tonight|right now|freezing|boiling)\b/i.test(t) || (asking === "urgency" && /^\s*(yes|yeah|yep|y)\b/i.test(t))) {
     out.urgency = "Urgent";
@@ -77,8 +77,8 @@ export const missing = (fields) => FIELDS.find((f) => !fields[f]) || null;
 // and whether the time slots should be offered.
 export function scriptTurn(fields, asking, text) {
   const merged = { ...fields };
-  // The issue stays as first captured; other fields take a correction (a new ZIP, "actually it can wait").
-  for (const [k, v] of Object.entries(extract(text, asking))) if (k !== "issue" || !merged.issue || asking === "issue") merged[k] = v;
+  // A field is filled once; it changes only when it is the one being asked for, or a new ZIP is sent.
+  for (const [k, v] of Object.entries(extract(text, asking))) if (!merged[k] || k === asking || k === "zip") merged[k] = v;
   const next = missing(merged);
   if (!next) {
     const first = merged.name.split(/\s+/)[0];
