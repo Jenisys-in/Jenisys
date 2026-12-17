@@ -44,4 +44,7 @@ assert.equal(scriptTurn({ issue: "Leak" }, "urgency", "Yes, right now").understo
 assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent" }, "zip", "30301").understood, true);
 assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent", zip: "30301" }, "name", "Maria").understood, true);
 assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent" }, "zip", "what does it cost?").understood, false);
+// safety
+assert.match(scriptTurn({}, "issue", "the house smells like gas").reply, /leave the house now/);
+assert.doesNotMatch(scriptTurn({}, "issue", "my gas furnace stopped").reply, /leave the house/);
 console.log("script tests pass");
