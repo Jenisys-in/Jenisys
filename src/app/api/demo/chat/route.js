@@ -73,10 +73,16 @@ export async function POST(req) {
   const known = { name: pick(k.name, 40), issue: pick(k.issue, 60), zip: pick(k.zip, 5), urgency: pick(k.urgency, 10) };
 
   if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY) return script("no-keys");
+  const t0 = Date.now();
   const gate = await allowed(req);
   if (gate !== "ok") return script(gate);
+  const limitMs = Date.now() - t0;
 
-  const out = await aiTurn(messages.slice(-16), known);
-  if (!out) return script("providers-failed");
-  return NextResponse.json({ source: "ai", ...out }, { headers: { "cache-control": "no-store" } });
+  const { attempts, ...out } = await aiTurn(messages.slice(-16), known);
+  const timing = [`limit;dur=${limitMs}`, ...attempts.map((a) => `${a.provider};dur=${a.ms};desc="${a.result}"`)].join(", ");
+  if (!out.reply) {
+    console.warn("demo chat: providers failed", JSON.stringify({ limitMs, attempts }));
+    return NextResponse.json({ source: "script", reason: "providers-failed" }, { headers: { "cache-control": "no-store", "server-timing": timing } });
+  }
+  return NextResponse.json({ source: "ai", ...out }, { headers: { "cache-control": "no-store", "server-timing": timing } });
 }
