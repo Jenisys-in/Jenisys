@@ -38,7 +38,9 @@ export function validate(raw) {
   try {
     // Models sometimes wrap the JSON in thinking text or code fences: keep only the outer {...}.
     const text = typeof raw === "string" ? raw.replace(/<think>[\s\S]*?<\/think>/g, "") : "";
-    o = typeof raw === "string" ? JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) : raw;
+    // A plain-text answer (no JSON at all) is kept as the reply with no fields: the browser's script
+    // reads the fields from the customer's message anyway.
+    o = typeof raw !== "string" ? raw : text.includes("{") ? JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) : { reply: text };
   } catch {
     return null;
   }
@@ -108,7 +110,7 @@ async function groq(messages, known) {
         // Qwen 3.8 on Groq "thinks" by default and the thinking used up the token budget ("invalid" on 4 in 10
         // live calls). "none" turns it off; only Qwen accepts it, other models would answer HTTP 400.
         ...(GROQ_MODEL().startsWith("qwen/") && { reasoning_effort: "none" }),
-        // No response_format: Groq's own JSON check returned HTTP 400 on about 2 in 5 live calls; validate() parses instead.
+        response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt(known) },
           ...messages.map((m) => ({ role: m.from === "customer" ? "user" : "assistant", content: m.text })),
