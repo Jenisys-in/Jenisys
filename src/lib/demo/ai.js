@@ -35,7 +35,9 @@ const clean = (v, max) => (typeof v === "string" && v.trim() ? v.trim().slice(0,
 export function validate(raw) {
   let o;
   try {
-    o = typeof raw === "string" ? JSON.parse(raw.replace(/<think>[\s\S]*?<\/think>/g, "").trim()) : raw;
+    // Models sometimes wrap the JSON in thinking text or code fences: keep only the outer {...}.
+    const text = typeof raw === "string" ? raw.replace(/<think>[\s\S]*?<\/think>/g, "") : "";
+    o = typeof raw === "string" ? JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) : raw;
   } catch {
     return null;
   }
@@ -102,7 +104,7 @@ async function groq(messages, known) {
         model: GROQ_MODEL(),
         temperature: 0.4,
         max_completion_tokens: 400,
-        response_format: { type: "json_object" },
+        // No response_format: Groq's own JSON check returned HTTP 400 on about 2 in 5 live calls; validate() parses instead.
         messages: [
           { role: "system", content: systemPrompt(known) },
           ...messages.map((m) => ({ role: m.from === "customer" ? "user" : "assistant", content: m.text })),
