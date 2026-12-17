@@ -117,7 +117,11 @@ async function groq(messages, known) {
     });
     if (!res.ok) throw new Error(`http ${res.status}`);
     const data = await res.json();
-    return validate(data?.choices?.[0]?.message?.content) || fail("invalid");
+    const content = data?.choices?.[0]?.message?.content;
+    const ok = validate(content);
+    // Model output only (no keys), to see why answers fail validation in Workers Logs.
+    if (!ok) console.warn("demo chat: groq invalid", JSON.stringify({ finish: data?.choices?.[0]?.finish_reason, head: String(content ?? "").slice(0, 200) }));
+    return ok || fail("invalid");
   });
 }
 
