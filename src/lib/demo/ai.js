@@ -43,7 +43,7 @@ export function validate(raw) {
   const reply = o.reply.trim();
   if (!reply || reply.length > 320) return null;
   // No links, contact details or prices may reach the visitor.
-  if (/https?:|www\.|\.com\b|@|\$|\d{3}[\s.-]\d{3}[\s.-]\d{4}/i.test(reply)) return null;
+  if (/https?:|www\.|\.com\b|@|\$|\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/i.test(reply)) return null;
   const f = o.fields && typeof o.fields === "object" ? o.fields : {};
   const zip = clean(f.zip, 10);
   const name = clean(f.name, 40);

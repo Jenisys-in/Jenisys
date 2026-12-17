@@ -19,4 +19,12 @@ assert.equal(extract("Ok 12", "name").name, undefined);
 assert.deepEqual(slotsFrom(new Date(2026, 11, 18, 16), false), ["Mon 10am", "Mon 1pm", "Tue 8am"]);
 assert.deepEqual(slotsFrom(new Date(2026, 11, 15, 9), true), ["Today 4pm", "Wed 8am", "Wed 10am"]);
 assert.deepEqual(slotsFrom(new Date(2026, 11, 19, 9), true), ["Mon 10am", "Mon 1pm", "Tue 8am"]); // Saturday: no same-day
+// review fixes
+assert.equal(extract("no heat and it's cold in here").issue, "No heat");
+assert.equal(extract("1234 5th st, apt 55555 no wait zip is 30301").zip, "30301");
+assert.equal(extract("not today, it can wait", "urgency").urgency, "Standard");
+assert.equal(extract("nothing urgent today").urgency, "Standard");
+assert.equal(extract("hi", "name").name, undefined);
+r = scriptTurn({ issue: "Leak", zip: "30301" }, "name", "sorry zip is 30302"); assert.equal(r.fields.zip, "30302");
+r = scriptTurn({ issue: "Leak" }, "urgency", "the leak is a repair, urgent"); assert.equal(r.fields.issue, "Leak");
 console.log("script tests pass");

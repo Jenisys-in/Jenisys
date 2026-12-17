@@ -92,7 +92,7 @@ export default function HvacDemo() {
     await wait(900);
     if (run.current !== id) return;
     const ok = await say(id, OPENING, { chips: CHIPS.issue });
-    busy.current = false;
+    if (run.current === id) busy.current = false;
     if (ok) {
       note("Instant text sent");
       armFollowUp(id);
@@ -145,7 +145,7 @@ export default function HvacDemo() {
         patch((p) => ({ thread: [...p.thread, { from: "customer", text }], slots: [], chips: [] }));
         const f = cur.fields;
         const ok = await say(id, booked(text), { phase: "booked", slot: text, status: "Booked" }, "script");
-        busy.current = false;
+        if (run.current === id) busy.current = false;
         if (!ok) return;
         note(`Job booked for ${text}`);
         patch({ alert: `New booked job: ${f.issue || "Service call"}, ${text}` });
@@ -158,7 +158,7 @@ export default function HvacDemo() {
 
       if (turns > MAX_TURNS) {
         await say(id, "Thanks for trying the demo. Book a call with us to see the rest live.", { phase: "ended" }, "script");
-        busy.current = false;
+        if (run.current === id) busy.current = false;
         return;
       }
 
@@ -170,7 +170,8 @@ export default function HvacDemo() {
       let reply, fields, offer, source;
       if (ai) {
         fields = { ...before };
-        for (const k of Object.keys(EMPTY)) if (!fields[k]) fields[k] = ai.fields?.[k] || local.fields[k] || null;
+        // The issue stays as first captured; other fields take a correction from this message.
+        for (const k of Object.keys(EMPTY)) fields[k] = (k === "issue" && before.issue) || ai.fields?.[k] || local.fields[k] || null;
         offer = ai.offerSlots || !missing(fields);
         reply = offer && !ai.offerSlots ? `Thanks, ${fields.name.split(/\s+/)[0]}. Here are the next open times. Tap one that works.` : ai.reply;
         source = `ai:${ai.provider}`;
@@ -185,7 +186,7 @@ export default function HvacDemo() {
       const slots = offer ? slotsFrom(new Date(), fields.urgency === "Urgent") : [];
       const chips = !offer && CHIPS[asking] ? CHIPS[asking] : [];
       const ok = await say(id, reply, { asking, slots, chips }, source);
-      busy.current = false;
+      if (run.current === id) busy.current = false;
       if (ok) {
         if (offer) note("Booking times offered");
         armFollowUp(id);
