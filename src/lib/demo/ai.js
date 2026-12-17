@@ -117,6 +117,12 @@ async function groq(messages, known) {
         ],
       }),
     });
+    // JSON mode answers HTTP 400 when the model's text is not valid JSON, and returns that text as
+    // failed_generation: use it (validate() accepts a filtered plain-text reply) instead of a second provider.
+    if (res.status === 400) {
+      const rescued = validate((await res.json().catch(() => null))?.error?.failed_generation);
+      if (rescued) return rescued;
+    }
     if (!res.ok) throw new Error(`http ${res.status}`);
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
