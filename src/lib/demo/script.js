@@ -22,6 +22,10 @@ const REPHRASE = {
   name: "Sorry, I didn't catch that. What name should we use?",
 };
 
+// The urgency question names the system that failed, so a heating call is not asked about AC.
+const ask = (field, issue) =>
+  field !== "urgency" ? ASK[field] : issue === "No heat" ? "Got it. Is anyone without heat right now?" : issue === "AC not cooling" ? "Got it. Is anyone without AC right now?" : ASK.urgency;
+
 export const CHIPS = {
   issue: ["Repair", "Tune-up", "Something else"],
   urgency: ["Yes, right now", "No, it can wait"],
@@ -86,7 +90,7 @@ export function scriptTurn(fields, asking, text) {
   }
   // "Something else" is an answer, not a miss: ask for details instead of apologising.
   const stuck = next === asking && asking !== null && !/\b(something else|other)\b/i.test(text);
-  return { reply: stuck ? REPHRASE[next] : ASK[next], fields: merged, asking: next, offerSlots: false };
+  return { reply: stuck ? REPHRASE[next] : ask(next, merged.issue), fields: merged, asking: next, offerSlots: false };
 }
 
 // Three bookable times from a given date. Weekdays only; an urgent job also gets a same-day slot

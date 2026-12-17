@@ -12,7 +12,7 @@ A customer called, nobody answered, and you are now texting them back.
 
 Goal: collect four things, one question at a time, then offer booking:
 1. issue (what is wrong, in a few words, e.g. "AC not cooling", "No heat", "Leak", "Tune-up")
-2. urgency: ask "Is anyone without heat or AC right now?" and record "Urgent" or "Standard"
+2. urgency: ask whether anyone is without heat right now (heating problem), without AC (cooling problem), or "without heat or AC" (anything else). Record "Urgent" or "Standard"
 3. zip: the 5-digit ZIP code of the service address
 4. name: the customer's name
 
@@ -84,9 +84,9 @@ async function gemini(messages, known) {
         generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 300, thinkingConfig: { thinkingLevel: "minimal" } },
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`http ${res.status}`);
     const data = await res.json();
-    return validate(data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join(""));
+    return validate(data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("")) || fail("invalid");
   });
 }
 
@@ -109,21 +109,32 @@ async function groq(messages, known) {
         ],
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`http ${res.status}`);
     const data = await res.json();
-    return validate(data?.choices?.[0]?.message?.content);
+    return validate(data?.choices?.[0]?.message?.content) || fail("invalid");
   });
 }
 
-// Returns { provider, reply, fields, offerSlots } or null when both providers fail.
+const fail = (why) => {
+  throw new Error(why);
+};
+
+// Returns { provider, reply, fields, offerSlots, attempts } or { attempts } when both providers fail.
+// attempts holds timing and the failure reason per provider (never message text), for logs and Server-Timing.
 export async function aiTurn(messages, known) {
+  const attempts = [];
   for (const [provider, call] of [["gemini", gemini], ["groq", groq]]) {
+    const t = Date.now();
     try {
       const out = await call(messages, known);
-      if (out) return { provider, ...out };
-    } catch {
-      // timeout, network or parse error: try the next provider
+      if (out) {
+        attempts.push({ provider, ms: Date.now() - t, result: "ok" });
+        return { provider, ...out, attempts };
+      }
+      attempts.push({ provider, ms: 0, result: "no-key" });
+    } catch (e) {
+      attempts.push({ provider, ms: Date.now() - t, result: e?.name === "AbortError" ? "timeout" : String(e?.message || "error").slice(0, 40) });
     }
   }
-  return null;
+  return { attempts };
 }

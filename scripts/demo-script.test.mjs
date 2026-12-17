@@ -34,4 +34,7 @@ assert.equal(extract("it isn't urgent").urgency, "Standard");
 assert.equal(extract("not an emergency").urgency, "Standard");
 r = scriptTurn({ issue: "Leak", urgency: "Standard", zip: "30301" }, "name", "Maria, I can be home today"); assert.equal(r.fields.urgency, "Standard");
 r = scriptTurn({ issue: "Leak", urgency: "Standard" }, "urgency", "actually it's urgent"); assert.equal(r.fields.urgency, "Urgent");
+// urgency question matches the issue
+assert.match(scriptTurn({}, "issue", "my heater stopped working").reply, /without heat right now/);
+assert.match(scriptTurn({}, "issue", "ac stopped cooling").reply, /without AC right now/);
 console.log("script tests pass");
