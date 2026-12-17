@@ -164,7 +164,9 @@ export default function HvacDemo() {
 
       const before = cur.fields;
       const local = scriptTurn(before, cur.asking, text);
-      const ai = await askAi(thread, before);
+      // The AI is only asked when the script could not read the message (taps, ZIPs and names never need it),
+      // which keeps the free-tier API quota for the free text that needs it.
+      const ai = local.understood ? null : await askAi(thread, before);
       if (run.current !== id) return;
 
       let reply, fields, offer, source;

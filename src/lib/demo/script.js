@@ -86,11 +86,11 @@ export function scriptTurn(fields, asking, text) {
   const next = missing(merged);
   if (!next) {
     const first = merged.name.split(/\s+/)[0];
-    return { reply: `Thanks, ${first}. Here are the next open times. Tap one that works.`, fields: merged, asking: null, offerSlots: true };
+    return { reply: `Thanks, ${first}. Here are the next open times. Tap one that works.`, fields: merged, asking: null, offerSlots: true, understood: true };
   }
   // "Something else" is an answer, not a miss: ask for details instead of apologising.
   const stuck = next === asking && asking !== null && !/\b(something else|other)\b/i.test(text);
-  return { reply: stuck ? REPHRASE[next] : ask(next, merged.issue), fields: merged, asking: next, offerSlots: false };
+  return { reply: stuck ? REPHRASE[next] : ask(next, merged.issue), fields: merged, asking: next, offerSlots: false, understood: !stuck };
 }
 
 // Three bookable times from a given date. Weekdays only; an urgent job also gets a same-day slot

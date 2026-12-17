@@ -37,4 +37,11 @@ r = scriptTurn({ issue: "Leak", urgency: "Standard" }, "urgency", "actually it's
 // urgency question matches the issue
 assert.match(scriptTurn({}, "issue", "my heater stopped working").reply, /without heat right now/);
 assert.match(scriptTurn({}, "issue", "ac stopped cooling").reply, /without AC right now/);
+// the AI is asked only when the script did not understand
+assert.equal(scriptTurn({}, "issue", "Repair").understood, true);
+assert.equal(scriptTurn({}, "issue", "there's a weird smell from the vents").understood, false);
+assert.equal(scriptTurn({ issue: "Leak" }, "urgency", "Yes, right now").understood, true);
+assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent" }, "zip", "30301").understood, true);
+assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent", zip: "30301" }, "name", "Maria").understood, true);
+assert.equal(scriptTurn({ issue: "Leak", urgency: "Urgent" }, "zip", "what does it cost?").understood, false);
 console.log("script tests pass");
