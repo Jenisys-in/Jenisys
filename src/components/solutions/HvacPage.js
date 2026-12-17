@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Footer from "../Footer";
 import Faq from "../home/Faq";
@@ -87,11 +88,16 @@ export default function HvacPage() {
               <div className="flex aspect-video flex-col items-center justify-center gap-4 p-6">
                 <Tag>Demo</Tag>
                 <p className="max-w-[28ch] font-display text-[clamp(20px,3vw,28px)] text-ink text-balance">A short video walkthrough is coming soon.</p>
-                <p className="text-[15px] text-ink-muted">Want to see it now? Book a demo and we’ll show you live.</p>
+                <p className="text-[15px] text-ink-muted">Want to see it now? Try the interactive demo, or book a call and we’ll show you live.</p>
               </div>
             )}
           </div>
-          <div className="mt-8 flex justify-center"><Book label={cta} source="hvac-demo" /></div>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/hvac/demo" className="j-btn j-btn-secondary !min-h-[56px] w-full !text-[16px] !font-semibold sm:w-auto sm:!px-8">
+              Try the live demo <span className="j-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Book label={cta} source="hvac-demo" />
+          </div>
         </div>
       </section>
 
