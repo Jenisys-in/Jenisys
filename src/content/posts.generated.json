@@ -1,5 +1,845 @@
 [
  {
+  "slug": "patient-intake-automation",
+  "title": "How do you automate patient intake without breaking HIPAA?",
+  "seoTitle": "Patient Intake Automation: A Small Clinic Guide",
+  "description": "Which patient intake steps a small US clinic can automate, which tools will sign a HIPAA agreement, and a safe order to build it in. Not legal advice.",
+  "date": "2026-12-23",
+  "category": "AI automation by industry",
+  "cluster": "industry",
+  "targetKeyword": "patient intake automation",
+  "secondary": "automated patient intake",
+  "updated": "2026-12-23",
+  "tree": [
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Patient intake automation sends the forms when a visit is booked, chases the missing ones and files the answers without re-typing. A small US clinic can do this safely if every tool that touches patient information has signed a business associate agreement (BAA). Zapier says it can't sign one, so choose tools before you design the workflow. This is general information, not legal advice."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-does-patient-intake-automation-do",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What does patient intake automation do?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "It replaces the steps your front desk repeats for every new patient. A typical flow has five parts:"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "Booking."
+      },
+      {
+       "t": "text",
+       "v": " A new appointment starts the process."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Forms."
+      },
+      {
+       "t": "text",
+       "v": " The patient gets a link to the right intake form for that visit type."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Reminders."
+      },
+      {
+       "t": "text",
+       "v": " Anyone who has not finished gets a nudge before the visit."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Filing."
+      },
+      {
+       "t": "text",
+       "v": " The answers go into the patient record or a review queue."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Exceptions."
+      },
+      {
+       "t": "text",
+       "v": " Staff see only the forms that are incomplete or need a person to look."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "The last part matters most. Good intake automation does not remove your front desk. It leaves them with the few patients who need help."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "why-does-hipaa-decide-which-tools-you-can-use",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Why does HIPAA decide which tools you can use?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "HIPAA is the US law on the privacy and security of health information. If your clinic is covered by it, any cloud service that stores or processes electronic patient information for you must sign a BAA first. The US Department of Health and Human Services (HHS) says that using a cloud provider for this without a BAA is a violation, and that a provider counts as a business associate even if it holds only encrypted data it cannot read ("
+     },
+     {
+      "t": "link",
+      "v": "HHS: HIPAA and cloud computing",
+      "href": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html"
+     },
+     {
+      "t": "text",
+      "v": ")."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "An automation tool sits in the middle of everything. If a form answer passes through it, that tool is handling patient information, even if it only passes it along to your record system. Names and appointment details can count too, not just medical history."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "So the first question for any vendor is not \"are you secure?\" It is \"will you sign a BAA for the exact plan and features we would use?\""
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "which-automation-tools-will-sign-a-baa",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Which automation tools will sign a BAA?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "This is what each vendor's own pages said when we checked on December 23, 2026. Terms change, so get the answer in writing before you send any patient data."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "head": [
+     [
+      {
+       "t": "text",
+       "v": "Tool"
+      }
+     ],
+     [
+      {
+       "t": "text",
+       "v": "What the vendor says"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      [
+       {
+        "t": "text",
+        "v": "Zapier"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Health data under HIPAA isn't supported and it can't sign BAAs ("
+       },
+       {
+        "t": "link",
+        "v": "Zapier data privacy",
+        "href": "https://zapier.com/legal/data-privacy"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Make"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Its security page lists SOC 2, SOC 3 and ISO 27001, with no mention of HIPAA or a BAA ("
+       },
+       {
+        "t": "link",
+        "v": "Make security",
+        "href": "https://www.make.com/en/security"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "n8n Cloud"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Its security page does not mention HIPAA or a BAA ("
+       },
+       {
+        "t": "link",
+        "v": "n8n security",
+        "href": "https://n8n.io/legal/security/"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Microsoft Power Automate"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "The cloud service is on Microsoft's list of services covered by its BAA ("
+       },
+       {
+        "t": "link",
+        "v": "Microsoft HIPAA offering",
+        "href": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Google Workspace, including Forms"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Forms, Sheets, Calendar and Gmail are on the list of services its BAA includes ("
+       },
+       {
+        "t": "link",
+        "v": "Google HIPAA compliance",
+        "href": "https://docs.cloud.google.com/docs/security/compliance/hipaa"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Cal.com"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Signs a BAA, included or paid for separately depending on the plan ("
+       },
+       {
+        "t": "link",
+        "v": "Cal.com HIPAA",
+        "href": "https://cal.com/hipaa"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "Twilio"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "Signs a BAA for its eligible products, and its SMS can support uses that contain patient information ("
+       },
+       {
+        "t": "link",
+        "v": "Twilio help",
+        "href": "https://help.twilio.com/articles/360059959413-Building-HIPAA-Compliant-Messaging-Applications-with-Twilio"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "t": "text",
+        "v": "OpenAI API"
+       }
+      ],
+      [
+       {
+        "t": "text",
+        "v": "A BAA is required before you send patient information, and you can request one without an enterprise contract ("
+       },
+       {
+        "t": "link",
+        "v": "OpenAI help",
+        "href": "https://help.openai.com/en/articles/8660679-getting-a-business-associate-agreement-for-the-openai-api"
+       },
+       {
+        "t": "text",
+        "v": ")"
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "A signed BAA is the start, not the finish. OpenAI says plainly that accepting its BAA does not by itself make your application compliant ("
+     },
+     {
+      "t": "link",
+      "v": "OpenAI help",
+      "href": "https://help.openai.com/en/articles/8660679-getting-a-business-associate-agreement-for-the-openai-api"
+     },
+     {
+      "t": "text",
+      "v": "). You still need to set the tool up properly, limit who has access and train your staff."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "can-you-use-n8n-or-custom-code-instead",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can you use n8n or custom code instead?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes. n8n can run on a server you control instead of on n8n's cloud, and so can custom code. The BAA you need is then with your hosting company, plus any other service the workflow calls. In return, securing and updating the server becomes your job or your developer's."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "One detail is easy to miss. Automation tools keep a history of every run, and that history can contain the full form answers. Self-hosted n8n deletes finished runs after 14 days by default, and you can change that ("
+     },
+     {
+      "t": "link",
+      "v": "n8n docs: execution data",
+      "href": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/manage-execution-data"
+     },
+     {
+      "t": "text",
+      "v": "). Decide how long to keep it, or whether to save it at all, before the first real patient goes through."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "If you are still comparing the tools for work that involves no patient data, see "
+     },
+     {
+      "t": "link",
+      "v": "n8n vs Zapier vs Make",
+      "href": "/blog/n8n-vs-zapier-vs-make"
+     },
+     {
+      "t": "text",
+      "v": "."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-should-a-reminder-text-say",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What should a reminder text say?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "As little as possible. HHS allows clinics to leave appointment reminders, but tells them to limit the information they disclose ("
+     },
+     {
+      "t": "link",
+      "v": "HHS: leaving messages for patients",
+      "href": "https://www.hhs.gov/hipaa/for-professionals/faq/198/may-health-care-providers-leave-messages/index.html"
+     },
+     {
+      "t": "text",
+      "v": ")."
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "Good:"
+      },
+      {
+       "t": "text",
+       "v": " \"Riverside Clinic: please finish your form before Tuesday's visit. Reply STOP to opt out.\" Then a link to a secure form. (Riverside is a made-up name.)"
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Avoid:"
+      },
+      {
+       "t": "text",
+       "v": " the reason for the visit, the type of specialist, test names or anything a family member should not read on a lock screen."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Business texting has its own consent and registration rules as well. We cover those in "
+     },
+     {
+      "t": "link",
+      "v": "is missed call text back legal",
+      "href": "/blog/is-missed-call-text-back-legal"
+     },
+     {
+      "t": "text",
+      "v": "."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-order-should-a-small-clinic-build-it-in",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What order should a small clinic build it in?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Start with the software you already pay for. Many patient record systems include online forms and reminders. If yours does, turn that on first, because the vendor may already have a BAA with you. Build only what it can't do."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "If there is still a gap, this order keeps the risk low:"
+     }
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     [
+      {
+       "t": "strong",
+       "v": "List every tool that would touch patient data."
+      },
+      {
+       "t": "text",
+       "v": " Get a BAA for each one, or remove it from the flow."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Automate one form for one visit type."
+      },
+      {
+       "t": "text",
+       "v": " New patients are usually the best place to start."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Add reminders for unfinished forms."
+      },
+      {
+       "t": "text",
+       "v": " Keep the text neutral."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Send answers to a review queue."
+      },
+      {
+       "t": "text",
+       "v": " Let staff approve them before anything is written to the record."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Connect to the record system last."
+      },
+      {
+       "t": "text",
+       "v": " This is the hardest step, so check early whether your system has an API and what access costs."
+      }
+     ],
+     [
+      {
+       "t": "strong",
+       "v": "Test with invented patients."
+      },
+      {
+       "t": "text",
+       "v": " Never use real records for testing."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Keep AI out of the first version. When you add it, use it for small jobs a person checks, such as flagging a blank answer or sorting uploaded documents. It should not give patients medical advice."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "what-does-it-cost-to-have-it-built",
+    "inline": [
+     {
+      "t": "text",
+      "v": "What does it cost to have it built?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Our fixed prices for "
+     },
+     {
+      "t": "link",
+      "v": "AI automation",
+      "href": "/services/ai-automation"
+     },
+     {
+      "t": "text",
+      "v": " start at $1,500 for one workflow with up to three connected tools, live in about two weeks. Up to three workflows is $4,000 and takes about four weeks. A patient record system without a usable API, or extra compliance work, needs a custom quote. The "
+     },
+     {
+      "t": "link",
+      "v": "AI automation cost guide",
+      "href": "/guides/ai-automation-cost"
+     },
+     {
+      "t": "text",
+      "v": " explains what moves the price."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "We have not published a clinic case study, so here is the closest work we have. We built a service that "
+     },
+     {
+      "t": "link",
+      "v": "keeps data in sync between outside platforms and a client's database",
+      "href": "/case-study/nodejs-middleware-api-integration-bridge"
+     },
+     {
+      "t": "text",
+      "v": ", checking each record and retrying when a request fails. An intake form that must reach the patient record needs the same care."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "id": "frequently-asked-questions",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Frequently asked questions"
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "is-patient-intake-automation-hipaa-compliant",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Is patient intake automation HIPAA compliant?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "It can be, but no tool makes you compliant on its own. You need a signed BAA with every vendor that handles patient information, plus safe settings, limited access and staff training. Ask your compliance adviser to review the full flow."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-i-use-zapier-for-patient-intake",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can I use Zapier for patient intake?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Not for patient information. Zapier says health data under HIPAA isn't supported and that it can't sign BAAs ("
+     },
+     {
+      "t": "link",
+      "v": "Zapier data privacy",
+      "href": "https://zapier.com/legal/data-privacy"
+     },
+     {
+      "t": "text",
+      "v": "). You can still use it for work with no patient data, such as supplier invoices."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-i-use-google-forms-for-patient-intake",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can I use Google Forms for patient intake?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Google lists Forms among the Workspace services its BAA includes ("
+     },
+     {
+      "t": "link",
+      "v": "Google HIPAA compliance",
+      "href": "https://docs.cloud.google.com/docs/security/compliance/hipaa"
+     },
+     {
+      "t": "text",
+      "v": "). An administrator has to accept that agreement before any patient information goes in ("
+     },
+     {
+      "t": "link",
+      "v": "Google Workspace help",
+      "href": "https://knowledge.workspace.google.com/admin/compliance/hipaa-compliance-with-google-workspace-and-cloud-identity"
+     },
+     {
+      "t": "text",
+      "v": "). A personal Google account is not a substitute."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "will-it-replace-my-front-desk",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Will it replace my front desk?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "No. It takes over sending, chasing and re-typing. Your team still handles patients who need help, unusual cases and the final check."
+     }
+    ]
+   },
+   {
+    "type": "h3",
+    "id": "can-you-build-this-for-our-clinic",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Can you build this for our clinic?"
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "inline": [
+     {
+      "t": "text",
+      "v": "Yes, if the tools can be covered by the right agreements. "
+     },
+     {
+      "t": "link",
+      "v": "Book a free 30-minute call",
+      "href": "/contact"
+     },
+     {
+      "t": "text",
+      "v": " and we will map your current intake steps and tell you honestly if your existing software already does the job."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is patient intake automation HIPAA compliant?",
+    "a": "It can be, but no tool makes you compliant on its own. You need a signed BAA with every vendor that handles patient information, plus safe settings, limited access and staff training. Ask your compliance adviser to review the full flow."
+   },
+   {
+    "q": "Can I use Zapier for patient intake?",
+    "a": "Not for patient information. Zapier says health data under HIPAA isn't supported and that it can't sign BAAs (Zapier data privacy). You can still use it for work with no patient data, such as supplier invoices."
+   },
+   {
+    "q": "Can I use Google Forms for patient intake?",
+    "a": "Google lists Forms among the Workspace services its BAA includes (Google HIPAA compliance). An administrator has to accept that agreement before any patient information goes in (Google Workspace help). A personal Google account is not a substitute."
+   },
+   {
+    "q": "Will it replace my front desk?",
+    "a": "No. It takes over sending, chasing and re-typing. Your team still handles patients who need help, unusual cases and the final check."
+   },
+   {
+    "q": "Can you build this for our clinic?",
+    "a": "Yes, if the tools can be covered by the right agreements. Book a free 30-minute call and we will map your current intake steps and tell you honestly if your existing software already does the job."
+   }
+  ],
+  "words": 1331,
+  "readingTime": "6 min read"
+ },
+ {
   "slug": "is-missed-call-text-back-legal",
   "title": "Is missed call text back legal for a small business?",
   "seoTitle": "Is Missed Call Text Back Legal? A Small Business Guide",
