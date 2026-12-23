@@ -3,6 +3,7 @@ import Footer from "../Footer";
 import PageHero from "../ui-brand/PageHero";
 import CallBanner from "../home/CallBanner";
 import Cta from "../ui-brand/Cta";
+import ArticleLayout from "../ui-brand/ArticleLayout";
 import { AUTHOR } from "@/lib/posts";
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -63,7 +64,7 @@ export default function MarkdownPost({ post }) {
   return (
     <div className="j-night">
       <PageHero
-        eyebrow={`Article · ${post.category}`}
+        eyebrow={post.category}
         title={post.title}
         crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]}
       >
@@ -76,21 +77,11 @@ export default function MarkdownPost({ post }) {
       </PageHero>
 
       <div className="j-paper">
-        <article className="j-wrap max-w-3xl py-12 md:py-16">
-          <section aria-labelledby="short-answer" className="j-panel j-light-edge p-6 md:p-8">
-            <h2 id="short-answer" className="j-eyebrow mb-3">The short answer</h2>
-            <p className="text-[18px] leading-[1.65] text-ink md:text-[19px]"><Inline tokens={first.inline} /></p>
-          </section>
-
-          {toc.length > 2 && (
-            <nav aria-label="In this article" className="mt-10 rounded-2xl border border-line p-5">
-              <p className="j-eyebrow mb-3">In this article</p>
-              <ol className="list-decimal pl-5 text-[15px]">
-                {toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="j-link inline-block py-2.5">{h.inline.map((t) => t.v).join("")}</a></li>)}
-              </ol>
-            </nav>
-          )}
-
+        <ArticleLayout
+          answer={<Inline tokens={first.inline} />}
+          tocLabel="In this article"
+          toc={toc.map((h) => ({ id: h.id, label: h.inline.map((t) => t.v).join("") }))}
+        >
           {rest.map((b, i) => <Block key={i} b={b} />)}
 
           <section className="mt-14 rounded-2xl border border-line p-6 md:p-8" aria-labelledby="post-next-step">
@@ -105,7 +96,7 @@ export default function MarkdownPost({ post }) {
           <p className="mt-10 text-[15px] text-ink-muted">
             Written by <Link href={AUTHOR.url} className="j-link">{AUTHOR.name}</Link>, founder of Jenisys and a full-stack and AI engineer.
           </p>
-        </article>
+        </ArticleLayout>
       </div>
       <CallBanner />
       <Footer />

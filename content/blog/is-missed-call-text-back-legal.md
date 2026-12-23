@@ -4,6 +4,7 @@ seoTitle: Is Missed Call Text Back Legal? A Small Business Guide
 description: What US rules apply when your business texts a caller you missed: consent, opt-outs, carrier registration and a plain checklist. Not legal advice.
 date: 2026-12-16
 category: AI automation by industry
+cover: Missed calls
 cluster: industry
 targetKeyword: is missed call text back legal
 secondary: missed call text back compliance

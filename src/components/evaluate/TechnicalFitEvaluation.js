@@ -57,7 +57,6 @@ export default function TechnicalFitEvaluation() {
   const [errors, setErrors] = useState({});
   const [copied, setCopied] = useState(false);
   const [showMethodology, setShowMethodology] = useState(false);
-  const [tooltipVisible, setTooltipVisible] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
@@ -152,7 +151,7 @@ export default function TechnicalFitEvaluation() {
       </header>
 
       {step < 3 && (
-        <div className={s.progressWrapper} role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+        <div className={s.progressWrapper} role="progressbar" aria-label="Evaluation progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
           <div className={s.progressTrack}><div className={s.progressFill} style={{ width: `${progress}%` }} /></div>
           <div className={s.progressLabels}>
             {STEPS.slice(0, 3).map((st, i) => (
@@ -256,11 +255,8 @@ export default function TechnicalFitEvaluation() {
               <div className={s.dimensionsCard}>
                 <h3 className={s.dimensionsTitle}>
                   Score Breakdown
-                  <span className={s.tooltipWrapper} onMouseEnter={() => setTooltipVisible("dims")} onMouseLeave={() => setTooltipVisible(null)}>
-                    <span className={s.tooltipIcon}>?</span>
-                    {tooltipVisible === "dims" && <span className={s.tooltipContent}>Each dimension is scored independently using cross-referenced inputs.</span>}
-                  </span>
                 </h3>
+                <p className={s.benchmarkNote}>Each dimension is scored independently using cross-referenced inputs.</p>
                 {DIMENSIONS.map((dim) => {
                   const val = scores.dimensions[dim.key];
                   const barClass = val <= 30 ? s.dimensionBarLow : val <= 60 ? s.dimensionBarMed : s.dimensionBarHigh;
@@ -280,7 +276,7 @@ export default function TechnicalFitEvaluation() {
                   <ul className={s.reportList}>
                     {scores.crossFlags.map((flag, i) => (
                       <li key={i} className={s.reportListItem}>
-                        <strong style={{ color: flag.type === "critical" ? "#DC2626" : "#D97706", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>{flag.type}</strong>{" — "}{flag.msg}
+                        <strong style={{ color: flag.type === "critical" ? "var(--color-alert)" : "var(--color-flare)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>{flag.type}</strong>{" — "}{flag.msg}
                       </li>
                     ))}
                   </ul>
@@ -340,7 +336,7 @@ export default function TechnicalFitEvaluation() {
                               <div className={s.benchmarkBarAvg} style={{ left: `${bench}%` }} />
                             </div>
                           </div>
-                          <span className={s.benchmarkDiff} style={{ color: diff > 10 ? "#DC2626" : diff > 0 ? "#D97706" : "#059669" }}>
+                          <span className={s.benchmarkDiff} style={{ color: diff > 10 ? "var(--color-alert)" : diff > 0 ? "var(--color-flare)" : "var(--color-gain)" }}>
                             {diff > 0 ? `+${diff}` : diff} vs avg
                           </span>
                         </div>
@@ -386,11 +382,11 @@ export default function TechnicalFitEvaluation() {
                 <ReportSection title="12-Month Projections" s={s}>
                   <div className={s.projectionsGrid}>
                     <div className={s.projectionColumn}>
-                      <h4 className={s.projectionHeading} style={{ color: "#DC2626" }}>If you do nothing</h4>
+                      <h4 className={s.projectionHeading} style={{ color: "var(--color-alert)" }}>If you do nothing</h4>
                       <ReportList items={projections.doNothing} s={s} />
                     </div>
                     <div className={s.projectionColumn}>
-                      <h4 className={s.projectionHeading} style={{ color: "#059669" }}>If you fix top gaps</h4>
+                      <h4 className={s.projectionHeading} style={{ color: "var(--color-gain)" }}>If you fix top gaps</h4>
                       <ReportList items={projections.fixGaps} s={s} />
                     </div>
                   </div>

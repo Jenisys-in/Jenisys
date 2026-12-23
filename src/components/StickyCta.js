@@ -3,6 +3,12 @@ import { useEffect, useState } from "react";
 import CalendarButton from "@/components/home/CalendarButton";
 import { readConsent, CONSENT_EVENT } from "@/lib/consent";
 import { usePathname } from "next/navigation";
+import { CTA } from "@/lib/solution-cta";
+
+// Pages where the bar would cover a form or tool, or offer job applicants a sales call.
+const HIDDEN = ["/contact", "/quote", "/evaluate", "/career", "/hvac/demo"];
+// Pages with their own offer keep the same words on every button.
+const LABELS = { "/hvac": CTA.hvac, "/agency-partners": CTA.agency };
 
 // Mobile-only: keeps the primary action in reach once the hero has scrolled away.
 export default function StickyCta() {
@@ -27,7 +33,7 @@ export default function StickyCta() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [decided]);
-  if (pathname.startsWith("/contact") || pathname.startsWith("/quote")) return null;
+  if (HIDDEN.some((p) => pathname.startsWith(p))) return null;
   return (
     <div
       className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 transition-transform duration-200 ${show ? "translate-y-0" : "translate-y-[140%]"}`}
@@ -36,7 +42,7 @@ export default function StickyCta() {
       inert={!show}
     >
       <CalendarButton className="j-btn j-btn-primary w-full !rounded-full shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)]" source="sticky">
-        Book a free call <span className="j-arrow" aria-hidden="true">→</span>
+        {LABELS[pathname] || "Book a free call"} <span className="j-arrow" aria-hidden="true">→</span>
       </CalendarButton>
     </div>
   );

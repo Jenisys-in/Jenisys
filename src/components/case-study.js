@@ -31,7 +31,7 @@ export default function CaseStudiesPage() {
                   className="group grid gap-10 py-14 transition-colors md:py-20 lg:grid-cols-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
                 >
                   <div className="lg:col-span-5">
-                    <p className="j-chapter mb-6"><b>{String(i + 1).padStart(2, "0")}</b> Case study</p>
+                    <p className="j-chapter mb-6"><b>{String(i + 1).padStart(2, "0")}</b> {TYPE_LABELS[entry.type] || entry.type}</p>
                     {lead ? <OutcomeShift o={lead} fill={false} /> : <p className="font-display text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-ink md:text-[44px]">{entry.headline}</p>}
                     {shifts.slice(1).map((o, k) => (
                       <p key={k} className="mt-5 flex items-baseline gap-3 border-t border-line pt-4 font-mono text-sm text-ink-muted">
@@ -40,10 +40,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </div>
                   <article className="min-w-0 lg:col-span-7">
-                    <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.08em]">
-                      <span className="text-signal">{TYPE_LABELS[entry.type] || entry.type}</span>
-                      <span className="text-ink-muted">{entry.systemType}</span>
-                    </p>
+                    <p className="j-eyebrow">{entry.systemType}</p>
                     <h2 className="j-h2 mt-4 text-ink transition-colors group-hover:text-signal">{entry.title}</h2>
                     <p className="mt-3 font-mono text-[13px] text-ink-muted">
                       {entry.duration ? `${entry.duration} · ` : ""}<time dateTime={entry.date}>{formatDate(entry.date)}</time>{entry.source === "upwork" ? " · From our Upwork portfolio" : ""}

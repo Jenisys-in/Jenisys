@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Check } from "lucide-react";
 import Cta from "../ui-brand/Cta";
 
@@ -15,12 +14,10 @@ export default function CallBanner({ n = "" }) {
         {n ? <p className="j-chapter mb-5"><b>{n}</b> Next step</p> : <p className="j-eyebrow mb-5">Next step</p>}
         <div className="grid items-start gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7">
-            <h2 id="call-title" className="j-h2 max-w-3xl">Book a free 30-minute call</h2>
+            <h2 id="call-title" className="j-h2 max-w-3xl">Book a free 30&#8209;minute call</h2>
             <p className="j-lead mt-5">Tell us what you want to build or automate. You’ll leave with a clear next step and a price range, even if we’re not the right fit.</p>
             <Cta className="mt-8" note={false} source="closing" />
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 font-mono text-[13px] text-ink-muted">
-              <span>Prefer to write? <Link href="/contact" className="j-link inline-block py-3">Send a brief</Link></span> <span aria-hidden="true">·</span> <span>Offices in Atlanta and Kolkata</span>
-            </p>
+            <p className="mt-6 text-[15px] text-ink-muted">Offices in Atlanta and Kolkata</p>
           </div>
           <ul className="grid gap-4 border-t border-line pt-6 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
             {["A clear next step", "A price range", "An honest answer, even if we’re not the right fit"].map((t) => (

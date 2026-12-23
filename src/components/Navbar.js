@@ -162,7 +162,7 @@ function Navbar() {
             className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
             aria-label="Jenisys home"
           >
-            <Image src="/brand/jenisys-mark-64.png" alt="" width={36} height={36} priority />
+            <Image src="/brand/jenisys-mark-128.png" alt="" width={36} height={36} priority />
             <span className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">Jenisys</span>
           </Link>
 
@@ -198,6 +198,7 @@ function Navbar() {
           mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
         }`}
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="j-wrap h-full overflow-y-auto pt-24 pb-10 flex flex-col">
           <ul className="flex flex-col">

@@ -4,6 +4,7 @@ seoTitle: Patient Intake Automation: A Small Clinic Guide
 description: Which patient intake steps a small US clinic can automate, which tools will sign a HIPAA agreement, and a safe order to build it in. Not legal advice.
 date: 2026-12-23
 category: AI automation by industry
+cover: Patient intake
 cluster: industry
 targetKeyword: patient intake automation
 secondary: automated patient intake

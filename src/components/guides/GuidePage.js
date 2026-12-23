@@ -4,6 +4,7 @@ import PageHero from "../ui-brand/PageHero";
 import Faq from "../home/Faq";
 import CallBanner from "../home/CallBanner";
 import Cta from "../ui-brand/Cta";
+import ArticleLayout from "../ui-brand/ArticleLayout";
 import { pricing, offerBySlug, money } from "@/lib/offers";
 import { AUTHOR, guides } from "@/lib/guides";
 
@@ -63,12 +64,7 @@ export default function GuidePage({ guide }) {
       </PageHero>
 
       <div className="j-paper">
-        <article className="j-wrap max-w-3xl py-12 md:py-16">
-          <section aria-labelledby="short-answer" className="j-panel j-light-edge p-6 md:p-8">
-            <h2 id="short-answer" className="j-eyebrow mb-3">The short answer</h2>
-            <p className="text-[18px] leading-[1.65] text-ink md:text-[19px]">{guide.answer}</p>
-          </section>
-
+        <ArticleLayout answer={guide.answer} tocLabel="In this guide" toc={guide.sections.map((s) => ({ id: toId(s.q), label: s.q }))}>
           {guide.sections.map((s) => {
             const id = toId(s.q);
             return (
@@ -106,7 +102,7 @@ export default function GuidePage({ guide }) {
               </ul>
             </nav>
           )}
-        </article>
+        </ArticleLayout>
       </div>
 
       <Faq items={guide.faqs} title="Quick answers" id="guide-faq" n="" ground="night" />

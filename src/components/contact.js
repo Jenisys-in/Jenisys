@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Footer from "./Footer";
+import PageHero from "./ui-brand/PageHero";
 import { useCalendar } from "@/contexts/CalendarContext";
 import { track } from "@/lib/track";
 import { attribution, visitorId } from "@/lib/visitor";
@@ -226,19 +227,17 @@ function Contact() {
 
   return (
     <div className="j-night">
-      <header className="border-b border-line">
-        <div className="j-wrap pt-14 pb-12 md:pt-20 md:pb-16">
-          <p className="j-eyebrow mb-5">Contact</p>
-          <h1 className="j-h1 max-w-4xl !text-[clamp(38px,5vw,64px)]">Tell us what you want to build or automate.</h1>
-          <p className="j-lead mt-6">Book a call, or send a brief and we’ll reply with a fixed-price quote.</p>
-        </div>
-      </header>
+      <PageHero
+        eyebrow="Contact"
+        title="Tell us what you want to build or automate."
+        lead="Book a call, or send a brief and we’ll reply with a fixed-price quote."
+      />
 
       <div className="j-paper">
         <div className="j-wrap grid gap-14 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="j-chapter mb-5"><b>01</b> Fastest</p>
-            <h2 className="j-h2">Book a free 30-minute call</h2>
+            <h2 className="j-h2">Book a free 30&#8209;minute call</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-ink-muted">You leave with a clear next step and a price range, even if we’re not the right fit.</p>
             <button
               type="button"

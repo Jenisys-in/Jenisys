@@ -51,28 +51,27 @@ export default function NewsletterForm() {
   };
 
   const field =
-    "w-full rounded-md border border-line bg-deep px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted focus:outline-none focus:border-signal focus-visible:ring-2 focus-visible:ring-signal transition-colors duration-150";
+    "w-full rounded-md border border-line bg-deep min-h-[48px] px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted focus:outline-none focus:border-signal focus-visible:ring-2 focus-visible:ring-signal transition-colors duration-150";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2.5">
-      <label htmlFor="nl-name" className="sr-only">Your name</label>
-      <input id="nl-name" type="text" placeholder="Your name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className={field} aria-invalid={!!formErrors.name} />
-      {formErrors.name && <p className="text-sm text-alert">{formErrors.name}</p>}
-      <div className="flex gap-2">
-        <label htmlFor="nl-email" className="sr-only">Your email</label>
-        <input id="nl-email" type="email" placeholder="Your email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={field} aria-invalid={!!formErrors.email} />
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          aria-label="Subscribe to newsletter"
-          className="min-h-[44px] min-w-[44px] shrink-0 rounded-md border border-ink-muted px-3.5 text-ink transition-colors duration-150 hover:border-signal hover:text-signal disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
-        >
-          <span className="font-mono" aria-hidden="true">→</span>
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="grid gap-2.5 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
+        <div>
+          <label htmlFor="nl-name" className="sr-only">Your name</label>
+          <input id="nl-name" type="text" placeholder="Your name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className={field} aria-invalid={!!formErrors.name} aria-describedby={formErrors.name ? "nl-name-err" : undefined} />
+          {formErrors.name && <p id="nl-name-err" className="mt-1.5 text-sm text-alert">{formErrors.name}</p>}
+        </div>
+        <div>
+          <label htmlFor="nl-email" className="sr-only">Your email</label>
+          <input id="nl-email" type="email" placeholder="Your email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={field} aria-invalid={!!formErrors.email} aria-describedby={formErrors.email ? "nl-email-err" : undefined} />
+          {formErrors.email && <p id="nl-email-err" className="mt-1.5 text-sm text-alert">{formErrors.email}</p>}
+        </div>
+        <button type="submit" disabled={isSubmitting} className="j-btn j-btn-secondary disabled:opacity-50">
+          {isSubmitting ? "Subscribing…" : "Subscribe"}
         </button>
       </div>
-      {formErrors.email && <p className="text-sm text-alert">{formErrors.email}</p>}
-      {formErrors.api && <p className="text-sm text-alert">{formErrors.api}</p>}
-      {showAlert && <p className="text-sm text-gain" role="status">Thank you for subscribing!</p>}
+      {formErrors.api && <p role="alert" className="mt-2 text-sm text-alert">{formErrors.api}</p>}
+      {showAlert && <p className="mt-2 text-sm text-gain" role="status">Thank you for subscribing!</p>}
     </form>
   );
 }

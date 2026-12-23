@@ -212,6 +212,7 @@ date: YYYY-MM-DD (today)
 category: Short label, e.g. Automation tools
 cluster: one of automation-tools | industry | costs | mvp | proof
 targetKeyword: the one search this post targets
+cover: 1 to 3 words shown large on the article cover (optional; the category is used without it)
 ---
 ```
 Body rules:

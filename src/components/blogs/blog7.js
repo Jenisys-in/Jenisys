@@ -1,22 +1,10 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import Footer from "../Footer";
-import { useCalendar } from "@/contexts/CalendarContext";
-import {
-  ArrowRight,
-  CheckCircle,
-  AlertTriangle,
-  Clock,
-  DollarSign,
-  FileText,
-  Shield,
-  Zap,
-  Users,
-  TrendingUp,
-  ChevronDown,
-} from "lucide-react";
+import PageHero from "../ui-brand/PageHero";
+import ArticleLayout from "../ui-brand/ArticleLayout";
+import Cta from "../ui-brand/Cta";
+import CallBanner from "../home/CallBanner";
+import { CheckCircle, AlertTriangle, Clock, DollarSign, FileText, Shield, Zap, TrendingUp } from "lucide-react";
 
 const TOC_ITEMS = [
   { id: "problem", label: "The Problem" },
@@ -35,36 +23,26 @@ const MISTAKES = [
     icon: Clock,
     title: "Missing the 10-Business-Day Window",
     body: "Under SOPA, a subcontractor must serve a payment claim within 12 months of last work. Once the reference date passes, the right to adjudicate is gone. Most miss it simply because no one is tracking dates.",
-    color: "bg-red-50 border-red-200",
-    iconColor: "text-red-500",
   },
   {
     icon: FileText,
     title: "Serving the Claim to the Wrong Person",
     body: "SOPA requires service on the 'respondent'. Sending to the site foreman instead of the principal's registered address voids the claim entirely — courts have struck this down repeatedly.",
-    color: "bg-orange-50 border-orange-200",
-    iconColor: "text-orange-500",
   },
   {
     icon: AlertTriangle,
     title: "Not Endorsing the Claim as a 'Payment Claim'",
     body: "Your invoice must state it is a 'Payment Claim under the Building and Construction Industry Security of Payment Act 1999'. Omitting this phrase means it has zero legal standing.",
-    color: "bg-yellow-50 border-yellow-200",
-    iconColor: "text-yellow-600",
   },
   {
     icon: Shield,
     title: "Ignoring the Payment Schedule Deadline",
     body: "The respondent has 10 business days to issue a payment schedule. If you (as respondent) miss this, you are liable for the full claimed amount — even if the claim is inflated or incorrect.",
-    color: "bg-blue-50 border-blue-200",
-    iconColor: "text-blue-500",
   },
   {
     icon: DollarSign,
     title: "No Audit Trail for Variations",
     body: "Variations without written confirmation create disputes. Without a timestamped digital trail, you cannot prove what was agreed — and adjudicators will typically side with the claimant.",
-    color: "bg-blue-50 border-blue-200",
-    iconColor: "text-blue-500",
   },
 ];
 
@@ -124,170 +102,64 @@ const FAQ_ITEMS = [
 ];
 
 export default function Blog7() {
-  const { openCalendar } = useCalendar();
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("problem");
-  const [openFaq, setOpenFaq] = useState(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress((window.pageYOffset / totalHeight) * 100);
-
-      // Update active TOC item
-      for (const item of [...TOC_ITEMS].reverse()) {
-        const el = document.getElementById(item.id);
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActiveSection(item.id);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const jumpTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <div className="min-h-screen bg-[#f6f4ee]">
-      {/* Scroll Progress */}
-      <div
-        className="fixed top-0 left-0 h-1 bg-volt-day z-50 transition-all duration-150"
-        style={{ width: `${scrollProgress}%` }}
-      />
-
-      {/* ── HERO ── */}
-      <section className="relative bg-void text-white overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`,
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 bg-volt-day/20 text-signal text-sm font-semibold px-4 py-2 rounded-full mb-6">
-              <Shield className="w-4 h-4" />
-              NSW Construction Law · Payment Security
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
-              NSW SOPA: Why Most Contractors{" "}
-              <span className="text-volt">Lose Money They Are Owed</span>
-              <span className="block mt-2">— And How to Stop It</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed max-w-3xl">
-              The Building and Construction Industry Security of Payment Act gives you a legal right to recover unpaid progress payments in under 35 days. Most contractors never use it correctly. Here is exactly what goes wrong — and how Jenisys builds the system to protect your cash flow.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={openCalendar}
-                className="j-btn j-btn-primary px-8 py-4 text-base inline-flex items-center gap-2"
-              >
-                Book a SOPA Compliance Audit <ArrowRight className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => jumpTo("what-is-sopa")}
-                className="px-8 py-4 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors text-base"
-              >
-                Start Reading
-              </button>
-            </div>
-
-            {/* Stat strip */}
-            <div className="grid grid-cols-3 gap-6 mt-14 pt-10 border-t border-white/10">
-              {[
+    <div className="j-night">
+      <PageHero
+        eyebrow="NSW construction law"
+        title="NSW SOPA: Why Most Contractors Lose Money They Are Owed — And How to Stop It"
+        lead="The Building and Construction Industry Security of Payment Act gives you a legal right to recover unpaid progress payments in under 35 days. Most contractors never use it correctly. Here is exactly what goes wrong — and how Jenisys builds the system to protect your cash flow."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: "NSW SOPA" }]}
+      >
+        <p className="mt-6 text-[14px] text-ink-muted">By Jenisys. Published March 24, 2026. 14 min read.</p>
+        <Cta className="mt-8" note={false} source="blog-nsw-sopa" />
+        <dl className="mt-14 grid max-w-4xl gap-6 border-t border-line pt-8 sm:grid-cols-3">
+          {[
                 { n: "$4.1B", l: "Disputed annually in NSW construction" },
                 { n: "65%", l: "Of contractors miss at least one SOPA deadline/year" },
                 { n: "28 days", l: "Average to recover payment via adjudication" },
               ].map((s) => (
-                <div key={s.l}>
-                  <div className="text-3xl font-bold text-white">{s.n}</div>
-                  <div className="text-sm text-slate-400 mt-1">{s.l}</div>
-                </div>
-              ))}
+            <div key={s.l} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[15px] text-ink-muted">{s.l}</dt>
+              <dd className="font-display text-3xl font-semibold text-ink">{s.n}</dd>
             </div>
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </PageHero>
 
-      {/* ── ARTICLE LAYOUT: TOC left + Content right ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-16">
-
-          {/* Sticky TOC */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Contents</p>
-              <nav className="space-y-1">
-                {TOC_ITEMS.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => jumpTo(item.id)}
-                    className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      activeSection === item.id
-                        ? "bg-volt-day/8 text-volt-day border-l-2 border-volt-day"
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </nav>
-
-              <div className="mt-8 p-4 bg-volt-day/6 rounded-xl border border-volt-day/15">
-                <p className="text-sm font-semibold text-volt-day mb-2">Need help now?</p>
-                <p className="text-xs text-slate-600 mb-3">Book a 30-min SOPA audit and we will map every deadline across your active contracts.</p>
-                <button
-                  onClick={openCalendar}
-                  className="w-full j-btn j-btn-primary text-sm py-2.5"
-                >
-                  Book Free Audit
-                </button>
-              </div>
-            </div>
-          </aside>
-
-          {/* Main Content */}
-          <article className="min-w-0">
-
-            {/* TL;DR */}
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-16">
-              <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-                <span className="bg-volt-day text-white text-xs font-bold px-3 py-1 rounded-full">TL;DR</span>
-                Four things every contractor must know
-              </h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {[
+      <div className="j-paper">
+        <ArticleLayout
+          tocLabel="In this article"
+          toc={TOC_ITEMS}
+          answerTitle="Four things every contractor must know"
+          answer={
+            <ul className="space-y-3">
+              {[
                   "NSW SOPA gives you a legal right to fast-track payment recovery — but only if you follow strict timing and form requirements.",
                   "65% of contractors miss at least one reference date or deadline per year, surrendering their right to adjudication.",
                   "Respondents who miss the 10-business-day payment schedule deadline become automatically liable for the full claimed amount.",
                   "Jenisys builds automated SOPA compliance systems that track every deadline, generate compliant documents, and protect your cash flow.",
-                ].map((point, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-volt-day mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-slate-600 leading-relaxed">{point}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+                ].map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-signal" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          }
+        >
+          <div className="pt-14">
             {/* PROBLEM */}
-            <section id="problem" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="problem" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 The Real Problem: Cash Flow Failure Is a Process Failure
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-4">
                 Construction projects in NSW collectively dispute over <strong>$4.1 billion</strong> in unpaid claims every year. The contractors losing that money are not losing because the law does not protect them — they are losing because they do not have a system.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-4">
                 Here is what typically happens. A subcontractor finishes work. They send their invoice. The builder ignores it, disputes it, or slowly processes it. Weeks pass. The subcontractor follows up by phone. More weeks pass. By the time they consider legal action, the 10-business-day response window and the reference date have both lapsed.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed mb-6">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-6">
                 At that point, a claim that would have taken <strong>28 days to resolve through SOPA adjudication</strong> now requires costly litigation — 12+ months, $30,000–$80,000 in legal fees, and no guarantee of recovery.
               </p>
               <div className="grid md:grid-cols-3 gap-6">
@@ -296,28 +168,28 @@ export default function Blog7() {
                   { icon: DollarSign, label: "Average legal cost when SOPA is not used", value: "$42,000", sub: "Per disputed payment claim in litigation" },
                   { icon: AlertTriangle, label: "Claims that fail due to procedural errors", value: "38%", sub: "Source: AICA adjudication data 2024" },
                 ].map((stat) => (
-                  <div key={stat.label} className="bg-white border border-slate-200 rounded-xl p-6 text-center ds-card">
-                    <stat.icon className="w-8 h-8 text-volt-day mx-auto mb-3" />
-                    <div className="text-3xl font-bold text-slate-900 mb-1">{stat.value}</div>
-                    <p className="text-sm font-medium text-slate-700 mb-1">{stat.label}</p>
-                    <p className="text-xs text-slate-400">{stat.sub}</p>
+                  <div key={stat.label} className="j-box p-6 ">
+                    <stat.icon className="w-8 h-8 text-signal mb-3" aria-hidden="true" />
+                    <div className="font-display text-3xl font-semibold text-ink mb-1">{stat.value}</div>
+                    <p className="text-sm font-medium text-ink mb-1">{stat.label}</p>
+                    <p className="text-[13px] text-ink-muted">{stat.sub}</p>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* WHAT IS SOPA */}
-            <section id="what-is-sopa" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="what-is-sopa" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 What Is the NSW Security of Payment Act — In Plain English
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-4">
                 The Building and Construction Industry Security of Payment Act 1999 (NSW SOPA) is a law that says: if you did the work, you get paid — quickly. It sidesteps the court system with a fast adjudication process.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed mb-6">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-6">
                 The Act covers all parties in the construction chain: principal → main contractor → subcontractor → sub-subcontractor → supplier. Everyone who does construction work or supplies goods and services to a construction project is protected.
               </p>
-              <div className="bg-void text-white rounded-2xl p-8 mb-6">
+              <div className="j-night rounded-2xl p-6 md:p-8 mb-6">
                 <h3 className="text-lg font-bold mb-4 text-signal">Key Rights Under NSW SOPA</h3>
                 <div className="space-y-3">
                   {[
@@ -328,46 +200,46 @@ export default function Blog7() {
                     { right: "Right to enforce the adjudication determination as a court judgment without further litigation" },
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <div className="w-5 h-5 rounded-full bg-volt-day flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">{i + 1}</div>
-                      <p className="text-sm text-slate-300 leading-relaxed">{item.right}</p>
+                      <div className="w-5 h-5 rounded-full bg-signal text-void flex items-center justify-center text-[13px] font-bold flex-shrink-0 mt-0.5">{i + 1}</div>
+                      <p className="text-[16px] text-ink-muted leading-relaxed">{item.right}</p>
                     </div>
                   ))}
                 </div>
               </div>
-              <p className="text-sm text-slate-600 italic">
+              <p className="text-sm text-ink-muted italic">
                 Note: Residential owner-builder contracts are excluded from SOPA. All commercial, industrial, and investor residential projects are in scope.
               </p>
             </section>
 
             {/* FLOW DIAGRAM */}
-            <section id="sopa-flow" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="sopa-flow" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 How the NSW SOPA Process Works
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-10">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-10">
                 The entire adjudication process — from claim to payment — can be completed in under 40 business days. Here is every step, with the critical deadlines that most contractors miss.
               </p>
               <div className="space-y-4">
                 {[
-                  { step: "1", title: "Reference Date Arrives", detail: "The date specified in the contract (or last day of month if no date). Your right to make a payment claim is activated.", time: "Day 0", color: "bg-volt-day", warn: false },
-                  { step: "2", title: "Serve Payment Claim", detail: "Serve a compliant payment claim on the respondent. Must be in writing, identify the construction work, state the claimed amount, and include the SOPA endorsement.", time: "Day 1–3", color: "bg-volt-day", warn: false },
-                  { step: "3", title: "Respondent Issues Payment Schedule", detail: "Respondent has 10 business days to issue a payment schedule. Must state the scheduled payment amount and — if less than claimed — the reasons for withholding.", time: "Day 10 deadline", color: "bg-orange-500", warn: true },
-                  { step: "4", title: "Claimant Lodges Adjudication Application", detail: "If no schedule received, or the scheduled amount is disputed, claimant has 10 business days to lodge with a registered adjudicator.", time: "Day 10–20", color: "bg-volt-day", warn: false },
-                  { step: "5", title: "Adjudicator Makes Determination", detail: "Adjudicator has 10 business days from acceptance (or longer if agreed) to issue a written determination.", time: "Day 20–30", color: "bg-volt-day", warn: false },
-                  { step: "6", title: "Payment Due", detail: "Respondent must pay the adjudicated amount within 5 business days. Non-payment allows claimant to obtain a judgment debt or suspend work.", time: "Day 35", color: "bg-green-500", warn: false },
+                  { step: "1", title: "Reference Date Arrives", detail: "The date specified in the contract (or last day of month if no date). Your right to make a payment claim is activated.", time: "Day 0", warn: false },
+                  { step: "2", title: "Serve Payment Claim", detail: "Serve a compliant payment claim on the respondent. Must be in writing, identify the construction work, state the claimed amount, and include the SOPA endorsement.", time: "Day 1–3", warn: false },
+                  { step: "3", title: "Respondent Issues Payment Schedule", detail: "Respondent has 10 business days to issue a payment schedule. Must state the scheduled payment amount and — if less than claimed — the reasons for withholding.", time: "Day 10 deadline", warn: true },
+                  { step: "4", title: "Claimant Lodges Adjudication Application", detail: "If no schedule received, or the scheduled amount is disputed, claimant has 10 business days to lodge with a registered adjudicator.", time: "Day 10–20", warn: false },
+                  { step: "5", title: "Adjudicator Makes Determination", detail: "Adjudicator has 10 business days from acceptance (or longer if agreed) to issue a written determination.", time: "Day 20–30", warn: false },
+                  { step: "6", title: "Payment Due", detail: "Respondent must pay the adjudicated amount within 5 business days. Non-payment allows claimant to obtain a judgment debt or suspend work.", time: "Day 35", warn: false },
                 ].map((item, i, arr) => (
                   <div key={i} className="flex gap-4">
                     <div className="flex flex-col items-center">
-                      <div className={`w-10 h-10 rounded-full ${item.color} flex items-center justify-center text-white font-bold text-sm flex-shrink-0`}>{item.step}</div>
-                      {i < arr.length - 1 && <div className="w-0.5 h-full bg-slate-200 mt-2" />}
+                      <div className={`w-10 h-10 rounded-full ${item.warn ? "bg-signal text-white" : "border border-line bg-raised text-ink"} flex items-center justify-center font-bold text-sm flex-shrink-0`}>{item.step}</div>
+                      {i < arr.length - 1 && <div className="w-0.5 h-full bg-line mt-2" />}
                     </div>
-                    <div className={`flex-1 pb-6 ${item.warn ? "bg-orange-50 border border-orange-200 rounded-xl p-4 -mt-1" : ""}`}>
+                    <div className={`flex-1 pb-6 ${item.warn ? "j-box p-5 -mt-1 mb-6" : ""}`}>
                       <div className="flex items-center gap-3 mb-1">
-                        <h3 className="font-bold text-slate-900">{item.title}</h3>
-                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${item.warn ? "bg-orange-100 text-orange-700" : "bg-slate-100 text-slate-600"}`}>{item.time}</span>
-                        {item.warn && <span className="text-xs bg-red-100 text-red-600 font-bold px-2 py-0.5 rounded-full">⚠ Critical Deadline</span>}
+                        <h3 className="font-bold text-ink">{item.title}</h3>
+                        <span className={`text-[13px] font-semibold px-2 py-0.5 rounded-full ${item.warn ? "bg-deep text-ink" : "bg-deep text-ink-muted"}`}>{item.time}</span>
+                        {item.warn && <span className="text-[13px] font-medium text-alert">Critical Deadline</span>}
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                      <p className="text-[16px] text-ink-muted leading-relaxed">{item.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -375,21 +247,21 @@ export default function Blog7() {
             </section>
 
             {/* 5 MISTAKES */}
-            <section id="mistakes" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+            <section id="mistakes" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-4">
                 5 Mistakes That Kill Your SOPA Claim Before It Starts
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 These are not edge cases. We see at least two of these on every first audit. Each one is enough to void your entire claim.
               </p>
               <div className="grid md:grid-cols-2 gap-6 lg:grid-cols-1 xl:grid-cols-2">
                 {MISTAKES.map((m) => (
-                  <div key={m.title} className={`rounded-xl border p-6 ${m.color}`}>
+                  <div key={m.title} className={`j-box p-6`}>
                     <div className="flex items-start gap-4">
-                      <m.icon className={`w-6 h-6 ${m.iconColor} flex-shrink-0 mt-0.5`} />
+                      <m.icon className={`w-6 h-6 text-signal flex-shrink-0 mt-0.5`} aria-hidden="true" />
                       <div>
-                        <h3 className="font-bold text-slate-900 mb-2">{m.title}</h3>
-                        <p className="text-sm text-slate-600 leading-relaxed">{m.body}</p>
+                        <h3 className="font-bold text-ink mb-2">{m.title}</h3>
+                        <p className="text-[16px] text-ink-muted leading-relaxed">{m.body}</p>
                       </div>
                     </div>
                   </div>
@@ -398,11 +270,11 @@ export default function Blog7() {
             </section>
 
             {/* JENISYS SOLUTION */}
-            <section id="jenisys-solution" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="jenisys-solution" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 How Jenisys Builds Your SOPA Compliance System
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 Manual tracking breaks. Spreadsheets get shared incorrectly. People leave the business. Jenisys replaces all of it with an automated system built on your existing contracts.
               </p>
               <div className="space-y-4">
@@ -413,13 +285,13 @@ export default function Blog7() {
                   { icon: Zap, title: "Variation Audit Trail", body: "Every variation instruction tracked with timestamps, dollar amounts, scope changes, and acknowledgement status. Admissible in adjudication proceedings." },
                   { icon: TrendingUp, title: "Dispute Escalation Workflow", body: "When a payment schedule is not received on time, the system flags it immediately and generates the adjudication application package — ready to lodge within 24 hours." },
                 ].map((f) => (
-                  <div key={f.title} className="flex gap-4 p-5 bg-white border border-slate-200 rounded-xl ds-card">
-                    <div className="w-10 h-10 bg-volt-day/8 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <f.icon className="w-5 h-5 text-volt-day" />
+                  <div key={f.title} className="flex gap-4 p-5 j-box">
+                    <div className="w-10 h-10 bg-deep rounded-lg flex items-center justify-center flex-shrink-0">
+                      <f.icon className="w-5 h-5 text-signal" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 mb-1">{f.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{f.body}</p>
+                      <h3 className="font-bold text-ink mb-1">{f.title}</h3>
+                      <p className="text-[16px] text-ink-muted leading-relaxed">{f.body}</p>
                     </div>
                   </div>
                 ))}
@@ -427,11 +299,11 @@ export default function Blog7() {
             </section>
 
             {/* ROI */}
-            <section id="roi" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="roi" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 What This Is Actually Worth to Your Business
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-10">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-10">
                 Every number below is from real client outcomes across the 18 months since we built the first version of this system for a mid-tier subcontractor in Western Sydney.
               </p>
               <div className="grid md:grid-cols-2 gap-6 mb-10">
@@ -441,25 +313,25 @@ export default function Blog7() {
                   { value: "0", label: "Adjudication claims filed against Jenisys clients", sub: "In 18 months of operating the compliance system" },
                   { value: "14 hrs/wk", label: "Finance team hours saved per week", sub: "By eliminating manual deadline tracking across contracts" },
                 ].map((s) => (
-                  <div key={s.label} className="bg-[#0a1330] border border-line text-white rounded-2xl p-6">
-                    <div className="text-4xl font-bold mb-2">{s.value}</div>
-                    <div className="text-sm font-semibold text-white/90 mb-1">{s.label}</div>
-                    <div className="text-xs text-white/60">{s.sub}</div>
+                  <div key={s.label} className="j-box p-6">
+                    <div className="font-display text-4xl font-semibold mb-2">{s.value}</div>
+                    <div className="text-sm font-semibold text-ink mb-1">{s.label}</div>
+                    <div className="text-[13px] text-ink-muted">{s.sub}</div>
                   </div>
                 ))}
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
-                <h3 className="font-bold text-slate-900 mb-4">ROI Calculation for a Mid-Size Contractor (6 active subcontractors, $3M project)</h3>
+              <div className="rounded-2xl border border-line p-6">
+                <h3 className="font-bold text-ink mb-4">ROI Calculation for a Mid-Size Contractor (6 active subcontractors, $3M project)</h3>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[560px] text-[15px]">
                     <thead>
-                      <tr className="border-b border-slate-200">
-                        <th className="text-left py-2 pr-4 font-semibold text-slate-700">Cost / Benefit</th>
-                        <th className="text-right py-2 font-semibold text-slate-700">Without Jenisys</th>
-                        <th className="text-right py-2 font-semibold text-volt-day">With Jenisys</th>
+                      <tr className="border-b border-line">
+                        <th className="text-left py-2 pr-4 font-semibold text-ink">Cost / Benefit</th>
+                        <th className="text-right py-2 font-semibold text-ink">Without Jenisys</th>
+                        <th className="text-right py-2 font-semibold text-signal">With Jenisys</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-line">
                       {[
                         { item: "Average days to resolve disputed payment", a: "180 days", b: "28 days" },
                         { item: "Legal fees per dispute", a: "$42,000", b: "$0 (self-serve adjudication)" },
@@ -468,9 +340,9 @@ export default function Blog7() {
                         { item: "Estimated annual protection value", a: "—", b: "$84,000–$210,000" },
                       ].map((row) => (
                         <tr key={row.item}>
-                          <td className="py-2.5 pr-4 text-slate-600">{row.item}</td>
-                          <td className="text-right py-2.5 text-slate-600">{row.a}</td>
-                          <td className="text-right py-2.5 font-semibold text-volt-day">{row.b}</td>
+                          <td className="py-2.5 pr-4 text-ink-muted">{row.item}</td>
+                          <td className="text-right py-2.5 text-ink-muted">{row.a}</td>
+                          <td className="text-right py-2.5 font-semibold text-signal">{row.b}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -480,32 +352,32 @@ export default function Blog7() {
             </section>
 
             {/* USE CASES */}
-            <section id="use-cases" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+            <section id="use-cases" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-4">
                 Who This System Is Built For
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 The compliance problems differ by role. The system adapts to each.
               </p>
               <div className="space-y-6">
                 {USE_CASES.map((uc) => (
-                  <div key={uc.role} className="bg-white border border-slate-200 rounded-2xl overflow-hidden ds-card">
-                    <div className="bg-void px-6 py-4">
-                      <span className="text-volt font-bold text-sm uppercase tracking-widest">{uc.role}</span>
-                      <p className="text-white text-sm mt-1">{uc.scenario}</p>
+                  <div key={uc.role} className="j-box overflow-hidden">
+                    <div className="border-b border-line bg-deep px-6 py-4">
+                      <span className="font-display text-xl font-semibold text-ink">{uc.role}</span>
+                      <p className="text-[15px] text-ink-muted mt-1">{uc.scenario}</p>
                     </div>
                     <div className="p-6 grid md:grid-cols-3 gap-6">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-2">The Problem</p>
-                        <p className="text-sm text-slate-600 leading-relaxed">{uc.problem}</p>
+                        <p className="text-[13px] font-semibold text-alert mb-2">The Problem</p>
+                        <p className="text-[16px] text-ink-muted leading-relaxed">{uc.problem}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-volt-day mb-2">Jenisys Solution</p>
-                        <p className="text-sm text-slate-600 leading-relaxed">{uc.solution}</p>
+                        <p className="text-[13px] font-semibold text-signal mb-2">Jenisys Solution</p>
+                        <p className="text-[16px] text-ink-muted leading-relaxed">{uc.solution}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2">Outcome</p>
-                        <p className="text-sm font-bold text-slate-900 leading-relaxed">{uc.result}</p>
+                        <p className="text-[13px] font-semibold text-gain mb-2">Outcome</p>
+                        <p className="text-sm font-bold text-ink leading-relaxed">{uc.result}</p>
                       </div>
                     </div>
                   </div>
@@ -513,62 +385,28 @@ export default function Blog7() {
               </div>
             </section>
 
-            {/* CTA */}
-            <section id="cta" className="mb-16 scroll-mt-24">
-              <div className="bg-void border border-line rounded-2xl p-10 text-white text-center">
-                <h2 className="text-3xl font-bold mb-4">Get a Free SOPA Compliance Audit</h2>
-                <p className="text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">
-                  In 30 minutes, we map every active contract, identify every reference date, and flag any claims you are currently entitled to make. No commitment. No obligation.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <button
-                    onClick={openCalendar}
-                    className="j-btn j-btn-primary"
-                  >
-                    Book a Free Audit <ArrowRight className="w-5 h-5" />
-                  </button>
-                  <Link href="/contact">
-                    <button className="border border-white/40 text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/10 transition-colors">
-                      Talk to an Advisor First
-                    </button>
-                  </Link>
-                </div>
-                <p className="text-white/50 text-xs mt-6">
-                  Jenisys works with contractors and developers across NSW. Results vary by contract complexity.
-                </p>
-              </div>
+
+            <section id="cta" className="mb-16 scroll-mt-28 rounded-2xl border border-line p-6 md:p-8">
+              <h2 className="j-h3 text-ink">Get a Free SOPA Compliance Audit</h2>
+              <p className="mt-3 text-ink-muted">In 30 minutes, we map every active contract, identify every reference date, and flag any claims you are currently entitled to make. No commitment. No obligation.</p>
+              <Cta className="mt-6" note={false} source="blog-nsw-sopa" />
+              <p className="mt-4 text-[14px] text-ink-muted">Jenisys works with contractors and developers across NSW. Results vary by contract complexity.</p>
             </section>
 
-            {/* FAQ */}
-            <section id="faq" className="mb-8 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                Frequently Asked Questions About NSW SOPA
-              </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
-                Answers written to cover the actual questions we get on first calls — not the generic FAQ padding you find elsewhere.
-              </p>
-              <div className="space-y-3">
-                {FAQ_ITEMS.map((item, i) => (
-                  <div key={i} className="border border-slate-200 rounded-xl overflow-hidden">
-                    <button
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors"
-                    >
-                      <span className="font-semibold text-slate-900 pr-4">{item.q}</span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {openFaq === i && (
-                      <div className="px-6 pb-5 pt-1 bg-slate-50 border-t border-slate-200">
-                        <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
-                      </div>
-                    )}
-                  </div>
+            <section id="faq" className="scroll-mt-28">
+              <h2 className="j-h2 text-ink">Frequently Asked Questions About NSW SOPA</h2>
+              <p className="mt-4 text-[17px] leading-[1.75] text-ink-muted">Answers written to cover the actual questions we get on first calls — not the generic FAQ padding you find elsewhere.</p>
+              <div className="mt-8 border-t border-line">
+                {FAQ_ITEMS.map((f) => (
+                  <details key={f.q} className="group border-b border-line">
+                    <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">
+                      {f.q}
+                      <span className="font-mono text-2xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="max-w-[68ch] pb-7 text-[17px] leading-relaxed text-ink-muted">{f.a}</p>
+                  </details>
                 ))}
               </div>
-
-              {/* FAQ Schema */}
               <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -585,20 +423,11 @@ export default function Blog7() {
               />
             </section>
 
-            {/* Article metadata */}
-            <div className="border-t border-slate-200 pt-6 flex flex-wrap items-center gap-4 text-xs text-slate-400">
-              <span>Published: March 24, 2026</span>
-              <span>·</span>
-              <span>14 min read</span>
-              <span>·</span>
-              <span>By <span className="font-semibold text-slate-600">Jenisys</span></span>
-              <span>·</span>
-              <Link href="/blog" className="text-volt-day hover:underline">← All Articles</Link>
-            </div>
-          </article>
-        </div>
+            <p className="mt-10 text-[15px]"><Link href="/blog" className="j-link">All articles</Link></p>
+          </div>
+        </ArticleLayout>
       </div>
-
+      <CallBanner />
       <Footer />
     </div>
   );

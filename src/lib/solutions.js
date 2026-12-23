@@ -2,17 +2,14 @@
 // Edit prices, the pilot offer and the demo video HERE. Every place on the pages (and the SEO text) reads from this file.
 import { money } from "./offers";
 
-export const CTA = {
-  hvac: "Book a 15-min demo",
-  agency: "Book a 15-min intro call",
-};
+export { CTA } from "./solution-cta";
 
 // ---------- HVAC: missed-call text-back ----------
 export const hvacConfig = {
   price: 297, // dollars a month
   // Remove the pilot offer everywhere by setting enabled to false.
   pilot: { enabled: true, spots: 2 },
-  // Paste a Loom share link (https://www.loom.com/share/…) or just the video id. Leave empty to show the "coming soon" block.
+  // Paste a Loom share link (https://www.loom.com/share/…) or just the video id. Leave empty to show the recording of the demo page.
   loomUrl: "",
 };
 

@@ -1,27 +1,10 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import Footer from "../Footer";
-import { useCalendar } from "@/contexts/CalendarContext";
-import {
-  ArrowRight,
-  CheckCircle,
-  Clock,
-  DollarSign,
-  Zap,
-  TrendingUp,
-  ChevronDown,
-  BarChart3,
-  ShoppingCart,
-  Building2,
-  Briefcase,
-  Bot,
-  RefreshCw,
-  Mail,
-  FileText,
-  Users,
-} from "lucide-react";
+import PageHero from "../ui-brand/PageHero";
+import ArticleLayout from "../ui-brand/ArticleLayout";
+import Cta from "../ui-brand/Cta";
+import CallBanner from "../home/CallBanner";
+import { CheckCircle, Clock, DollarSign, Zap, BarChart3, ShoppingCart, Building2, Briefcase, Bot, RefreshCw, Mail } from "lucide-react";
 
 const TOC_ITEMS = [
   { id: "problem", label: "The Problem" },
@@ -40,9 +23,6 @@ const BUSINESS_TYPES = [
     icon: Building2,
     type: "Local Business",
     example: "Plumbing company with 8 technicians",
-    color: "border-blue-200 bg-blue-50",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
     problems: [
       "Booking confirmations sent manually — 2 hrs/day",
       "Quote follow-ups forgotten — 30% of leads go cold",
@@ -60,9 +40,6 @@ const BUSINESS_TYPES = [
     icon: Briefcase,
     type: "Agency",
     example: "Digital marketing agency, 12 clients",
-    color: "border-blue-200 bg-blue-50",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
     problems: [
       "Monthly reports assembled manually — 6 hrs/client",
       "Client onboarding requires 18 back-and-forth emails",
@@ -80,9 +57,6 @@ const BUSINESS_TYPES = [
     icon: BarChart3,
     type: "SaaS",
     example: "B2B SaaS, 300 MRR customers",
-    color: "border-blue-200 bg-blue-50",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
     problems: [
       "Trial-to-paid conversion handled manually by SDRs",
       "Churn detected too late — after the user has gone quiet",
@@ -100,9 +74,6 @@ const BUSINESS_TYPES = [
     icon: ShoppingCart,
     type: "E-commerce",
     example: "Shopify store, $80K/month revenue",
-    color: "border-green-200 bg-green-50",
-    iconBg: "bg-green-100",
-    iconColor: "text-green-600",
     problems: [
       "Abandoned carts → no follow-up beyond native Shopify",
       "Post-purchase flow ends at the order confirmation email",
@@ -192,194 +163,93 @@ const FAQ_ITEMS = [
 ];
 
 export default function Blog8() {
-  const { openCalendar } = useCalendar();
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("problem");
-  const [openFaq, setOpenFaq] = useState(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress((window.pageYOffset / totalHeight) * 100);
-      for (const item of [...TOC_ITEMS].reverse()) {
-        const el = document.getElementById(item.id);
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActiveSection(item.id);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const jumpTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <div className="min-h-screen bg-[#f6f4ee]">
-      {/* Scroll Progress */}
-      <div
-        className="fixed top-0 left-0 h-1 bg-volt-day z-50 transition-all duration-150"
-        style={{ width: `${scrollProgress}%` }}
-      />
-
-      {/* ── HERO ── */}
-      <section className="relative bg-void text-white overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`,
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 bg-volt-day/20 text-signal text-sm font-semibold px-4 py-2 rounded-full mb-6">
-              <Bot className="w-4 h-4" />
-              AI Automation · Business Operations · ROI
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
-              AI Automation for Small Business:{" "}
-              <span className="text-volt">What It Actually Costs,</span>
-              <span className="block mt-2">What It Actually Returns</span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed max-w-3xl">
-              Every small business is losing money to manual tasks right now. Not because they do not have the revenue to fix it — but because they have not been shown the specific numbers. This article breaks down the exact ROI of AI automation by business type, with real calculations, not estimates.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={openCalendar}
-                className="j-btn j-btn-primary px-8 py-4 text-base inline-flex items-center gap-2"
-              >
-                Book a Free Automation Audit <ArrowRight className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => jumpTo("use-cases")}
-                className="px-8 py-4 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-colors text-base"
-              >
-                See Your Business Type
-              </button>
-            </div>
-
-            {/* Stat strip */}
-            <div className="grid grid-cols-3 gap-6 mt-14 pt-10 border-t border-white/10">
-              {[
+    <div className="j-night">
+      <PageHero
+        eyebrow="Automation"
+        title="AI Automation for Small Business: What It Actually Costs, What It Actually Returns"
+        lead="Every small business is losing money to manual tasks right now. Not because they do not have the revenue to fix it — but because they have not been shown the specific numbers. This article breaks down the exact ROI of AI automation by business type, with real calculations, not estimates."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: "AI automation" }]}
+      >
+        <p className="mt-6 text-[14px] text-ink-muted">By Jenisys. Published March 24, 2026. 16 min read.</p>
+        <Cta className="mt-8" note={false} source="blog-ai-automation-roi" />
+        <dl className="mt-14 grid max-w-4xl gap-6 border-t border-line pt-8 sm:grid-cols-3">
+          {[
                 { n: "23 hrs", l: "Average weekly hours lost to manual tasks in small businesses" },
                 { n: "8–20%", l: "Annual revenue typically recovered through process automation" },
                 { n: "Week 2", l: "When most businesses see their first measurable ROI" },
               ].map((s) => (
-                <div key={s.l}>
-                  <div className="text-3xl font-bold text-white">{s.n}</div>
-                  <div className="text-sm text-slate-400 mt-1">{s.l}</div>
-                </div>
-              ))}
+            <div key={s.l} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[15px] text-ink-muted">{s.l}</dt>
+              <dd className="font-display text-3xl font-semibold text-ink">{s.n}</dd>
             </div>
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </PageHero>
 
-      {/* ── ARTICLE LAYOUT ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-16">
-
-          {/* Sticky TOC */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Contents</p>
-              <nav className="space-y-1">
-                {TOC_ITEMS.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => jumpTo(item.id)}
-                    className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      activeSection === item.id
-                        ? "bg-volt-day/8 text-volt-day border-l-2 border-volt-day"
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </nav>
-
-              <div className="mt-8 p-4 bg-volt-day/6 rounded-xl border border-volt-day/15">
-                <p className="text-sm font-semibold text-volt-day mb-2">Not sure where to start?</p>
-                <p className="text-xs text-slate-600 mb-3">We map your highest-ROI automation opportunities in a free 30-min session.</p>
-                <button onClick={openCalendar} className="w-full j-btn j-btn-primary text-sm py-2.5">
-                  Book Free Audit
-                </button>
-              </div>
-            </div>
-          </aside>
-
-          {/* Main Content */}
-          <article className="min-w-0">
-
-            {/* TL;DR */}
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-16">
-              <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-                <span className="bg-volt-day text-white text-xs font-bold px-3 py-1 rounded-full">TL;DR</span>
-                The four things this article proves
-              </h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {[
+      <div className="j-paper">
+        <ArticleLayout
+          tocLabel="In this article"
+          toc={TOC_ITEMS}
+          answerTitle="The four things this article proves"
+          answer={
+            <ul className="space-y-3">
+              {[
                   "The average small business loses 23 hours/week to manual tasks that can be fully or partially automated today.",
                   "The ROI from automation is measurable within 2–4 weeks for the five highest-priority processes.",
                   "Off-the-shelf tools handle 70% of automations. The other 30% — the ones that touch core business logic — require custom systems.",
                   "Businesses that automate lead follow-up alone recover $18,000–$40,000/year in revenue that was previously going cold.",
-                ].map((point, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-volt-day mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-slate-600 leading-relaxed">{point}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+                ].map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-signal" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          }
+        >
+          <div className="pt-14">
             {/* PROBLEM */}
-            <section id="problem" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="problem" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 The Problem: Manual Processes Are a Silent Revenue Leak
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-4">
                 You will not see it in a profit and loss statement. But every hour your team spends on manual tasks is an hour not spent generating or serving revenue.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-4">
                 Here is the typical picture for a service business doing $800K–$2M annually. The owner spends 4 hours a week on follow-up. The admin spends 8 hours on scheduling, confirmations, and rescheduling. Someone manually pulls data into a weekly report. Invoices go out late because someone has to log in and create them. Quote follow-ups get forgotten because there is no system.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 Add it up: <strong>23 hours of manual overhead per week</strong>. At a blended team cost of $45/hour, that is <strong>$53,820 a year</strong> spent on tasks that should run automatically.
               </p>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 {[
-                  { icon: Clock, value: "23 hrs/wk", label: "Lost to manual tasks", color: "text-red-500" },
-                  { icon: Mail, value: "40%", label: "Leads that go cold due to no follow-up", color: "text-orange-500" },
-                  { icon: DollarSign, value: "$53K/yr", label: "Cost of manual overhead (typical)", color: "text-yellow-600" },
-                  { icon: RefreshCw, value: "6.2 apps", label: "Average tools used that don't talk to each other", color: "text-volt-day" },
+                  { icon: Clock, value: "23 hrs/wk", label: "Lost to manual tasks" },
+                  { icon: Mail, value: "40%", label: "Leads that go cold due to no follow-up" },
+                  { icon: DollarSign, value: "$53K/yr", label: "Cost of manual overhead (typical)" },
+                  { icon: RefreshCw, value: "6.2 apps", label: "Average tools used that don't talk to each other" },
                 ].map((s) => (
-                  <div key={s.label} className="bg-white border border-slate-200 rounded-xl p-5 text-center ds-card">
-                    <s.icon className={`w-7 h-7 ${s.color} mx-auto mb-2`} />
-                    <div className="text-2xl font-bold text-slate-900 mb-1">{s.value}</div>
-                    <p className="text-xs text-slate-600 leading-snug">{s.label}</p>
+                  <div key={s.label} className="j-box p-5 ">
+                    <s.icon className={`w-7 h-7 text-signal mb-2`} aria-hidden="true" />
+                    <div className="font-display text-2xl font-semibold text-ink mb-1">{s.value}</div>
+                    <p className="text-[13px] text-ink-muted leading-snug">{s.label}</p>
                   </div>
                 ))}
               </div>
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
-                <p className="text-sm text-amber-800 leading-relaxed">
+              <div className="border-l-2 border-signal pl-5">
+                <p className="text-[17px] text-ink leading-relaxed">
                   <strong>The real cost is not the admin hours.</strong> It is the leads that went cold because no one followed up. The customers who churned because onboarding was disorganised. The invoice that went out 3 weeks late. Automation fixes the process, which fixes the outcome.
                 </p>
               </div>
             </section>
 
             {/* WHAT IS AI AUTOMATION */}
-            <section id="what-is-ai-automation" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="what-is-ai-automation" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 What AI Automation Actually Means in Practice
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 Most businesses hear "AI automation" and picture robots or science fiction. Here is what it actually means for a business with 5–50 employees.
               </p>
               <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -389,90 +259,87 @@ export default function Blog8() {
                     title: "Rules-Based Automation",
                     body: "If X happens, trigger Y. A lead submits a form → a welcome email goes out and a CRM contact is created. 100% predictable. No AI required. This is where 70% of the value lives.",
                     tag: "Start here",
-                    tagColor: "bg-green-100 text-green-700",
                   },
                   {
                     icon: Bot,
                     title: "AI-Enhanced Automation",
                     body: "Rules with intelligence layered on top. Lead scores based on behaviour. Email subject lines personalised by segment. Content drafted from a brief. This is where AI adds real leverage.",
                     tag: "Layer in month 2–3",
-                    tagColor: "bg-blue-100 text-blue-700",
                   },
                   {
                     icon: Zap,
                     title: "Fully Autonomous Workflows",
                     body: "End-to-end processes that run without human intervention: from lead capture to qualified meeting booked, from invoice sent to payment reconciled. Built on the first two layers.",
                     tag: "Scale phase",
-                    tagColor: "bg-blue-100 text-blue-700",
                   },
                 ].map((l) => (
-                  <div key={l.title} className="bg-white border border-slate-200 rounded-xl p-6 ds-card">
-                    <div className="w-10 h-10 bg-volt-day/8 rounded-lg flex items-center justify-center mb-4">
-                      <l.icon className="w-5 h-5 text-volt-day" />
+                  <div key={l.title} className="j-box p-6">
+                    <div className="w-10 h-10 bg-deep rounded-lg flex items-center justify-center mb-4">
+                      <l.icon className="w-5 h-5 text-signal" aria-hidden="true" />
                     </div>
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${l.tagColor} mb-3 inline-block`}>{l.tag}</span>
-                    <h3 className="font-bold text-slate-900 mb-2">{l.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{l.body}</p>
+                    <span className={`text-[13px] font-bold px-2 py-0.5 rounded-full border border-line text-ink mb-3 inline-block`}>{l.tag}</span>
+                    <h3 className="font-bold text-ink mb-2">{l.title}</h3>
+                    <p className="text-[16px] text-ink-muted leading-relaxed">{l.body}</p>
                   </div>
                 ))}
               </div>
-              <div className="bg-void text-white rounded-2xl p-8">
+              <div className="j-night rounded-2xl p-6 md:p-8">
                 <h3 className="font-bold text-signal mb-4">The Practical Rule</h3>
-                <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                <p className="text-[16px] text-ink-muted leading-relaxed mb-4">
                   If a task involves the same steps every time and someone could write those steps down as a checklist — it can be automated. If the outcome changes based on context (e.g. a customer replied with a complaint vs. a question) — that is where AI layers in.
                 </p>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  For most small businesses: <strong className="text-white">start with automation, add AI where it multiplies the outcome.</strong> Doing it in reverse wastes budget.
+                <p className="text-[16px] text-ink-muted leading-relaxed">
+                  For most small businesses: <strong className="text-ink">start with automation, add AI where it multiplies the outcome.</strong> Doing it in reverse wastes budget.
                 </p>
               </div>
             </section>
 
             {/* USE CASES BY BUSINESS TYPE */}
-            <section id="use-cases" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+            <section id="use-cases" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-4">
                 Use Cases by Business Type — With Real Numbers
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-10">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-10">
                 Generic automation advice does not help. Here is what automation looks like for each business type — specific problems, specific automations, specific outcomes.
               </p>
               <div className="space-y-8">
                 {BUSINESS_TYPES.map((bt) => (
-                  <div key={bt.type} className={`rounded-2xl border overflow-hidden ${bt.color}`}>
+                  <div key={bt.type} className={`j-box overflow-hidden`}>
                     <div className="px-6 py-5 border-b border-inherit flex flex-wrap items-center gap-x-4 gap-y-3">
-                      <div className={`w-10 h-10 rounded-xl ${bt.iconBg} flex items-center justify-center`}>
-                        <bt.icon className={`w-5 h-5 ${bt.iconColor}`} />
+                      <div className={`w-10 h-10 rounded-xl bg-deep flex items-center justify-center`}>
+                        <bt.icon className={`w-5 h-5 text-signal`} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-slate-900 text-lg">{bt.type}</h3>
-                        <p className="text-xs text-slate-600">{bt.example}</p>
+                        <h3 className="font-bold text-ink text-lg">{bt.type}</h3>
+                        <p className="text-[13px] text-ink-muted">{bt.example}</p>
                       </div>
                       <div className="ml-auto text-right">
-                        <div className="text-2xl font-bold text-volt-day">{bt.roi}</div>
-                        <div className="text-xs text-slate-600">{bt.roiNote}</div>
+                        <div className="font-display text-2xl font-semibold text-signal">{bt.roi}</div>
+                        <div className="text-[13px] text-ink-muted">{bt.roiNote}</div>
                       </div>
                     </div>
-                    <div className="p-6 grid md:grid-cols-2 gap-6 bg-white">
+                    <div className="p-6 grid md:grid-cols-2 gap-6">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3">Current Pain Points</p>
+                        <p className="text-[13px] font-semibold text-alert mb-3">Current Pain Points</p>
                         <ul className="space-y-2">
                           {bt.problems.map((p, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 flex-shrink-0" />
+                            <li key={i} className="flex items-start gap-2 text-sm text-ink-muted">
+                              <span className="w-1.5 h-1.5 rounded-full bg-alert mt-2 flex-shrink-0" />
                               {p}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-volt-day mb-3">Automations + Outcomes</p>
+                        <p className="text-[13px] font-semibold text-signal mb-3">Automations + Outcomes</p>
                         <ul className="space-y-3">
                           {bt.automations.map((a, i) => (
                             <li key={i} className="text-sm">
                               <div className="flex items-start gap-2">
-                                <CheckCircle className="w-4 h-4 text-volt-day mt-0.5 flex-shrink-0" />
-                                <span className="text-slate-700">{a.label}</span>
+                                <CheckCircle className="w-4 h-4 text-signal mt-0.5 flex-shrink-0" aria-hidden="true" />
+                                <span className="text-ink">{a.label}</span>
                               </div>
-                              <div className="ml-6 text-xs font-semibold text-green-600 mt-0.5">→ {a.saving}</div>
+                              <div className="ml-6 text-[13px] font-semibold text-gain mt-0.5">→ {a.saving}</div>
                             </li>
                           ))}
                         </ul>
@@ -484,62 +351,62 @@ export default function Blog8() {
             </section>
 
             {/* ROI MATH */}
-            <section id="roi-math" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="roi-math" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 ROI Math — By Business Type
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 These are conservative figures. They assume a 50% success rate on recovered leads, no revenue growth from freed-up capacity, and no compounding effects.
               </p>
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
-                <table className="w-full text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200">
+              <div className="overflow-x-auto rounded-xl border border-line">
+                <table className="w-full min-w-[560px] text-[15px]">
+                  <thead className="bg-deep border-b border-line">
                     <tr>
                       {["Business Type", "Hours Saved/Wk", "$ Saved/Year (Labour)", "Revenue Recovered/Yr", "Total First-Year ROI"].map((h) => (
-                        <th key={h} className="text-left px-5 py-4 font-bold text-slate-700 whitespace-nowrap">{h}</th>
+                        <th key={h} className="text-left align-bottom px-4 py-4 font-bold text-ink">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line">
                     {[
                       { type: "Local Business", hrs: "14 hrs", labour: "$32,760", revenue: "$26,400", roi: "$59,160" },
                       { type: "Agency", hrs: "72 hrs/mo", labour: "$51,840", revenue: "$28,000", roi: "$79,840" },
                       { type: "SaaS", hrs: "18 hrs", labour: "$19,440", revenue: "$151,200", roi: "$170,640" },
                       { type: "E-commerce", hrs: "22 hrs", labour: "$23,760", revenue: "$115,200", roi: "$138,960" },
                     ].map((row) => (
-                      <tr key={row.type} className="hover:bg-slate-50 transition-colors">
-                        <td className="px-5 py-4 font-semibold text-slate-900">{row.type}</td>
-                        <td className="px-5 py-4 text-slate-600">{row.hrs}</td>
-                        <td className="px-5 py-4 text-slate-600">{row.labour}</td>
-                        <td className="px-5 py-4 text-slate-600">{row.revenue}</td>
-                        <td className="px-5 py-4 font-bold text-volt-day">{row.roi}</td>
+                      <tr key={row.type}>
+                        <td className="px-4 py-4 font-semibold text-ink">{row.type}</td>
+                        <td className="px-4 py-4 text-ink-muted">{row.hrs}</td>
+                        <td className="px-4 py-4 text-ink-muted">{row.labour}</td>
+                        <td className="px-4 py-4 text-ink-muted">{row.revenue}</td>
+                        <td className="px-4 py-4 font-bold text-signal">{row.roi}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-slate-400 mt-3">Assumes $45/hr blended team cost. Labour savings based on full automation of the top 5 highest-repetition tasks.</p>
+              <p className="text-[13px] text-ink-muted mt-3">Assumes $45/hr blended team cost. Labour savings based on full automation of the top 5 highest-repetition tasks.</p>
             </section>
 
             {/* WHAT TO AUTOMATE FIRST */}
-            <section id="what-to-automate" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+            <section id="what-to-automate" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-4">
                 What to Automate First — In Priority Order
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 Start here. These five automations cover 80% of the ROI available to a business under $5M revenue. Do not jump to complex AI workflows until these are running.
               </p>
               <div className="space-y-4">
                 {PRIORITY_AUTOMATIONS.map((item) => (
-                  <div key={item.rank} className="flex gap-5 p-6 bg-white border border-slate-200 rounded-xl ds-card">
-                    <div className="text-3xl font-black text-volt-day/20 leading-none flex-shrink-0 w-10">{item.rank}</div>
+                  <div key={item.rank} className="flex gap-5 p-6 j-box">
+                    <div className="text-3xl font-display font-semibold text-signal leading-none flex-shrink-0 w-10">{item.rank}</div>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2 flex-wrap">
-                        <h3 className="font-bold text-slate-900">{item.area}</h3>
-                        <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">ROI by {item.timeToROI}</span>
+                        <h3 className="font-bold text-ink">{item.area}</h3>
+                        <span className="text-[13px] border border-line text-ink font-semibold px-2 py-0.5 rounded-full">ROI by {item.timeToROI}</span>
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-2">{item.why}</p>
-                      <p className="text-xs text-slate-400"><span className="font-semibold text-slate-600">Tooling:</span> {item.tool}</p>
+                      <p className="text-[16px] text-ink-muted leading-relaxed mb-2">{item.why}</p>
+                      <p className="text-[13px] text-ink-muted"><span className="font-semibold text-ink-muted">Tooling:</span> {item.tool}</p>
                     </div>
                   </div>
                 ))}
@@ -547,11 +414,11 @@ export default function Blog8() {
             </section>
 
             {/* ROI TIMELINE */}
-            <section id="timeline" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="timeline" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 ROI Timeline — Week by Week
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 This is what a typical Jenisys automation engagement looks like from kickoff to scale.
               </p>
               <div className="grid md:grid-cols-3 gap-6">
@@ -559,7 +426,6 @@ export default function Blog8() {
                   {
                     phase: "Weeks 1–4",
                     title: "Quick Wins",
-                    color: "bg-blue-600",
                     items: [
                       "Lead follow-up sequence live (Day 3)",
                       "Booking confirmations + reminders active",
@@ -571,7 +437,6 @@ export default function Blog8() {
                   {
                     phase: "Months 2–3",
                     title: "Core Operations",
-                    color: "bg-volt-day",
                     items: [
                       "Onboarding workflow operating",
                       "Reporting automated — zero manual pulls",
@@ -583,7 +448,6 @@ export default function Blog8() {
                   {
                     phase: "Month 4+",
                     title: "Scale & AI Layer",
-                    color: "bg-blue-600",
                     items: [
                       "AI lead scoring based on behaviour",
                       "Personalised sequences by segment",
@@ -593,16 +457,16 @@ export default function Blog8() {
                     ],
                   },
                 ].map((col) => (
-                  <div key={col.phase} className="bg-white border border-slate-200 rounded-2xl overflow-hidden ds-card">
-                    <div className={`${col.color} px-5 py-4 text-white`}>
-                      <div className="text-xs font-bold uppercase tracking-widest opacity-80">{col.phase}</div>
+                  <div key={col.phase} className="j-box overflow-hidden">
+                    <div className={`border-b border-line bg-deep px-5 py-4`}>
+                      <div className="text-[13px] text-ink-muted">{col.phase}</div>
                       <div className="text-lg font-bold">{col.title}</div>
                     </div>
                     <div className="p-5">
                       <ul className="space-y-3">
                         {col.items.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                            <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <li key={i} className="flex items-start gap-2 text-sm text-ink-muted">
+                            <CheckCircle className="w-4 h-4 text-signal mt-0.5 flex-shrink-0" aria-hidden="true" />
                             {item}
                           </li>
                         ))}
@@ -614,23 +478,23 @@ export default function Blog8() {
             </section>
 
             {/* TOOLS VS CUSTOM */}
-            <section id="tools-vs-custom" className="mb-16 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+            <section id="tools-vs-custom" className="mb-16 scroll-mt-28">
+              <h2 className="j-h2 text-ink mb-6">
                 Off-the-Shelf Tools vs. Custom Systems — When to Use Which
               </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
+              <p className="max-w-[68ch] text-[17px] leading-[1.75] text-ink-muted mb-8">
                 This is the question every business asks wrong. It is not "tools or custom?" — it is "which use case fits which approach?"
               </p>
-              <div className="overflow-x-auto rounded-xl border border-slate-200 mb-6">
-                <table className="w-full text-sm">
-                  <thead className="bg-slate-50 border-b border-slate-200">
+              <div className="overflow-x-auto rounded-xl border border-line mb-6">
+                <table className="w-full min-w-[560px] text-[15px]">
+                  <thead className="bg-deep border-b border-line">
                     <tr>
-                      <th className="text-left px-5 py-4 font-bold text-slate-700">Factor</th>
-                      <th className="text-center px-5 py-4 font-bold text-blue-600">Off-the-Shelf Tools</th>
-                      <th className="text-center px-5 py-4 font-bold text-volt-day">Custom System</th>
+                      <th className="text-left align-bottom px-4 py-4 font-bold text-ink">Factor</th>
+                      <th className=" px-5 py-4 font-bold text-ink">Off-the-Shelf Tools</th>
+                      <th className=" px-5 py-4 font-bold text-signal">Custom System</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line">
                     {[
                       { factor: "Setup time", tools: "Hours to days", custom: "Weeks to months" },
                       { factor: "Upfront cost", tools: "$0–$2,000", custom: "$8,000–$40,000" },
@@ -641,78 +505,44 @@ export default function Blog8() {
                       { factor: "You own the IP", tools: "No — you depend on the vendor", custom: "Yes — fully portable code" },
                       { factor: "Right for", tools: "Standard workflows, early stage", custom: "Core business processes, growth phase" },
                     ].map((row) => (
-                      <tr key={row.factor} className="hover:bg-slate-50 transition-colors">
-                        <td className="px-5 py-3 font-medium text-slate-700">{row.factor}</td>
-                        <td className="px-5 py-3 text-center text-slate-600">{row.tools}</td>
-                        <td className="px-5 py-3 text-center font-medium text-slate-800">{row.custom}</td>
+                      <tr key={row.factor}>
+                        <td className="px-5 py-3 font-medium text-ink">{row.factor}</td>
+                        <td className="px-5 py-3  text-ink-muted">{row.tools}</td>
+                        <td className="px-5 py-3  font-medium text-ink">{row.custom}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-                <p className="text-sm text-slate-600 leading-relaxed">
+              <div className="rounded-2xl border border-line p-5">
+                <p className="text-[16px] text-ink-muted leading-relaxed">
                   <strong>Jenisys recommendation:</strong> Start with off-the-shelf tools for all standard workflows. When a process involves unique business logic, carries high revenue risk, or runs at a volume where per-task pricing becomes expensive — build custom. We typically see this threshold at 200+ automation triggers per day or when the workflow touches pricing, payments, or client-facing agreements.
                 </p>
               </div>
             </section>
 
-            {/* CTA */}
-            <section id="cta" className="mb-16 scroll-mt-24">
-              <div className="bg-void border border-line rounded-2xl p-10 text-white text-center">
-                <h2 className="text-3xl font-bold mb-4">Book a Free Automation Audit</h2>
-                <p className="text-white/80 max-w-xl mx-auto mb-8 leading-relaxed">
-                  In 30 minutes, we identify the top 5 automation opportunities in your business, calculate the projected ROI for each, and give you a prioritised action plan — whether you work with us or not.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <button
-                    onClick={openCalendar}
-                    className="j-btn j-btn-primary"
-                  >
-                    Book the Free Audit <ArrowRight className="w-5 h-5" />
-                  </button>
-                  <Link href="/evaluate">
-                    <button className="border border-white/40 text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/10 transition-colors">
-                      Self-Assess First
-                    </button>
-                  </Link>
-                </div>
-                <p className="text-white/50 text-xs mt-6">
-                  No sales pitch. No commitment. If we cannot show a clear ROI case, we will tell you.
-                </p>
-              </div>
+
+            <section id="cta" className="mb-16 scroll-mt-28 rounded-2xl border border-line p-6 md:p-8">
+              <h2 className="j-h3 text-ink">Book a Free Automation Audit</h2>
+              <p className="mt-3 text-ink-muted">In 30 minutes, we identify the top 5 automation opportunities in your business, calculate the projected ROI for each, and give you a prioritised action plan — whether you work with us or not.</p>
+              <Cta className="mt-6" note={false} source="blog-ai-automation-roi" />
+              <p className="mt-4 text-[14px] text-ink-muted">No sales pitch. No commitment. If we cannot show a clear ROI case, we will tell you.</p>
             </section>
 
-            {/* FAQ */}
-            <section id="faq" className="mb-8 scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                Frequently Asked Questions About AI Automation for Small Business
-              </h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
-                Direct answers to the questions we hear on every first call.
-              </p>
-              <div className="space-y-3">
-                {FAQ_ITEMS.map((item, i) => (
-                  <div key={i} className="border border-slate-200 rounded-xl overflow-hidden">
-                    <button
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="w-full flex items-center justify-between px-6 py-4 text-left bg-white hover:bg-slate-50 transition-colors"
-                    >
-                      <span className="font-semibold text-slate-900 pr-4">{item.q}</span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {openFaq === i && (
-                      <div className="px-6 pb-5 pt-1 bg-slate-50 border-t border-slate-200">
-                        <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
-                      </div>
-                    )}
-                  </div>
+            <section id="faq" className="scroll-mt-28">
+              <h2 className="j-h2 text-ink">Frequently Asked Questions About AI Automation for Small Business</h2>
+              <p className="mt-4 text-[17px] leading-[1.75] text-ink-muted">Direct answers to the questions we hear on every first call.</p>
+              <div className="mt-8 border-t border-line">
+                {FAQ_ITEMS.map((f) => (
+                  <details key={f.q} className="group border-b border-line">
+                    <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">
+                      {f.q}
+                      <span className="font-mono text-2xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="max-w-[68ch] pb-7 text-[17px] leading-relaxed text-ink-muted">{f.a}</p>
+                  </details>
                 ))}
               </div>
-
-              {/* FAQ Schema */}
               <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -729,20 +559,11 @@ export default function Blog8() {
               />
             </section>
 
-            {/* Article footer */}
-            <div className="border-t border-slate-200 pt-6 flex flex-wrap items-center gap-4 text-xs text-slate-400">
-              <span>Published: March 24, 2026</span>
-              <span>·</span>
-              <span>16 min read</span>
-              <span>·</span>
-              <span>By <span className="font-semibold text-slate-600">Jenisys</span></span>
-              <span>·</span>
-              <Link href="/blog" className="text-volt-day hover:underline">← All Articles</Link>
-            </div>
-          </article>
-        </div>
+            <p className="mt-10 text-[15px]"><Link href="/blog" className="j-link">All articles</Link></p>
+          </div>
+        </ArticleLayout>
       </div>
-
+      <CallBanner />
       <Footer />
     </div>
   );

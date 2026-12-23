@@ -508,6 +508,11 @@ body {
   }
 }
 html[data-ribbon="live"] .j-hero-still { opacity: 0; }
+/* Inner-page heroes: the ribbon stays clear of the headline */
+.j-page-ribbon {
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 70%);
+  mask-image: linear-gradient(to right, transparent 8%, #000 70%);
+}
 
 /* (Scroll-linked fade-up removed: content is visible the moment it scrolls in.) */
 .j-rise { }

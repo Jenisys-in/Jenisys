@@ -5,6 +5,7 @@ description: n8n, Zapier and Make compared on how they charge, when each one fit
 date: 2026-11-30
 updated: 2026-11-30
 category: Automation tools
+cover: n8n, Zapier or Make
 cluster: automation-tools
 targetKeyword: n8n vs zapier
 ---

@@ -4,6 +4,7 @@ seoTitle: Accounts Receivable Automation for Small Business
 description: What accounts receivable automation covers, which steps to automate first, what Xero and QuickBooks already do, and when a custom workflow pays off.
 date: 2026-12-02
 category: Costs and buying decisions
+cover: Late invoices
 cluster: costs
 targetKeyword: accounts receivable automation
 ---

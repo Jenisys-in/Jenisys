@@ -10,7 +10,7 @@ export const AUTHOR = { name: "Tuhin Das", id: "https://www.jenisys.in/about#tuh
 const fromComponent = ({ component, ...b }) => ({ ...b, updated: b.dateModified || b.date, kind: "component" });
 const fromMarkdown = (p) => ({
   slug: p.slug, title: p.title, seoTitle: p.seoTitle, description: p.description, excerpt: p.description,
-  category: p.category, date: p.date, updated: p.updated, readingTime: p.readingTime, kind: "markdown",
+  category: p.category, cover: p.cover, date: p.date, updated: p.updated, readingTime: p.readingTime, kind: "markdown",
 });
 
 export const allPosts = [...blogs.map(fromComponent), ...mdPosts.map(fromMarkdown)].sort((a, b) => b.date.localeCompare(a.date));

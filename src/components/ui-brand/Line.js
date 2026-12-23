@@ -56,24 +56,29 @@ export function LineArrow({ className = "" }) {
 }
 
 // The static hero ribbon: shown instantly, and whenever WebGL is unavailable (phones, low-power, no GPU).
-export function RibbonStill({ className = "", lite = false }) {
+// `seed` (any string) bends the same ribbon differently, so inner pages and article covers each get their own.
+export function RibbonStill({ className = "", lite = false, seed = "" }) {
+  const h = [...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
+  const bend = (shift, range) => (seed ? ((h >>> shift) % (range * 2 + 1)) - range : 0);
+  const [b1, b2, b3, b4] = [bend(0, 90), bend(7, 110), bend(14, 70), bend(21, 110)];
+  const id = seed ? `rs-${h}` : "rs-g";
   const count = lite ? 5 : 9;
   const strands = Array.from({ length: count }, (_, i) => {
     const t = i / (count - 1) - 0.5;
     const a = 70 * t;
-    return `M-40 ${300 + a} C 160 ${120 + a * 2.2}, 300 ${520 - a * 2}, 520 ${300 + a * 0.6} S 820 ${120 + a * 1.4}, 1000 ${260 + a}`;
+    return `M-40 ${300 + a} C 160 ${120 + b1 + a * 2.2}, 300 ${520 + b2 - a * 2}, 520 ${300 + b3 + a * 0.6} S 820 ${120 + b4 + a * 1.4}, 1000 ${260 + a}`;
   });
   return (
     <svg viewBox="0 0 960 600" preserveAspectRatio="xMaxYMid slice" className={className} aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="rs-g" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="var(--color-navy)" />
           <stop offset=".55" stopColor="var(--color-volt)" />
           <stop offset="1" stopColor="var(--color-signal)" />
         </linearGradient>
         {!lite && <filter id="rs-b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2" /></filter>}
       </defs>
-      <g fill="none" stroke="url(#rs-g)" strokeLinecap="round">
+      <g fill="none" stroke={`url(#${id})`} strokeLinecap="round">
         {strands.map((d, i) => (
           <path key={i} d={d} strokeWidth={i === 0 || i === count - 1 ? 2.4 : 1.1} opacity={i === 0 || i === count - 1 ? 0.95 : 0.5} />
         ))}

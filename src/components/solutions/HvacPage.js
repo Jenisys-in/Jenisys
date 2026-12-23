@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import Footer from "../Footer";
 import Faq from "../home/Faq";
 import SmsDemo from "./SmsDemo";
-import { Book, Staircase, Ticket, Checks, Tag, flatBlue, edge, under } from "./primitives";
-import { money } from "@/lib/offers";
+import DemoVideo from "./DemoVideo";
+import { Book, Staircase, Ticket, Checks, flatBlue, edge, under } from "./primitives";
 import { CTA, hvac as c, hvacConfig } from "@/lib/solutions";
 
 // Loom share link or bare id → embeddable URL. Returns "" when nothing is set.
@@ -31,10 +31,10 @@ export default function HvacPage() {
           <div className="lg:col-span-7">
             <h1 className="font-display text-[clamp(38px,6vw,76px)] font-medium leading-[0.96] tracking-[-0.04em] text-balance">{c.h1}</h1>
             <p className="mt-6 max-w-[34rem] text-[clamp(18px,1.7vw,22px)] leading-[1.5] text-ink">{c.lead}</p>
-            <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] font-medium" aria-label="What happens">
+            <ol className="mt-8 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[13px] font-medium sm:gap-x-3 sm:text-[15px]" aria-label="What happens">
               {c.strip.map((s, i) => (
-                <li key={s} className="flex items-center gap-3">
-                  <span className={i === c.strip.length - 1 ? "rounded-lg bg-flare px-4 py-1.5 text-on-flare" : "rounded-lg border border-white/40 px-4 py-1.5"}>{s}</span>
+                <li key={s} className="flex items-center gap-1.5 sm:gap-3">
+                  <span className={i === c.strip.length - 1 ? "rounded-lg bg-flare px-2.5 py-1.5 sm:px-4 text-on-flare" : "rounded-lg border border-white/40 px-2.5 py-1.5 sm:px-4"}>{s}</span>
                   {i < c.strip.length - 1 && <ArrowRight size={16} aria-hidden="true" className="text-ink-muted" />}
                 </li>
               ))}
@@ -60,9 +60,10 @@ export default function HvacPage() {
 
       {/* 3. How it works, told as the text thread it really is */}
       <section style={edge(2)} className="j-paper pt-24 pb-28 md:pt-36 md:pb-40" aria-labelledby="how-title">
-        <div className="j-wrap">
-          <h2 id="how-title" className="j-h2 max-w-[22ch]">Four steps. You do nothing after setup</h2>
-          <ol className="mx-auto mt-12 flex max-w-[40rem] flex-col gap-4" aria-label="Steps">
+        <div className="j-wrap grid gap-x-12 lg:grid-cols-12">
+          <h2 id="how-title" className="j-h2 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">Four steps. You do nothing after setup</h2>
+          <div className="mt-12 lg:col-span-7 lg:mt-0">
+          <ol className="flex max-w-[40rem] flex-col gap-4" aria-label="Steps">
             {c.steps.map((s) => (
               <li key={s.t} className={`max-w-[88%] rounded-3xl px-6 py-5 ${who[s.who]}`}>
                 <p className="text-[13px] opacity-80">{s.from}</p>
@@ -71,11 +72,12 @@ export default function HvacPage() {
               </li>
             ))}
           </ol>
-          <p className="mx-auto mt-10 max-w-[40rem] text-[18px] font-medium text-ink">{c.stepsNote}</p>
+          <p className="mt-10 max-w-[40rem] text-[18px] font-medium text-ink">{c.stepsNote}</p>
+          </div>
         </div>
       </section>
 
-      {/* 4. Demo: Loom embed, or a labelled placeholder until the URL is set */}
+      {/* 4. Demo: Loom embed when the URL is set, otherwise a recording of the interactive demo */}
       <section style={edge(3)} className="j-night pt-24 pb-28 md:pt-36 md:pb-40" aria-labelledby="demo-title">
         <div className="j-wrap text-center">
           <h2 id="demo-title" className="j-h2">See it work</h2>
@@ -85,11 +87,7 @@ export default function HvacPage() {
                 <iframe src={embed} title="Demo: missed-call text-back walkthrough" loading="lazy" allowFullScreen className="absolute inset-0 h-full w-full" />
               </div>
             ) : (
-              <div className="flex aspect-video flex-col items-center justify-center gap-4 p-6">
-                <Tag>Demo</Tag>
-                <p className="max-w-[28ch] font-display text-[clamp(20px,3vw,28px)] text-ink text-balance">A short video walkthrough is coming soon.</p>
-                <p className="text-[15px] text-ink-muted">Want to see it now? Try the interactive demo, or book a call and we’ll show you live.</p>
-              </div>
+              <DemoVideo />
             )}
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -107,7 +105,7 @@ export default function HvacPage() {
           <div className="lg:col-span-6">
             <h2 id="price-title" className="text-[18px] font-medium">Pricing</h2>
             <p className="mt-6 text-[20px] font-medium">From</p>
-            <p className="font-display text-[clamp(88px,24vw,220px)] font-medium leading-[0.82] tracking-[-0.06em] tabular-nums">{money(c.priceBlock.from)}</p>
+            <p className="font-display text-[clamp(88px,24vw,220px)] font-medium leading-[0.82] tracking-[-0.06em] tabular-nums"><span className="mr-[0.06em] align-[0.62em] text-[0.42em]">$</span>{c.priceBlock.from}</p>
             <p className="mt-4 text-[clamp(20px,2.4vw,26px)] font-medium leading-tight">per {c.priceBlock.per}. {c.priceBlock.line}</p>
             {c.pilot && (
               <div className="mt-8"><Ticket title={c.pilot.title} line={c.pilot.line} note={c.pilot.note} /></div>
