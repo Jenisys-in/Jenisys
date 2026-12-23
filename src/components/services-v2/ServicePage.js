@@ -12,6 +12,7 @@ import AutomationFlow from "../visuals/AutomationFlow";
 import MvpDevices from "../visuals/MvpDevices";
 import DiscoveryVisual from "../visuals/DiscoveryVisual";
 import SupportVisual from "../visuals/SupportVisual";
+import DemoVideo from "../solutions/DemoVideo";
 import { offerBySlug, pricing, offerFaqs, offerHeadlines, money } from "@/lib/offers";
 
 // The cost guide that answers "how much does this cost?" for each service.
@@ -120,6 +121,20 @@ export default function ServicePage({ slug }) {
                 <li key={t} className="rounded-md border border-line px-3 py-1.5 font-mono text-xs text-ink-muted">{t}</li>
               ))}
             </ul>
+          )}
+          {slug === "ai-automation" && (
+            <div className="mt-20 grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h3 className="font-display text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink text-balance md:text-[32px]">Watch one catch a missed call</h3>
+                <p className="mt-4 text-[17px] leading-relaxed text-ink-muted">Our missed-call system for HVAC companies texts the caller back, asks what they need and books the job. This recording uses a sample company.</p>
+                <Link href="/hvac/demo" className="j-btn j-btn-secondary mt-8">
+                  Try the live demo <span className="j-arrow" aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className="mx-auto w-full max-w-[22rem] overflow-hidden rounded-2xl bg-void md:max-w-none lg:col-span-8">
+                <DemoVideo />
+              </div>
+            </div>
           )}
         </div>
       </section>
