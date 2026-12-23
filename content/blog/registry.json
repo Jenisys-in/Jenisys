@@ -22,7 +22,9 @@
     "zapier alternatives": "/blog/zapier-alternatives-for-small-business",
     "zapier competitors": "/blog/zapier-alternatives-for-small-business",
     "is missed call text back legal": "/blog/is-missed-call-text-back-legal",
-    "missed call text back compliance": "/blog/is-missed-call-text-back-legal"
+    "missed call text back compliance": "/blog/is-missed-call-text-back-legal",
+    "patient intake automation": "/blog/patient-intake-automation",
+    "automated patient intake": "/blog/patient-intake-automation"
   },
   "posts": [
     {
@@ -100,6 +102,17 @@
           "position": 11
         }
       ]
+    },
+    {
+      "slug": "patient-intake-automation",
+      "targetKeyword": "patient intake automation",
+      "secondary": [
+        "automated patient intake"
+      ],
+      "cluster": "industry",
+      "published": "2026-12-23",
+      "why": "First post researched with free sources. Exact phrase is in Google autocomplete; related Bing searches over 90 days (US): 'new patient intake form' 486, 'patient intake form' 338. Bing volume for the exact phrase is unmeasured; difficulty judged from results (mostly software vendors: Zocdoc, NexHealth, Taskade, Activepieces). Gap: an independent answer on which automation tools will sign a BAA. Clinics are a listed audience of the AI automation service.",
+      "snapshots": []
     }
   ],
   "runs": [
@@ -137,6 +150,13 @@
       "slug": null,
       "credits": "0 (1 credit left)",
       "notes": "Scheduled run. No refresh candidate: all posts under 60 days old, blog impressions 1-3 per post. A new post needs a SERP check (about 5 credits) and OpenSEO has 1 credit, so nothing was written. Top up OpenSEO credits before the 2 Jan run. Candidates waiting: workato vs zapier (140/KD0), industry posts (real estate lead follow-up, clinics)."
+    },
+    {
+      "date": "2026-12-23",
+      "action": "new",
+      "slug": "patient-intake-automation",
+      "credits": "0",
+      "notes": "Run by hand at the owner's request to replace the skipped 22 Dec run. Sources: research.mjs, WebSearch, vendor pages read directly. hhs.gov blocks automated reads, so its wording was verified through WebSearch restricted to hhs.gov. Rejected: real estate lead follow up automation (crowded with CRM vendors), workato vs zapier (vendor-held). BAA table is dated 23 Dec 2026: recheck the vendor pages at the next refresh."
     }
   ]
 }
