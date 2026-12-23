@@ -17,7 +17,7 @@ Do **not** merge if the change touches anything else (site code, dependencies, c
 
 ### 0. Start
 1. `cd /home/user/Jenisys` (clone `https://github.com/Jenisys-in/Jenisys` there if missing). `git fetch origin main claude/charming-goldberg-dyj5cz`, check out `claude/charming-goldberg-dyj5cz`, `git merge --no-edit origin/main`. Never force-push. GitHub only through `gh api` REST.
-2. **Stop conditions, checked first:** if the OpenSEO tools are not available, or `gh` does not work, send a push notification ("Blog run stopped: <tool> unavailable") and stop. Never write a post without research data. If **any tool call is denied** during the run, do not look for another way around it: leave any PR open, notify, stop.
+2. **Stop conditions, checked first:** if `gh` does not work, or neither WebSearch nor the research script (section 3) returns anything, send a push notification ("Blog run stopped: <tool> unavailable") and stop. Never write a post without research data. OpenSEO being out of credits or offline is **not** a reason to stop: without it, skip step 1 and refreshes, use the registry as memory, and write a new post. If **any tool call is denied** during the run, do not look for another way around it: leave any PR open, notify, stop.
 3. Read `mode` in `content/blog/registry.json`: `live` = merge after all checks pass; `draft` = open the PR and never merge.
 4. `npm ci` if `node_modules` is missing. Read `content/blog/registry.json` and OpenSEO `get_project_context` (business facts, writing preferences, research log). Do not re-buy research listed in the log.
 
@@ -30,7 +30,7 @@ Do **not** merge if the change touches anything else (site code, dependencies, c
 - **Refresh** an existing post instead of writing a new one when: the post is ≥ 60 days old **and** has queries at position 8–20, or its clicks fell by more than half since the last snapshot. Refresh = answer the queries it is close on, update facts and sources, set `updated:` to today. Same URL.
 - Otherwise write a **new** post. At most one post per run.
 
-### 3. Research a new topic (hard cap: 300 OpenSEO credits per run)
+### 3. Research a new topic (free sources only: spend 0 OpenSEO credits)
 Topic clusters (stay inside them):
 1. Automation tools: n8n, Make, Zapier, custom code, integrations, AI agents in workflows.
 2. AI automation by industry for service businesses: accounting and bookkeeping, real estate, clinics, law firms, recruiters, trades and home services.
@@ -38,12 +38,23 @@ Topic clusters (stay inside them):
 4. MVPs for founders: what to build first, stacks (Next.js, Supabase, React Native, Flutter), adding AI to a product, launch.
 5. Proof: write-ups that expand one of our case studies.
 
-Candidates come from, in order: striking-distance Search Console queries → `get_suggested_keywords` (free) → `research_keywords` on 1–2 seeds from the clusters (≈54 credits each) → `get_serp_results` for the top 2 candidates (depth 10, ≈5 credits each).
-Score each candidate: monthly volume (US), difficulty (prefer < 30), buying intent (commercial > informational), fit with a service page, and whether we have real experience to add. Reject a keyword already in `registry.reservedKeywords` or targeted by an existing post (the build also rejects it).
-Log what you bought: `update_project_context` → `appendResearchLog` (date, seeds, chosen topic).
+Do not call OpenSEO tools that cost credits (`research_keywords`, `get_keyword_metrics`, `get_serp_results`) unless the owner says credits are topped up. Its Search Console, project memory and IndexNow tools stay free and in use.
+
+Candidates come from, in order: striking-distance Search Console queries → OpenSEO `get_suggested_keywords` (free) → candidates and volumes already in the research log → new ideas from the clusters. Then:
+1. Run `node scripts/blog/research.mjs "candidate one" "candidate two"` on 5–10 candidates (add `--country in`, `gb` or `au` for other markets). It returns Bing impressions for the last 4 weeks, related Bing searches, Google autocomplete, and whether the keyword is already targeted.
+2. Run WebSearch for the top 2 candidates and read the pages that rank (section 3A).
+
+How to read the numbers:
+- Bing volume is for **comparing topics**. It is far below Google's: never present it as Google traffic or total demand.
+- `unmeasured` means Bing publishes no number for that phrase. It does not mean nobody searches it (Bing shows nothing for "n8n vs zapier", which has 720 US Google searches a month in our log).
+- A candidate needs at least one sign of real demand: Search Console impressions, a Bing number, a volume in our log, or `inGoogleAutocomplete: true`. If the exact phrase is missing but autocomplete lists a close version, target that version. With no sign at all, reject it.
+- There is no free difficulty score. Judge it from who ranks: official docs and big brands = hard; forums, thin listicles and small agencies = winnable. Write "difficulty: judged from results", never a made-up number.
+- If a source fails, carry on with the others and record it in the run notes.
+Score each candidate: demand (as above), difficulty (judged from the results page), buying intent (commercial > informational), fit with a service page, and whether we have real experience to add. Reject a keyword already in `registry.reservedKeywords` or targeted by an existing post (the build also rejects it).
+Log what you researched: `update_project_context` → `appendResearchLog` (date, seeds, chosen topic).
 ## 3A. Search intent, competitor analysis and content differentiation
 
-Before selecting the final keyword, analyze the top 10 organic search results retrieved through OpenSEO.
+Before selecting the final keyword, analyze the top results from WebSearch (up to 10; its order can differ from Google's, so do not quote exact positions).
 
 For each candidate, determine:
 
@@ -224,11 +235,11 @@ Body rules:
 3. Wait for the `Workers Builds: jenisys` check (Cloudflare) to report `success` on the PR's head commit: read it with `gh api repos/Jenisys-in/Jenisys/commits/<sha>/check-runs` and check the `conclusion` field of that check run itself, not a general "check suite completed" event. Hosting moved from Vercel to Cloudflare on 2 December 2026; merging to `main` deploys automatically.
 4. Squash-merge: `gh api repos/Jenisys-in/Jenisys/pulls/<n>/merge -X PUT -f merge_method=squash`.
 5. Poll `https://www.jenisys.in/blog/<slug>` until it returns 200 (up to 10 minutes).
-6. OpenSEO `submit_indexnow_urls` with the post URL and `https://www.jenisys.in/blog`.
+6. OpenSEO `submit_indexnow_urls` with the post URL and `https://www.jenisys.in/blog`. If OpenSEO is offline, POST `{host, key, urlList}` to `https://api.indexnow.org/indexnow` (host `www.jenisys.in`; the key is the name of the `.txt` file in `public/`).
 7. If the live page fails after the merge: open a revert PR (`git revert` the squash commit on a new branch), merge it, notify the owner.
 
 ### 8. Record and report
-- Add the post to `registry.json` → `posts` (slug, targetKeyword, cluster, published, source PR) and append to `runs` (date, action: new/refresh/skip, slug, credits used, notes). Commit with the next post or in a tiny PR containing only `content/blog/registry.json` (same merge permission).
+- Add the post to `registry.json` → `posts` (slug, targetKeyword, cluster, published, source PR) and append to `runs` (date, action: new/refresh/skip, slug, sources used, notes). Commit with the next post or in a tiny PR containing only `content/blog/registry.json` (same merge permission).
 - Push notification (PushNotification tool): "New post live: <title> — <url>" or "Blog run stopped: <reason>, PR <link>".
 - Reply in the session with a 3-line summary.
 
